@@ -12,6 +12,12 @@ planets Ceres, Pluto, Haumea, Makemake and Eris.
 - Real spacecraft and telescope photos of each stop, plus spinning globes made from real surface maps
 - **English or Japanese** (にほんご): text and read-aloud voice switch together
 - Gentle space music, made live in the browser (music button to turn it off)
+- A comet on a long, stretched orbit in the solar system view; tap it to hear about comets
+- In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
+- **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
+  middle of the galaxy to see its giant black hole, Sagittarius A*
+- Japanese read-aloud uses the device's Japanese voice. Pre-recorded clips can be added in
+  `audio/ja/` (named by a hash of each line, listed in `audio/ja/index.json`) for browsers that have none
 
 It's one `index.html` file plus the pictures in `img/`, with no build step. Open it in a browser, or turn on
 GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) to get a link.

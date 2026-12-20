@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rocket trip through space</title>
-<meta name="claude:search" content="An interactive space adventure for young children: fly a rocket from stop to stop through the solar system, from the Sun past every planet, the Moon, the asteroid belt and the dwarf planets Ceres, Pluto, Haumea, Makemake and Eris. Each stop shows a smiling cartoon planet with three simple facts read aloud, and tapping the planet reveals a secret fact. Big buttons, a starry night sky, whoosh sounds a sticker-style map of places visited, a zoom-out view of the whole solar system with the planets orbiting the Sun, real spacecraft photos and spinning globes, gentle space music, and a choice of English or Japanese. A kids' planet learning game.">
+<meta name="claude:search" content="An interactive space adventure for young children: fly a rocket from stop to stop through the solar system, from the Sun past every planet, the Moon, the asteroid belt and the dwarf planets Ceres, Pluto, Haumea, Makemake and Eris. Each stop shows a smiling cartoon planet with three simple facts read aloud, and tapping the planet reveals a secret fact. Big buttons, a starry night sky, whoosh sounds a sticker-style map of places visited, a zoom-out view of the whole solar system with the planets orbiting the Sun, real spacecraft photos and spinning globes, gentle space music, and a choice of English or Japanese, a comet on a stretched orbit, and a zoom out to the Milky Way galaxy and into the black hole at its centre. A kids' planet learning game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -155,6 +155,26 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .big,.pill,.lg{white-space:nowrap}
 :lang(ja) #facts li,:lang(ja) .ov p,:lang(ja) #lbc,:lang(ja) .bubble{word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:520px){.card h2{font-size:36px}.kj{font-size:28px}.big{padding:0 20px;font-size:23px}}
+/* kanji option, comet, Milky Way */
+.kcheck{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-radius:999px;background:var(--card2);font-weight:700;font-size:20px;cursor:pointer}
+.kcheck[hidden],.pill[hidden]{display:none}
+.kcheck input{width:24px;height:24px;margin:0;accent-color:var(--teal);cursor:pointer}
+@media(max-width:600px){#sys.kmode .sb .sl{display:block}}
+.cmt{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;padding:0;z-index:2;background:radial-gradient(circle,#fff 0 16%,rgba(190,235,255,.85) 30%,rgba(120,200,255,0) 70%)}
+.cmt::before{content:"";position:absolute;inset:-12px;border-radius:50%}
+.cmt .sl{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:14px;font-weight:500;white-space:nowrap;color:#bfe8ff;pointer-events:none;text-shadow:0 1px 3px #000}
+#sysBubble{top:auto;bottom:64px}
+#gal{position:fixed;inset:0;z-index:16;overflow:hidden}
+#gal[hidden]{display:none}
+#galc{position:absolute;left:0;top:0;cursor:pointer}
+.gcard{position:absolute;left:16px;bottom:16px;width:min(440px,calc(100% - 32px));max-height:46%;z-index:3;transition:opacity .4s}
+.gcard.hid{opacity:0;pointer-events:none}
+.gcard h2{font-size:clamp(32px,4.5vw,46px)}
+.facts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.facts li{font-size:clamp(16px,1.9vw,20px);padding:6px 12px 6px 40px;border-radius:14px;position:relative;transition:background .3s,color .3s}
+.facts li::before{content:"";position:absolute;left:10px;top:11px;width:18px;height:18px;background:var(--k);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.facts li.on{background:rgba(255,210,63,.16);color:var(--sun)}
+:lang(ja) .facts li{word-break:keep-all;overflow-wrap:anywhere}
 @keyframes bob{50%{transform:translateY(-3%)}}
 @keyframes float{50%{transform:translate(-50%,-62%) rotate(8deg)}}
 @keyframes spin{to{transform:rotate(1turn)}}
@@ -209,11 +229,31 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="sysbar">
     <h2 data-t="sys">Our solar system</h2>
     <div class="hb">
+      <label class="kcheck" id="kanjiBox" hidden><input type="checkbox" id="kanjiOnly"><span>漢字だけ</span></label>
+      <button class="pill zoom" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c1.5-1.8 4.5-1.2 5 1.2.6 3-3 5.6-6.6 4.8C6.5 17 5 12.5 7.3 9 9.6 5.6 15 5 18.6 7.7"/><path d="M12 12c-1.5 1.8-4.5 1.2-5-1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span data-t="toMW">Zoom out more</span></button>
       <button class="pill" id="fast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/></svg><span id="fastT">Faster!</span></button>
       <button class="pill home" id="sysBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="sysBack">Back to rocket</span></button>
     </div>
   </div>
+  <div class="bubble" id="sysBubble" hidden></div>
   <div class="hint" data-t="sysHint">Tap a planet to fly there!</div>
+</div>
+<div id="gal" hidden>
+  <canvas id="galc"></canvas>
+  <div class="sysbar" id="galbar">
+    <h2 id="galT">The Milky Way</h2>
+    <div class="hb">
+      <button class="pill zoom" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="toCenter">Zoom to the middle</span></button>
+      <button class="pill zoom" id="galOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c1.5-1.8 4.5-1.2 5 1.2.6 3-3 5.6-6.6 4.8C6.5 17 5 12.5 7.3 9 9.6 5.6 15 5 18.6 7.7"/><path d="M12 12c-1.5 1.8-4.5 1.2-5-1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span data-t="toGalaxy">Back out</span></button>
+      <button class="pill home" id="galBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
+    </div>
+  </div>
+  <section class="card gcard hid" id="gcard">
+    <span class="kind" id="gkind"></span>
+    <h2 id="gname"></h2><div class="kj" id="gkj"></div>
+    <ul id="gfacts" class="facts"></ul>
+    <button class="pill" id="ghear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
+  </section>
 </div>
 <div class="ov" id="startOv">
   <div class="in">
@@ -346,7 +386,18 @@ const T={
  ja:{h1a:'ロケットで ',h1b:'うちゅう たんけん',zoom:'ズームアウト',tap:'さわってね!',hear:'もういちど きく',back:'もどる',go:'いこう!',sys:'たいようけい',fast:'はやく!',slow:'ゆっくり',sysBack:'ロケットに もどる',sysHint:'わくせいを さわると とんでいけるよ!',startH:'じゅんびは いい?',startP:'ロケットで たいよう、ぜんぶの わくせい、しょうわくせいたい、わいわくせいへ いこう!',blast:'はっしゃ!',endH:'やったね!',endP:'たいようけいを ぜんぶ まわって、<b>{n}</b>かしょ ぜんぶに いったよ! すごい うちゅうひこうし!',home:'ちきゅうに かえろう',again:'さいしょから',close:'とじる',flying:'とんでいるよ…',stop:'{a} / {b}',secret:'ひみつ!',photo:'ほんもの',spin:'くるくる',art:'え',anim:'え',cd:['さん','に','いち'],blastW:'はっしゃ!',endTalk:'やったね! たいようけいを ぜんぶ まわったよ。きみは すごい うちゅうひこうし だよ!',sysTalk:'わあ! これが たいようけい だよ。わくせいは みんな、たいようの まわりを ぐるぐる まわって いるよ。わくせいを さわって とんでいこう!',hello:'ロケットで うちゅう たんけんに いこう!',langBtn:'A',langLabel:'Switch to English',
   capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
 };
-let lang='en';
+let lang='en',kanjiOnly=false;
+Object.assign(T.en,{toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
+Object.assign(T.ja,{toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
+const KJL={sunHere:'太陽系',bhHere:'ブラックホール'};
+const GT={
+ gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
+      ja:{kind:'ぎんが',n:'あまのがわ ぎんが',kj:'天の川銀河',hi:'わあ! たいようけいから とびだしたよ。これが ぼくたちの ぎんが、あまのがわ ぎんが だよ!',f:['あまのがわ ぎんがは ぼくたちの ぎんが。ほしが うずを まいて まわって いるよ。','ほしが 1000おくこ いじょう あるよ。たいようは その なかの ひとつ なんだ!','たいようけいは うずの うでの なかに あるよ。きいろい てんが ぼくたち だよ!']}},
+ bh:{en:{kind:'Black hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than our Sun. But don't worry, it's very, very far away!"]},
+     ja:{kind:'ブラックホール',n:'いてざ エースター',kj:'いて座A*',hi:'あまのがわ ぎんがの まんなかに きたよ。おおきな ブラックホールだ!',f:['あまのがわ ぎんがの まんなかには、いてざ エースター という おおきな ブラックホールが あるよ。','ひっぱる ちからが とても つよくて、ひかりも でられないんだ。だから まっくろ なんだよ!','おもさは たいようの 400まんばい! でも とっても とおくに あるから だいじょうぶ!']}},
+ comet:{en:{n:'Comet',f:["That's a comet! A comet is a big, dirty snowball from far, far away.",'When it comes close to the Sun, it melts a little and grows a long, glowing tail.','Its tail always points away from the Sun!']},
+        ja:{n:'ほうきぼし',kj:'彗星',f:['あれは ほうきぼし! とおくから やってくる、よごれた おおきな ゆきだま なんだ。','たいようの ちかくに くると すこし とけて、ながく ひかる しっぽが のびるよ。','しっぽは いつも たいようと はんたいの ほうを むいて いるよ!']}}
+};
 const tr=k=>T[lang][k];
 const L=j=>{const b=B[j];return lang==='ja'?{n:JA[j].n,f:JA[j].f,x:JA[j].x,say:JA[j].n,kind:KJ[b.k]}:{n:b.n,f:b.f,x:b.x,say:b.say||b.n,kind:K[b.k][0]}};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -389,10 +440,13 @@ function mediaHTML(m){
   if(m.t==='anim')return `<video src="img/${m.f}" autoplay muted loop playsinline></video>`;
   return `<img src="img/${m.f}" alt="" loading="lazy">`;
 }
+function capOf(j,m){
+  const nm=m.of?m.of[lang==='ja'?1:0]:L(j).n;
+  return m.t==='spin'?tr('capSpin')(nm):m.t==='photo'?tr('capPhoto')(nm,SRC[m.s][lang==='ja'?1:0])+(m.fuzzy?tr('fuzzy'):''):tr('capArt')(nm);
+}
 function openLB(j,n){
   const m=MEDIA[j][n];if(!m)return;
-  const nm=m.of?m.of[lang==='ja'?1:0]:L(j).n;
-  let cap=m.t==='spin'?tr('capSpin')(nm):m.t==='photo'?tr('capPhoto')(nm,SRC[m.s][lang==='ja'?1:0])+(m.fuzzy?tr('fuzzy'):''):tr('capArt')(nm);
+  const cap=capOf(j,m);
   $('lbm').innerHTML=mediaHTML(m);
   $('lbc').textContent=cap;
   const c=CREDITS[m.c];
@@ -448,7 +502,7 @@ const mf=m=>440*2**((m-69)/12);
 const BEAT=.29;
 function musicVol(){
   if(!MUS.out||!ac)return;
-  const v=muted||!musicOn?0:(synth&&synth.speaking?.3:1)*.5;
+  const v=muted||!musicOn?0:((synth&&synth.speaking)||clipEl?.3:1)*.5;
   MUS.out.gain.setTargetAtTime(v,ac.currentTime,.25);
 }
 function musicStart(){
@@ -508,12 +562,31 @@ function pickVoice(){
 let vnClosed=false;
 function voiceNote(){
   const n=$('vnote');if(!n)return;
-  n.hidden=vnClosed||lang!=='ja'||!synth||!synth.getVoices().length||!!voices.ja;
+  n.hidden=vnClosed||lang!=='ja'||!!JAC||!synth||!synth.getVoices().length||!!voices.ja;
 }
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
-function hush(){if(synth)synth.cancel();hl(-1)}
+let JAC=null,clipTok=0,clipEl=null;
+// Japanese lines can be pre-recorded as audio/ja/<hash>.mp3 (listed in audio/ja/index.json); otherwise the device voice is used
+const hsh=t=>{let h=0x811c9dc5;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+try{fetch('audio/ja/index.json').then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)){JAC=new Set(a);voiceNote()}}).catch(()=>{})}catch(e){}
+function clipStop(){clipTok++;if(clipEl){try{clipEl.pause()}catch(e){}clipEl=null}}
+function playClips(parts,onStart){
+  const tok=++clipTok;let k=0;
+  const next=()=>{
+    if(tok!==clipTok)return;
+    if(k>=parts.length){clipEl=null;if(onStart)onStart(-2);return}
+    const kk=k++,a=new Audio('audio/ja/'+hsh(parts[kk])+'.mp3');clipEl=a;
+    a.onplay=()=>{if(onStart&&tok===clipTok)onStart(kk)};a.onended=next;a.onerror=next;
+    const pr=a.play();if(pr&&pr.catch)pr.catch(next);
+  };
+  next();
+}
+function hush(){if(synth)synth.cancel();clipStop();hl(-1)}
 function talk(parts,onStart){
-  if(!synth||muted)return;
+  if(muted)return;
+  if(lang==='ja'&&JAC&&parts.every(t=>JAC.has(hsh(t)))){if(synth)synth.cancel();playClips(parts,onStart);return}
+  clipStop();
+  if(!synth)return;
   if(!voices[lang])pickVoice();
   synth.cancel();
   parts.forEach((t,k)=>{
@@ -523,15 +596,15 @@ function talk(parts,onStart){
     synth.speak(u);
   });
 }
-function hl(j){document.querySelectorAll('#facts li').forEach((li,n)=>li.classList.toggle('on',n===j))}
+function hl(j){document.querySelectorAll(galOn?'#gfacts li':'#facts li').forEach((li,n)=>li.classList.toggle('on',n===j))}
 const spk=(j,t)=>lang==='en'&&B[j].say?t.split(B[j].n).join(B[j].say):t;
-function speakStop(){
-  const b=B[i],l=L(i),belt=b.k==='belt';
-  const parts=lang==='ja'
+function stopParts(j){
+  const b=B[j],l=L(j),belt=b.k==='belt';
+  return lang==='ja'
     ?[belt?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`これは ${l.n} だよ! ${l.kind} だよ。`,...l.f,`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`]
-    :[belt?`This is the asteroid belt! It's ${K.belt[1]}.`:`This is ${l.say}! It's ${K[b.k][1]}.`,...l.f.map(t=>spk(i,t)),`Tap ${belt?'the rocks':l.say} for a secret!`];
-  talk(parts,k=>hl(k-1));
+    :[belt?`This is the asteroid belt! It's ${K.belt[1]}.`:`This is ${l.say}! It's ${K[b.k][1]}.`,...l.f.map(t=>spk(j,t)),`Tap ${belt?'the rocks':l.say} for a secret!`];
 }
+function speakStop(){talk(stopParts(i),k=>hl(k-1))}
 /* ---------- actions ---------- */
 function secret(){
   if(busy)return;
@@ -607,7 +680,7 @@ function applyLang(){
   document.querySelectorAll('.lg').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('lang').textContent=t.langBtn;$('lang').setAttribute('aria-label',t.langLabel);$('lang').title=t.langLabel;
   $('fastT').textContent=t[fast===1?'fast':'slow'];
-  sbs.forEach((el,j)=>{el.querySelector('.sl').textContent=L(j).n;el.setAttribute('aria-label',L(j).n)});
+  refreshLabels();if(galOn)galCard();
   const tap=$('tap');if(tap)tap.setAttribute('aria-label',L(i).n);
   drawCard(busy?undefined:null);drawMap();
   pickVoice();voiceNote();
@@ -636,6 +709,7 @@ $('home').onclick=()=>{$('endOv').hidden=true;fly(EARTH)};
 $('again').onclick=()=>{$('endOv').hidden=true;visited.clear();drawMap();fly(0)};
 addEventListener('keydown',e=>{
   if(!$('lb').hidden){if(e.key==='Escape')closeLB();return}
+  if(galOn){if(e.key==='Escape'){if(galMode==='bh')galZoom('out');else closeGal()}return}
   if(sysOn){if(e.key==='Escape')closeSys(i);return}
   if(e.key==='ArrowRight')go();
   else if(e.key==='ArrowLeft'&&started)fly(i-1);
@@ -687,7 +761,7 @@ const om=r=>r?.9*Math.pow(.14/r,1.5):0;
 function sysLayout(){
   SW=innerWidth;SH=innerHeight;
   const top=$('sysbar').offsetHeight,U=Math.min(SW,SH-top)/100,d=Math.min(devicePixelRatio||1,2);
-  CX=SW/2;CY=top+(SH-top)/2-8;RX=SW/2-30;RY=(SH-top)/2-46;
+  SU=U;CX=SW/2;CY=top+(SH-top)/2-8;RX=SW/2-30;RY=(SH-top)/2-46;
   oc.width=SW*d;oc.height=SH*d;oc.style.width=SW+'px';oc.style.height=SH+'px';ox.setTransform(d,0,0,d,0,0);
   sbs.forEach((el,j)=>{const s=Math.max(ORB[j][1]*U*1.5,j===4?11:17);SZ[j]=s;el.style.width=(j===13?s*1.5:s)+'px';el.style.height=s+'px'});
 }
@@ -708,7 +782,9 @@ function sysFrame(now){
     op=sysAnim.to<sysAnim.from?Math.min(1,p/.3):Math.min(1,(1-p)/.3);
     if(p>=1){const cb=sysAnim.done;sysAnim=null;cb();if(!sysOn)return}
   }
-  sys.style.opacity=op;
+  sys.style.opacity=op*sysVis;
+  sys.style.transformOrigin=`${CX}px ${CY}px`;
+  sys.style.transform=sysVis<1?`translate(${sysSX*(1-sysVis)}px,${sysSY*(1-sysVis)}px) scale(${.08+.92*sysVis})`:'';
   const s=Math.exp(Math.log(s0)*camK),w=(s-1)/(s0-1),f=pos(focusJ);
   const fx=CX+(f.x-CX)*w,fy=CY+(f.y-CY)*w;
   world.style.transform=`translate(${CX-fx*s}px,${CY-fy*s}px) scale(${s})`;
@@ -724,6 +800,7 @@ function sysFrame(now){
     ox.fillStyle=d.c;ox.beginPath();ox.arc(CX+Math.cos(a)*d.r*RX,CY+Math.sin(a)*d.r*RY,d.z,0,6.283);ox.fill();
   }
   ox.globalAlpha=1;
+  drawComet();
   sbs.forEach((el,j)=>{
     const p=pos(j),h=SZ[j],wd=j===13?h*1.5:h;
     el.style.transform=`translate(${p.x-wd/2}px,${p.y-h/2}px)`;
@@ -766,11 +843,205 @@ $('fast').onclick=()=>{
   $('fastT').textContent=tr(fast===1?'fast':'slow');
   tone(fast===1?700:300,fast===1?300:900,.35,'triangle',.18);
 };
-addEventListener('resize',()=>{if(sysOn)sysLayout()});
+addEventListener('resize',()=>{if(sysOn)sysLayout();if(galOn)galLayout()});
+
+/* ---------- comet on a long, stretched orbit ---------- */
+world.insertAdjacentHTML('beforeend','<button class="cmt" id="comet"><span class="sl"></span></button>');
+const cometEl=$('comet');
+const COM={a:.56,e:.86,rot:-.6,P:36,t0:5};
+let SU=4,cometT=0;
+function cometE(t){
+  const M=((t*2*Math.PI/COM.P)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  let E=M+(M<Math.PI?.5:-.5)*COM.e;
+  for(let k=0;k<14;k++)E-=(E-COM.e*Math.sin(E)-M)/(1-COM.e*Math.cos(E));
+  return E;
+}
+function cometXY(E){
+  const x=COM.a*(Math.cos(E)-COM.e),y=COM.a*Math.sqrt(1-COM.e*COM.e)*Math.sin(E),c=Math.cos(COM.rot),s=Math.sin(COM.rot),X=x*c-y*s,Y=x*s+y*c;
+  return{x:CX+X*RX,y:CY+Y*RY,r:Math.hypot(X,Y)};
+}
+function drawComet(){
+  ox.setLineDash([4,7]);ox.strokeStyle='rgba(160,220,255,.25)';ox.lineWidth=1.2;ox.beginPath();
+  for(let k=0;k<=90;k++){const q=cometXY(k/90*2*Math.PI);if(k)ox.lineTo(q.x,q.y);else ox.moveTo(q.x,q.y)}
+  ox.stroke();ox.setLineDash([]);
+  const p=cometXY(cometE(sysT+COM.t0));
+  let dx=p.x-CX,dy=p.y-CY;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
+  const L=Math.min(Math.max(SW,SH)*.22,SU*2.4/Math.max(p.r,.07));
+  for(const[rot,col,wd]of[[0,'190,230,255',1],[-.22,'255,238,200',1.5]]){
+    const c=Math.cos(rot),s=Math.sin(rot),tx=dx*c-dy*s,ty=dx*s+dy*c,ex=p.x+tx*L,ey=p.y+ty*L,qx=-ty,qy=tx;
+    const g=ox.createLinearGradient(p.x,p.y,ex,ey);g.addColorStop(0,`rgba(${col},.85)`);g.addColorStop(1,`rgba(${col},0)`);
+    ox.fillStyle=g;ox.beginPath();
+    ox.moveTo(p.x+qx*3*wd,p.y+qy*3*wd);ox.lineTo(ex+qx*L*.12*wd,ey+qy*L*.12*wd);ox.lineTo(ex-qx*L*.12*wd,ey-qy*L*.12*wd);ox.lineTo(p.x-qx*3*wd,p.y-qy*3*wd);
+    ox.fill();
+  }
+  cometEl.style.transform=`translate(${p.x}px,${p.y}px)`;
+}
+function cometTalk(){
+  if(sysAnim||galOn)return;
+  boing();
+  const d=GT.comet[lang],b=$('sysBubble');
+  b.innerHTML=`<b>${lang==='ja'&&kanjiOnly?GT.comet.ja.kj:d.n}</b>`;b.append(d.f.join(' '));b.hidden=false;
+  clearTimeout(cometT);cometT=setTimeout(()=>b.hidden=true,15000);
+  talk(d.f);
+}
+cometEl.onclick=e=>{e.stopPropagation();cometTalk()};
+function refreshLabels(){
+  const km=lang==='ja'&&kanjiOnly;
+  sbs.forEach((el,j)=>{el.querySelector('.sl').textContent=km&&JA[j].kj?JA[j].kj:L(j).n;el.setAttribute('aria-label',L(j).n)});
+  cometEl.querySelector('.sl').textContent=km?GT.comet.ja.kj:GT.comet[lang].n;
+  cometEl.setAttribute('aria-label',GT.comet[lang].n);
+  $('kanjiBox').hidden=lang!=='ja';$('kanjiOnly').checked=kanjiOnly;
+  sys.classList.toggle('kmode',km);
+}
+$('kanjiOnly').onchange=e=>{kanjiOnly=e.target.checked;try{localStorage.setItem('rts-kanji',kanjiOnly?'1':'0')}catch(er){}refreshLabels();if(galOn)galCard()};
+
+/* ---------- the Milky Way, and the black hole in its middle ---------- */
+const gal=$('gal'),gc=$('galc'),gx=gc.getContext('2d');
+const GSTARS=[];
+{
+  const R=Math.random,G=()=>(R()+R()+R()+R()-2)/2;
+  for(let n=0;n<4000;n++){const arm=n%4,r=.1+.9*Math.pow(R(),.8);GSTARS.push({r:Math.max(.02,r+G()*.05),a:arm*Math.PI/2+Math.log(r/.1)*2.3+G()*.4*(1.1-r*.6),z:.6+R()*1.2,c:R()<.06?'#ff9ec8':R()<.5?'#cfe0ff':'#ffffff'})}
+  for(let n=0;n<1500;n++)GSTARS.push({r:Math.sqrt(R()),a:R()*6.283,z:.5+R()*.6,c:'#8f9cc8'});
+  const bc=Math.cos(.45),bs=Math.sin(.45);
+  for(let n=0;n<1600;n++){const x=G()*.34,y=G()*.13,X=x*bc-y*bs,Y=x*bs+y*bc;GSTARS.push({r:Math.hypot(X,Y),a:Math.atan2(Y,X),z:.6+R()*1.2,c:R()<.5?'#ffd9a0':'#ffefc8'})}
+  for(let n=0;n<350;n++)GSTARS.push({r:.002+Math.abs(G())*.02,a:R()*6.283,z:.6+R()*1.2,c:'#fff2d0',core:1});
+}
+const SUN_R=.55,SUN_A=Math.log(5.5)*2.3+Math.PI/4,GS0=60,GSB=90,BHK=.0035;
+const gom=st=>st.core?1.1:.05/(st.r+.15);
+let sysSX=0,sysSY=0,galOn=false,galMode='gal',galT=0,galLast=0,galAnim=null,gs=1,GW=0,GH=0,GCX=0,GCY=0,GR=0,sysVis=1;
+function galLayout(){
+  GW=innerWidth;GH=innerHeight;
+  const top=$('galbar').offsetHeight,narrow=GW<760,cardH=narrow?$('gcard').offsetHeight+24:0,d=Math.min(devicePixelRatio||1,2),avail=GH-top-cardH;
+  GCX=narrow?GW/2:GW/2+Math.min(220,GW*.12);GCY=top+avail/2;GR=Math.min(narrow?GW:GW*.76,avail)/2*.92;
+  gc.width=GW*d;gc.height=GH*d;gc.style.width=GW+'px';gc.style.height=GH+'px';gx.setTransform(d,0,0,d,0,0);
+}
+function sunG(){const a=SUN_A+galT*.05/(SUN_R+.15);return{x:Math.cos(a)*SUN_R,y:Math.sin(a)*SUN_R}}
+const gLabel=k=>lang==='ja'&&kanjiOnly?KJL[k]:tr(k);
+function pillText(txt,x,y,bg,fg){
+  gx.font='600 15px Fredoka,"M PLUS Rounded 1c",sans-serif';
+  const w=gx.measureText(txt).width+22;
+  gx.fillStyle=bg;gx.beginPath();if(gx.roundRect)gx.roundRect(x-w/2,y,w,28,14);else gx.rect(x-w/2,y,w,28);gx.fill();
+  gx.fillStyle=fg;gx.textAlign='center';gx.textBaseline='middle';gx.fillText(txt,x,y+15);
+}
+function drawBH(cx,cy,rb,al){
+  gx.save();gx.globalAlpha=al;
+  const glow=gx.createRadialGradient(cx,cy,rb*.8,cx,cy,rb*5);glow.addColorStop(0,'rgba(255,150,60,.45)');glow.addColorStop(1,'rgba(255,90,30,0)');
+  gx.fillStyle=glow;gx.beginPath();gx.arc(cx,cy,rb*5,0,6.283);gx.fill();
+  const disk=front=>{
+    gx.save();gx.beginPath();
+    if(front)gx.rect(cx-rb*4,cy,rb*8,rb*4);else gx.rect(cx-rb*4,cy-rb*4,rb*8,rb*4);
+    gx.clip();gx.translate(cx,cy);gx.scale(1,.26);
+    const d=gx.createRadialGradient(0,0,rb*1.2,0,0,rb*3.3);
+    d.addColorStop(0,'rgba(255,250,220,1)');d.addColorStop(.25,'rgba(255,200,90,.95)');d.addColorStop(.6,'rgba(255,110,40,.6)');d.addColorStop(1,'rgba(200,40,20,0)');
+    gx.fillStyle=d;gx.beginPath();gx.arc(0,0,rb*3.3,0,6.283);gx.arc(0,0,rb*1.2,0,6.283,true);gx.fill();
+    gx.fillStyle='rgba(255,245,215,.9)';
+    for(let k=0;k<110;k++){const rr=1.3+(k*.618%1)*1.8,a=k*2.4+galT*2.6/rr;gx.fillRect(Math.cos(a)*rr*rb-1,Math.sin(a)*rr*rb-1,2,2/.26)}
+    gx.restore();
+  };
+  disk(false);
+  const lg=gx.createRadialGradient(cx,cy,rb*1.05,cx,cy,rb*1.75);lg.addColorStop(0,'rgba(255,240,200,.95)');lg.addColorStop(.4,'rgba(255,170,70,.55)');lg.addColorStop(1,'rgba(255,100,40,0)');
+  gx.fillStyle=lg;gx.beginPath();gx.arc(cx,cy,rb*1.75,0,6.283);gx.arc(cx,cy,rb*1.05,0,6.283,true);gx.fill();
+  gx.fillStyle='#000';gx.beginPath();gx.arc(cx,cy,rb,0,6.283);gx.fill();
+  gx.strokeStyle='rgba(255,235,190,.9)';gx.lineWidth=Math.max(1,rb*.05);gx.beginPath();gx.arc(cx,cy,rb*1.03,0,6.283);gx.stroke();
+  disk(true);
+  gx.restore();
+}
+function galFrame(now){
+  if(!galOn)return;
+  const dt=Math.min(.05,(now-(galLast||now))/1000);galLast=now;
+  if(!reduce)galT+=dt;
+  let fade=1;const an=galAnim;
+  if(an){
+    const p=Math.min(1,(now-an.t0)/an.dur),e=p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
+    gs=Math.exp(Math.log(an.s1)+(Math.log(an.s2)-Math.log(an.s1))*e);
+    if(an.kind==='enter'){fade=Math.min(1,p/.25);sysVis=1-Math.min(1,p/.2)}
+    if(an.kind==='exit'){fade=Math.min(1,(1-p)/.25);sysVis=Math.max(0,(p-.75)/.25)}
+    if(p>=1){galAnim=null;an.done();if(!galOn)return}
+  }
+  const fs=an&&(an.kind==='enter'||an.kind==='exit'),w=fs?Math.max(0,1-1/gs):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
+  gal.style.opacity=fade;
+  const S=GR*gs,X=x=>GCX+(x-fx)*S,Y=y=>GCY+(y-fy)*S,cx=X(0),cy=Y(0);
+  gx.clearRect(0,0,GW,GH);gx.fillStyle='rgba(8,4,24,.6)';gx.fillRect(0,0,GW,GH);
+  const haze=Math.max(0,1-Math.log10(gs)/1.6);
+  if(haze>0){
+    const g=gx.createRadialGradient(cx,cy,0,cx,cy,1.05*S);
+    g.addColorStop(0,`rgba(255,220,170,${.55*haze})`);g.addColorStop(.18,`rgba(255,190,130,${.25*haze})`);g.addColorStop(.5,`rgba(140,150,230,${.1*haze})`);g.addColorStop(1,'rgba(0,0,0,0)');
+    gx.fillStyle=g;gx.fillRect(0,0,GW,GH);
+  }
+  const sz=Math.min(2.6,.9+Math.log2(gs)*.12);gx.globalAlpha=.85;
+  for(const st of GSTARS){
+    const a=st.a+galT*gom(st),px=X(Math.cos(a)*st.r),py=Y(Math.sin(a)*st.r);
+    if(px<-4||py<-4||px>GW+4||py>GH+4)continue;
+    const z=st.z*sz;gx.fillStyle=st.c;gx.fillRect(px-z/2,py-z/2,z,z);
+  }
+  gx.globalAlpha=1;
+  const bhA=Math.min(1,Math.max(0,Math.log(gs/4)/Math.log(10)));
+  if(bhA>0)drawBH(cx,cy,S*BHK,bhA);
+  if(fs){sysSX=X(sp.x)-CX;sysSY=Y(sp.y)-CY}
+  if(gs<40||fs){
+    const ux=X(sp.x),uy=Y(sp.y),ma=fs?1:Math.min(1,Math.max(0,(40-gs)/20)),pr=10+3*Math.sin(now/300);
+    gx.globalAlpha=ma;gx.strokeStyle='#ffd23f';gx.lineWidth=2.5;gx.beginPath();gx.arc(ux,uy,pr,0,6.283);gx.stroke();
+    gx.fillStyle='#ffd23f';gx.beginPath();gx.arc(ux,uy,4,0,6.283);gx.fill();
+    pillText(gLabel('sunHere'),ux,uy+18,'#ffd23f','#2a1650');gx.globalAlpha=1;
+  }
+  if(gs<2&&galMode==='gal'&&!an){gx.globalAlpha=.9;pillText(gLabel('bhHere'),cx,cy+GR*.2,'#fff8ec','#1d1033');gx.globalAlpha=1}
+  requestAnimationFrame(galFrame);
+}
+function galCard(){
+  const d=GT[galMode][lang];
+  $('gkind').textContent=d.kind;$('gname').textContent=d.n;$('gkj').textContent=lang==='ja'?d.kj:'';
+  $('gfacts').innerHTML=d.f.map(t=>`<li>${t}</li>`).join('');
+  $('gcard').style.setProperty('--k',galMode==='bh'?'#ff9a4a':'#c9c4ff');
+  $('galT').textContent=lang==='ja'&&kanjiOnly&&d.kj?d.kj:d.n;
+  $('galIn').hidden=galMode!=='gal';$('galOut').hidden=galMode!=='bh';
+}
+function galSpeak(){const d=GT[galMode][lang];talk([d.hi,...d.f],k=>hl(k-1))}
+function openGal(){
+  if(!sysOn||sysAnim||galOn)return;
+  hush();A();whoosh();$('sysBubble').hidden=true;
+  galOn=true;galMode='gal';gal.style.opacity=0;gal.hidden=false;galCard();$('gcard').classList.add('hid');galLayout();galLast=0;gs=GS0;
+  galAnim={kind:'enter',s1:GS0,s2:1,dur:reduce?10:3400,t0:performance.now(),done:()=>{sys.hidden=true;$('gcard').classList.remove('hid');galSpeak()}};
+  requestAnimationFrame(galFrame);
+}
+function galZoom(dir,after){
+  if(!galOn||galAnim)return;
+  hush();whoosh();$('gcard').classList.add('hid');
+  galAnim={kind:dir,s1:dir==='in'?1:GSB,s2:dir==='in'?GSB:1,dur:reduce?10:3000,t0:performance.now(),done:()=>{
+    galMode=dir==='in'?'bh':'gal';galCard();
+    if(after)after();else{$('gcard').classList.remove('hid');galSpeak()}
+  }};
+}
+function closeGal(){
+  if(!galOn||galAnim)return;
+  const back=()=>{
+    hush();whoosh();sys.hidden=false;sysLayout();$('gcard').classList.add('hid');
+    galAnim={kind:'exit',s1:1,s2:GS0,dur:reduce?10:2800,t0:performance.now(),done:()=>{galOn=false;gal.hidden=true;sysVis=1;talk([tr('sysTalk')])}};
+  };
+  if(galMode==='bh')galZoom('out',back);else back();
+}
+$('sysOut').onclick=openGal;
+$('galIn').onclick=()=>galZoom('in');
+$('galOut').onclick=()=>galZoom('out');
+$('galBack').onclick=closeGal;
+$('ghear').onclick=()=>{A();if(!galAnim)galSpeak()};
+gc.onclick=e=>{
+  if(galAnim||galMode!=='gal')return;
+  const r=gc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,sp=sunG();
+  if(Math.hypot(x-GCX,y-GCY)<GR*.2)galZoom('in');
+  else if(Math.hypot(x-(GCX+sp.x*GR),y-(GCY+sp.y*GR))<40)closeGal();
+};
+window.__jaLines=()=>{
+  const o=lang,out=new Set();lang='ja';
+  B.forEach((b,j)=>{stopParts(j).forEach(t=>out.add(t));out.add(tr('secret')+' '+L(j).x);MEDIA[j].forEach(m=>out.add(capOf(j,m)))});
+  tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
+  ['gal','bh'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t))});
+  GT.comet.ja.f.forEach(t=>out.add(t));
+  lang=o;return[...out];
+};
 
 /* ---------- state ---------- */
 const H=window.claude?.hot;
-H?.snapshot?.(()=>({i,v:[...visited],st:started,m:muted,l:lang,mu:musicOn}));
+H?.snapshot?.(()=>({i,v:[...visited],st:started,m:muted,l:lang,mu:musicOn,k:kanjiOnly}));
 function start(d){
   d=d||{};
   if(Number.isInteger(d.i)&&B[d.i])i=d.i;
@@ -781,6 +1052,8 @@ function start(d){
   if(d.l==='ja'||d.l==='en')lang=d.l;
   else{try{const sv=localStorage.getItem('rts-lang');if(sv==='ja'||sv==='en')lang=sv;else if(/^ja/i.test(navigator.language||''))lang='ja'}catch(e){}}
   if(d.mu===false)musicOn=false;
+  try{kanjiOnly=localStorage.getItem('rts-kanji')==='1'}catch(e){}
+  if(d.k!=null)kanjiOnly=!!d.k;
   drawMusic();applyLang();
   drawStage();drawCard();drawMap();drawButtons();
 }
