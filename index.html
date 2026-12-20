@@ -80,7 +80,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .big:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
 .map{position:relative;display:flex;gap:8px;overflow-x:auto;padding:22px 6px 6px;scrollbar-width:thin;align-items:center}
 .dot{flex:none;width:44px;height:44px;border-radius:50%;position:relative;padding:0}
-.dot i{position:absolute;inset:5px;border-radius:50%;filter:grayscale(1) brightness(.55);transition:filter .4s}
+.dot i{position:absolute;inset:5px;border-radius:50%}
 .dot.seen i{filter:none}
 .map.dock{overflow:visible;z-index:5}
 .map.dock .dot{transition:transform .09s linear;transform-origin:50% 100%}
@@ -1004,8 +1004,8 @@ async function blastOff(){
   }
   c.className='word';c.textContent=tr('blastW');talk([tr('blastW')]);tone(260,900,.8,'sawtooth',.06);
   await wait(800);
-  ov.hidden=true;started=true;drawButtons();
-  fly(0);
+  ov.hidden=true;started=true;visited.add(i);drawButtons();drawMap();
+  openSys();
 }
 function setMute(m){
   muted=m;$('mute').innerHTML=m?SPK_OFF:SPK_ON;
