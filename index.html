@@ -194,6 +194,9 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .cviz .globe3d{position:absolute;inset:auto;left:50%;top:50%;width:min(80px,90%);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
 .ground{position:absolute;left:4px;right:4px;bottom:0;height:16px;border-radius:8px 8px 4px 4px}
 .astro{position:absolute;left:50%;bottom:14px;width:clamp(30px,3.4vw,42px);transform-origin:50% 100%}
+#uni{position:fixed;inset:0;z-index:17;overflow:hidden;background:#05030f;transition:opacity .5s}
+#uni[hidden]{display:none}
+#unic{position:absolute;inset:0;width:100%;height:100%}
 #scl{position:fixed;inset:0;z-index:16;overflow:hidden;background:#0c0624;transition:opacity .6s}
 #scl[hidden]{display:none}
 #sclc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -329,6 +332,17 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="cmpwrap"><div class="cmpgrid" id="cmpGrid"></div></div>
   <div class="sclcap" id="cmpCap"></div>
 </div>
+<div id="uni" hidden>
+  <canvas id="unic"></canvas>
+  <div class="sysbar" id="unibar">
+    <h2 id="uniT"></h2>
+    <div class="hb">
+      <button class="pill" id="uniAgain"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span data-t="again2">Again</span></button>
+      <button class="pill home" id="uniBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toGal">Back to the Milky Way</span></button>
+    </div>
+  </div>
+  <div class="sclcap" id="uniCap"></div>
+</div>
 <div id="gal" hidden>
   <canvas id="galc"></canvas>
   <div class="sysbar" id="galbar">
@@ -336,6 +350,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <div class="hb">
       <button class="pill zoom" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="toCenter">Zoom to the middle</span></button>
       <button class="pill zoom" id="galOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c1.5-1.8 4.5-1.2 5 1.2.6 3-3 5.6-6.6 4.8C6.5 17 5 12.5 7.3 9 9.6 5.6 15 5 18.6 7.7"/><path d="M12 12c-1.5 1.8-4.5 1.2-5-1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span data-t="toGalaxy">Back out</span></button>
+      <button class="pill zoom" id="galUni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="8" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1.3" fill="currentColor"/><circle cx="9.5" cy="16" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="galBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
     </div>
   </div>
@@ -547,7 +562,12 @@ const T={
   capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
 };
 let lang='en',kanjiOnly=false;
-Object.assign(T.en,{cmpBtn:'Compare',cmpTitle:'Compare the planets',tTemp:'Hot & cold',tDay:'Day',tYear:'Year',tGrav:'Gravity',fPlanets:'Planets',fDwarfs:'Dwarf planets',fMoons:'Moons',water:'Water freezes',
+Object.assign(T.en,{toUni:'Zoom out more',toGal:'Back to the Milky Way',again2:'Again',
+ uMW:'Our Milky Way',uAnd:'Andromeda galaxy',uLG:'The Local Group',uLan:'Laniakea supercluster',uObs:'The observable universe',uHere:'We are here',uEdge:'Edge of what we can see',
+ uSay1:"Our whole Milky Way is shrinking to a tiny speck. There's our neighbor, the Andromeda galaxy!",
+ uSay2:"This is the whole observable universe! Every tiny dot is a galaxy, and each galaxy has billions of stars. Galaxies line up in long threads, like a giant spider web. Our Milky Way is one tiny speck in the middle.",
+ uCap:{mw:'Our Milky Way galaxy: about 100,000 light years across.',lg:'The Local Group: our galaxy, Andromeda and about 80 small galaxies.',lan:'Laniakea: our supercluster, with about 100,000 galaxies.',obs:'The observable universe: about 2 trillion galaxies, as far as light has had time to reach us.'},
+cmpBtn:'Compare',cmpTitle:'Compare the planets',tTemp:'Hot & cold',tDay:'Day',tYear:'Year',tGrav:'Gravity',fPlanets:'Planets',fDwarfs:'Dwarf planets',fMoons:'Moons',water:'Water freezes',
  tempSay:"Which planet is the hottest? Venus! Its thick clouds trap the heat. The planets far from the Sun are freezing cold.",
  daySay:"A day is one spin. Jupiter spins the fastest, so a day there is only about 10 hours. Venus spins so slowly that one day lasts 117 Earth days!",
  yearSay:"A year is one trip around the Sun. Mercury zooms around in just 88 days. Neptune takes 165 years!",
@@ -561,7 +581,12 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
 Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
-Object.assign(T.ja,{cmpBtn:'くらべる',cmpTitle:'わくせいを くらべよう',tTemp:'あつい・さむい',tDay:'いちにち',tYear:'いちねん',tGrav:'じゅうりょく',fPlanets:'わくせい',fDwarfs:'わいわくせい',fMoons:'つき',water:'みずが こおる',
+Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
+ uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
+ uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
+ uSay2:'これが みえる うちゅう ぜんぶ! ちいさな てんの ひとつ ひとつが ぎんが なんだ。ぎんがには ほしが なんおくこも あるよ。ぎんがは くもの すみたいに ながく つながって いるんだ。あまのがわ ぎんがは まんなかの ちいさな ひとつぶ だよ。',
+ uCap:{mw:'あまのがわ ぎんが: はしから はしまで ひかりで 10まんねん。',lg:'ぎんがの なかま: あまのがわ、アンドロメダ、ちいさな ぎんがが 80こくらい。',lan:'ラニアケア: ぎんがが 10まんこくらい あつまって いるよ。',obs:'みえる うちゅう: ぎんがが 2ちょうこくらい あるんだ。'},
+cmpBtn:'くらべる',cmpTitle:'わくせいを くらべよう',tTemp:'あつい・さむい',tDay:'いちにち',tYear:'いちねん',tGrav:'じゅうりょく',fPlanets:'わくせい',fDwarfs:'わいわくせい',fMoons:'つき',water:'みずが こおる',
  tempSay:'いちばん あつい わくせいは きんせい! ぶあつい くもが ねつを とじこめるんだ。たいようから とおい わくせいは とっても さむいよ。',
  daySay:'いちにちは いっかい まわる じかん。もくせいは いちばん はやく まわるから、いちにちは 10じかんくらい。きんせいは とても ゆっくりで、いちにちが ちきゅうの 117にちぶん も あるんだ!',
  yearSay:'いちねんは たいようを いっしゅう する じかん。すいせいは たった 88にちで ひとまわり。かいおうせいは 165ねんも かかるよ!',
@@ -1670,8 +1695,98 @@ function galCard(){
   $('gfacts').innerHTML=d.f.map(t=>`<li>${t}</li>`).join('');
   $('gcard').style.setProperty('--k',galMode==='bh'?'#ff9a4a':'#c9c4ff');
   $('galT').textContent=lang==='ja'&&kanjiOnly&&d.kj?d.kj:d.n;
-  $('galIn').hidden=galMode!=='gal';$('galOut').hidden=galMode!=='bh';
+  $('galIn').hidden=$('galUni').hidden=galMode!=='gal';$('galOut').hidden=galMode!=='bh';
 }
+/* ---------- out to the whole observable universe (distances in Milky Way radii) ---------- */
+const uni=$('uni'),uc=$('unic'),ux=uc.getContext('2d');
+let uniOn=false,uAnim=null,uZ=1,uSnap=null,uW=0,uH=0,uPts=null,uStage='';
+const U_END=930000;
+function rng(seed){let x=seed>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
+function web(R,nodes,pts,seed,cx,cy){
+  const r=rng(seed),N=[[cx,cy]];
+  while(N.length<nodes){const a=r()*6.283,d=R*Math.sqrt(r());N.push([cx+Math.cos(a)*d,cy+Math.sin(a)*d])}
+  const segs=[];N.forEach((p,k)=>{const nb=N.map((q,m)=>[Math.hypot(q[0]-p[0],q[1]-p[1]),m]).sort((a,b)=>a[0]-b[0]).slice(1,4);nb.forEach(([d,m])=>{if(m>k||d>R*.5)segs.push([p,N[m]])})});
+  const out=[];
+  for(let k=0;k<pts;k++){
+    if(r()<.3){const n=N[(r()*N.length)|0],a=r()*6.283,d=R*.025*Math.pow(r(),2);out.push([n[0]+Math.cos(a)*d,n[1]+Math.sin(a)*d,r()])}
+    else{const g=segs[(r()*segs.length)|0],t=r(),j=R*.012;out.push([g[0][0]+(g[1][0]-g[0][0])*t+(r()-.5)*j,g[0][1]+(g[1][1]-g[0][1])*t+(r()-.5)*j,r()])}
+  }
+  return out.filter(p=>Math.hypot(p[0],p[1])<R*1.02);
+}
+function uniLayout(){
+  const d=Math.min(devicePixelRatio||1,2);uW=innerWidth;uH=innerHeight;uc.width=uW*d;uc.height=uH*d;ux.setTransform(d,0,0,d,0,0);
+  if(!uPts)uPts={lg:web(100,14,220,7,0,0),lan:web(5200,40,1400,11,-900,600),obs:web(U_END,170,5200,23,0,0)};
+}
+const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function uLabel(t,x,y,c,sz){ux.font=`600 ${sz||15}px Fredoka,"M PLUS Rounded 1c",sans-serif`;ux.textAlign='center';ux.textBaseline='middle';ux.fillStyle=c||'#fff';ux.fillText(t,x,y)}
+function uniFrame(now){
+  if(!uniOn)return;
+  if(uAnim){const p=Math.min(1,(now-uAnim.t0)/uAnim.dur),e=ease(p);uZ=Math.exp(Math.log(uAnim.a)+(Math.log(uAnim.b)-Math.log(uAnim.a))*e);if(p>=1){const cb=uAnim.done;uAnim=null;if(cb)cb()}}
+  const top=$('unibar').offsetHeight,cx0=GCX,cy0=GCY,cx1=uW/2,cy1=top+(uH-top-90)/2;
+  const w=Math.min(1,Math.log(uZ)/Math.log(40)),cx=cx0+(cx1-cx0)*w,cy=cy0+(cy1-cy0)*w;
+  const k=GR/uZ; // pixels per Milky Way radius
+  ux.clearRect(0,0,uW,uH);
+  const P=(x,y)=>[cx+x*k,cy+y*k];
+  // the Milky Way itself (a snapshot of the galaxy view), shrinking
+  if(uSnap&&GR*1/uZ>1.5){const s=1/uZ;ux.save();ux.globalAlpha=Math.min(1,GR*s/6);ux.translate(cx,cy);ux.scale(s,s);ux.drawImage(uSnap,-cx0,-cy0,uW,uH);ux.restore()}
+  else{ux.fillStyle='#ffe9b0';ux.beginPath();ux.arc(cx,cy,1.4,0,6.283);ux.fill()}
+  // the Local Group: Andromeda, Triangulum, the Magellanic Clouds and small galaxies
+  const lgA=sm(1.5,6,uZ)*(1-sm(3000,20000,uZ));
+  if(lgA>0){
+    ux.globalAlpha=lgA;
+    for(const [gxw,gyw,sz,ang,ar] of [[50,-18,1.5,.6,.32],[48,-30,.4,-.3,.6],[3.2,2,.18,0,.7],[3.8,2.7,.1,0,.7]]){
+      const [x,y]=P(gxw,gyw),r=Math.max(1.2,sz*k);
+      const g=ux.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,240,210,.95)');g.addColorStop(.35,'rgba(200,190,255,.5)');g.addColorStop(1,'rgba(120,110,220,0)');
+      ux.save();ux.translate(x,y);ux.rotate(ang);ux.scale(1,ar);ux.translate(-x,-y);ux.fillStyle=g;ux.beginPath();ux.arc(x,y,r,0,6.283);ux.fill();ux.restore();
+    }
+    ux.fillStyle='rgba(220,215,255,.8)';for(const q of uPts.lg){const [x,y]=P(q[0],q[1]);ux.fillRect(x,y,1.3,1.3)}
+    const [ax,ay]=P(50,-18);if(k*50>70)uLabel(tr('uAnd'),ax,ay-Math.max(14,1.5*k*.4)-10,'#c9c4ff');
+    const lr=100*k;if(lr>50&&lr<2.2*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(25,-10),lr*.7,0,6.283);ux.stroke();ux.setLineDash([]);if(lr<900)uLabel(tr('uLG'),P(25,-10)[0],P(25,-10)[1]-lr*.7-14,'#ffd23f')}
+    ux.globalAlpha=1;
+  }
+  // our supercluster, Laniakea
+  const lanA=sm(400,3000,uZ)*(1-sm(1.5e5,6e5,uZ));
+  if(lanA>0){ux.globalAlpha=lanA;ux.fillStyle='rgba(200,210,255,.85)';for(const q of uPts.lan){const [x,y]=P(q[0],q[1]);if(x>-5&&x<uW+5&&y>-5&&y<uH+5)ux.fillRect(x,y,1.2+q[2],1.2+q[2])}
+    const lr=5200*k;if(lr<1.4*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(-900,600),lr,0,6.283);ux.stroke();ux.setLineDash([]);uLabel(tr('uLan'),P(-900,600)[0],P(-900,600)[1]-lr-14,'#ffd23f')}
+    ux.globalAlpha=1}
+  // the cosmic web of the whole observable universe, with the Big Bang's glow at the edge
+  const obsA=sm(3e4,2.5e5,uZ);
+  if(obsA>0){
+    ux.globalAlpha=obsA;
+    for(const q of uPts.obs){const [x,y]=P(q[0],q[1]);if(x<-5||x>uW+5||y<-5||y>uH+5)continue;ux.fillStyle=q[2]<.15?'rgba(255,200,160,.9)':q[2]<.5?'rgba(170,190,255,.8)':'rgba(230,225,255,.75)';const s2=.9+q[2]*1.2;ux.fillRect(x,y,s2,s2)}
+    const R=U_END*k,[ex,ey]=P(0,0),g=ux.createRadialGradient(ex,ey,R*.9,ex,ey,R*1.06);
+    g.addColorStop(0,'rgba(255,120,60,0)');g.addColorStop(.55,'rgba(255,140,70,.35)');g.addColorStop(1,'rgba(255,120,60,0)');ux.fillStyle=g;ux.beginPath();ux.arc(ex,ey,R*1.06,0,6.283);ux.fill();
+    if(R<Math.min(uW,uH))uLabel(tr('uEdge'),ex,ey-R-16,'#ffb07a',14);
+    ux.globalAlpha=1;
+  }
+  // "we are here" marker once the Milky Way is a speck
+  const hereA=sm(8,30,uZ);
+  if(hereA>0){ux.globalAlpha=hereA;ux.strokeStyle='#ffd23f';ux.lineWidth=2;ux.beginPath();ux.arc(cx,cy,9+Math.sin(now/300)*1.5,0,6.283);ux.stroke();uLabel(tr('uHere'),cx,cy+24,'#ffd23f',14);ux.globalAlpha=1}
+  else if(uZ<4)uLabel(tr('uMW'),cx,cy+GR/uZ+18,'#fff',16);
+  // caption follows the zoom
+  const st=uZ<6?'mw':uZ<1500?'lg':uZ<2e5?'lan':'obs';
+  if(st!==uStage){uStage=st;$('uniCap').textContent=tr('uCap')[st];$('uniT').textContent=tr({mw:'uMW',lg:'uLG',lan:'uLan',obs:'uObs'}[st])}
+  requestAnimationFrame(uniFrame);
+}
+function uniZoom(){
+  hush();whoosh();uStage='';
+  const top=$('unibar').offsetHeight,fit=Math.min(uW,uH-top-90)*.45;
+  const zEnd=GR*U_END/fit;
+  uAnim={a:1,b:zEnd,t0:performance.now(),dur:reduce?10:11000,done:()=>{chime();talk([tr('uSay2')])}};
+  setTimeout(()=>{if(uniOn&&uAnim)talk([tr('uSay1')])},900);
+}
+function openUni(){
+  if(!galOn||galAnim||uniOn||galMode!=='gal')return;
+  A();uSnap=document.createElement('canvas');uSnap.width=gc.width;uSnap.height=gc.height;uSnap.getContext('2d').drawImage(gc,0,0);
+  uniOn=true;uni.style.opacity=0;uni.hidden=false;uniLayout();uZ=1;
+  requestAnimationFrame(()=>uni.style.opacity=1);requestAnimationFrame(uniFrame);uniZoom();
+}
+function closeUni(){
+  if(!uniOn)return;hush();whoosh();
+  uAnim={a:uZ,b:1,t0:performance.now(),dur:reduce?10:3500,done:()=>{uni.style.opacity=0;setTimeout(()=>{uniOn=false;uni.hidden=true;galSpeak()},reduce?0:500)}};
+}
+$('galUni').onclick=openUni;$('uniBack').onclick=closeUni;$('uniAgain').onclick=()=>{if(!uAnim){uZ=1;uniZoom()}};
+addEventListener('resize',()=>{if(uniOn)uniLayout()});
 function galSpeak(){const d=GT[galMode][lang];talk([d.hi,...d.f],k=>hl(k-1))}
 function openGal(){
   if(!sysOn||sysAnim||galOn)return;
@@ -1714,7 +1829,7 @@ window.__jaLines=()=>{
   ['gal','bh'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t))});
   GT.comet.ja.f.forEach(t=>out.add(t));
   out.add(tr('tapMoon'));
-  ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
+  ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   Object.keys(MOONS).forEach(id=>{moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
   lang=o;return[...out];
 };

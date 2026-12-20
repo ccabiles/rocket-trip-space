@@ -23,6 +23,13 @@ flies over to it.
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
 - **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
   middle of the galaxy to see its giant black hole, Sagittarius A*
+- **Zoom out to the universe** from the Milky Way: the Local Group, the Laniakea supercluster, then the whole
+  observable universe, with "We are here" marked all the way
+- **Compare** button in the solar system view: hottest and coldest, length of day and year, and gravity shown by an
+  astronaut jumping on each planet
+- In **Real sizes**, checkboxes hide planets, dwarf planets or moons
+- Each info page shows the object's astronomical symbol and how many moons it has, with a button to show them
+- On computers, the row of planets at the bottom magnifies under the mouse like a dock and shows each name
 - Japanese read-aloud plays pre-recorded clips from `audio/ja/` (named by a hash of each line, listed in
   `audio/ja/index.json`), so it works in any browser, including Firefox. If you change a Japanese line, its
   clip must be recorded again, or that line falls back to the device's own Japanese voice.
