@@ -8,8 +8,43 @@ planets Ceres, Pluto, Haumea, Makemake and Eris.
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
 - Tap the planet to hear a secret fact
 - Places visited light up like stickers; finish the trip for a celebration
+- **Zoom out** to see the whole solar system with every planet orbiting the Sun; tap one to fly there
+- Real spacecraft and telescope photos of each stop, plus spinning globes made from real surface maps
+- **English or Japanese** (にほんご): text and read-aloud voice switch together
+- Gentle space music, made live in the browser (music button to turn it off)
 
-It's a single `index.html` file with no build step. Open it in a browser, or turn on
+It's one `index.html` file plus the pictures in `img/`, with no build step. Open it in a browser, or turn on
 GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) to get a link.
 
 Read-aloud uses the browser's built-in speech voice, so it sounds different on each device.
+
+## Picture credits
+
+Photos and maps come from Wikimedia Commons. Most are NASA images in the public domain; the rest are used under the licence shown.
+
+- `orig-haumea`: Stephanie Hoover · CC0 · [File:Haumea Rotation.gif](https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif)
+- `photo-belt`: NASA/JPL-Caltech/UCAL/MPS/DLR/IDA · Public domain · [File:Vesta full mosaic.jpg](https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg)
+- `photo-ceres`: Justin Cowart · Public domain · [File:Ceres - RC3 - Haulani Crater (22381131691) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg)
+- `photo-earth`: NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans · Public domain · [File:The Earth seen from Apollo 17.jpg](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg)
+- `photo-eris`: NASA, ESA, and M. Brown · Public domain · [File:Eris and dysnomia2.jpg](https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg)
+- `photo-jupiter`: NASA, ESA, and A. Simon (Goddard Space Flight Center) · Public domain · [File:Jupiter and its shrunken Great Red Spot.jpg](https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg)
+- `photo-makemake`: NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute) · CC BY 4.0 · [File:Makemake and Its Moon (Artist's Concept).jpg](https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg)
+- `photo-mars`: ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO · CC BY-SA 3.0 igo · [File:OSIRIS Mars true color.jpg](https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg)
+- `photo-mercury`: NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington · Public domain · [File:Mercury in true color.jpg](https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg)
+- `photo-moon`: Gregory H. Revera · CC BY-SA 3.0 · [File:FullMoon2010.jpg](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg)
+- `photo-neptune`: NASA / JPL / Voyager-ISS / Aster Cowart · Public domain · [File:Neptune - Voyager 2 (29347980845) flatten crop.jpg](https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg)
+- `photo-pluto`: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker · Public domain · [File:Pluto in True Color - High-Res.jpg](https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg)
+- `photo-saturn`: NASA / JPL / Space Science Institute · Public domain · [File:Saturn during Equinox.jpg](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg)
+- `photo-sun`: NASA/SDO (AIA) · Public domain · [File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg](https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg)
+- `photo-uranus`: NASA/JPL-Caltech · Public domain · [File:Uranus2.jpg](https://commons.wikimedia.org/wiki/File:Uranus2.jpg)
+- `photo-venus`: NASA or Ricardo Nunes · Public domain · [File:Venus-real color.jpg](https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg)
+- `tex-earth`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k earth daymap.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg)
+- `tex-jupiter`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k jupiter.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg)
+- `tex-mars`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k mars.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg)
+- `tex-mercury`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k mercury.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg)
+- `tex-moon`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k moon.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg)
+- `tex-neptune`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k neptune.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg)
+- `tex-saturn`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k saturn.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg)
+- `tex-sun`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k sun.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg)
+- `tex-uranus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k uranus.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg)
+- `tex-venus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k venus atmosphere.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg)
