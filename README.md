@@ -16,8 +16,9 @@ planets Ceres, Pluto, Haumea, Makemake and Eris.
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
 - **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
   middle of the galaxy to see its giant black hole, Sagittarius A*
-- Japanese read-aloud uses the device's Japanese voice. Pre-recorded clips can be added in
-  `audio/ja/` (named by a hash of each line, listed in `audio/ja/index.json`) for browsers that have none
+- Japanese read-aloud plays pre-recorded clips from `audio/ja/` (named by a hash of each line, listed in
+  `audio/ja/index.json`), so it works in any browser, including Firefox. If you change a Japanese line, its
+  clip must be recorded again, or that line falls back to the device's own Japanese voice.
 
 It's one `index.html` file plus the pictures in `img/`, with no build step. Open it in a browser, or turn on
 GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) to get a link.
@@ -54,3 +55,8 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `tex-sun`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k sun.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg)
 - `tex-uranus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k uranus.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg)
 - `tex-venus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k venus atmosphere.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg)
+
+## Voice credits
+
+Japanese voice clips were made with [Open JTalk](https://open-jtalk.sourceforge.net/) (via pyopenjtalk),
+using the HTS voice "NIT ATR503 M001" by the Nagoya Institute of Technology (CC BY 3.0).
