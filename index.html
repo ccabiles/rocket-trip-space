@@ -126,7 +126,11 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #sys .hint{bottom:16px;position:absolute}
 /* photos, language, music */
 .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-.kj{font-size:15px;opacity:.75;margin:-4px 0 8px}
+.kj{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;color:var(--k);margin:0 0 8px}
+.vnote{background:#fff8ec;color:#1d1033;border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:15px;line-height:1.45;position:relative;padding-right:44px}
+.vnote[hidden]{display:none}
+.vnote b{display:block;font-size:16px}
+.vnote button{position:absolute;top:4px;right:4px;width:40px;height:40px;font-size:22px;color:#1d1033}
 .media{display:flex;gap:10px;flex:none;padding-top:4px}
 .tile{width:clamp(76px,8.5vw,108px);display:grid;gap:4px;justify-items:center;padding:0;font-size:14px;font-weight:500;color:#ddd6ff}
 .pic{width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;position:relative;background:#000;box-shadow:0 0 0 3px var(--card2);display:block}
@@ -150,7 +154,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 @keyframes turn{to{transform:translateX(-50%)}}
 .big,.pill,.lg{white-space:nowrap}
 :lang(ja) #facts li,:lang(ja) .ov p,:lang(ja) #lbc,:lang(ja) .bubble{word-break:keep-all;overflow-wrap:anywhere}
-@media(max-width:520px){.card h2{font-size:36px}.big{padding:0 20px;font-size:23px}}
+@media(max-width:520px){.card h2{font-size:36px}.kj{font-size:28px}.big{padding:0 20px;font-size:23px}}
 @keyframes bob{50%{transform:translateY(-3%)}}
 @keyframes float{50%{transform:translate(-50%,-62%) rotate(8deg)}}
 @keyframes spin{to{transform:rotate(1turn)}}
@@ -188,6 +192,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <section class="card" id="card" aria-live="polite">
       <span class="kind" id="kind">Planet</span><span class="stop" id="stop"></span>
       <div class="head"><div><h2 id="name">Earth</h2><div class="kj" id="kj"></div></div><div class="media" id="media"></div></div>
+      <div class="vnote" id="vnote" hidden><button id="vnx" aria-label="Close">×</button><b>このデバイスには にほんごの こえが ありません</b>This device has no Japanese voice installed, so it can't read aloud in Japanese yet. To add one: <br>· iPhone / iPad: Settings › Accessibility › Spoken Content › Voices › Japanese<br>· Android: Settings › Google Text-to-speech › Install voice data › Japanese<br>· Windows: Settings › Time &amp; language › Speech › Add voices › 日本語<br>· Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices › Japanese<br>Then reload this page. Or try Chrome or Edge, which include a Japanese voice.</div>
       <ul id="facts"></ul>
       <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
     </section>
@@ -495,18 +500,25 @@ const synth=window.speechSynthesis;
 const voices={en:null,ja:null};
 function pickVoice(){
   if(!synth)return;
-  const all=synth.getVoices(),en=all.filter(x=>/^en/i.test(x.lang)),ja=all.filter(x=>/^ja/i.test(x.lang));
+  const all=synth.getVoices(),lg=x=>(x.lang||'').replace('_','-'),en=all.filter(x=>/^en/i.test(lg(x))),ja=all.filter(x=>/^ja/i.test(lg(x))||/japan|日本|kyoko|otoya|nanami|haruka|ayumi|ichiro|sayaka/i.test(x.name));
   voices.en=en.find(x=>/samantha|google us english|aria|jenny|karen|moira/i.test(x.name))||en.find(x=>/en-US/i.test(x.lang))||en[0]||null;
-  voices.ja=ja.find(x=>/kyoko|nanami|google|o-ren|haruka/i.test(x.name))||ja[0]||null;
+  voices.ja=ja.find(x=>/kyoko|nanami|google|o-ren|haruka/i.test(x.name))||ja.find(x=>x.localService)||ja[0]||null;
+  voiceNote();
+}
+let vnClosed=false;
+function voiceNote(){
+  const n=$('vnote');if(!n)return;
+  n.hidden=vnClosed||lang!=='ja'||!synth||!synth.getVoices().length||!!voices.ja;
 }
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 function hush(){if(synth)synth.cancel();hl(-1)}
 function talk(parts,onStart){
   if(!synth||muted)return;
+  if(!voices[lang])pickVoice();
   synth.cancel();
   parts.forEach((t,k)=>{
     const u=new SpeechSynthesisUtterance(t);
-    u.lang=lang==='ja'?'ja-JP':'en-US';u.rate=lang==='ja'?.95:.88;u.pitch=1.15;if(voices[lang])u.voice=voices[lang];
+    u.lang=lang==='ja'?'ja-JP':'en-US';u.rate=lang==='ja'?.95:.88;u.pitch=1.15;try{if(voices[lang])u.voice=voices[lang]}catch(e){}
     if(onStart){u.onstart=()=>onStart(k);if(k===parts.length-1)u.onend=()=>onStart(-2)}
     synth.speak(u);
   });
@@ -598,6 +610,7 @@ function applyLang(){
   sbs.forEach((el,j)=>{el.querySelector('.sl').textContent=L(j).n;el.setAttribute('aria-label',L(j).n)});
   const tap=$('tap');if(tap)tap.setAttribute('aria-label',L(i).n);
   drawCard(busy?undefined:null);drawMap();
+  pickVoice();voiceNote();
 }
 function setLang(l){
   lang=l;try{localStorage.setItem('rts-lang',l)}catch(e){}
@@ -615,6 +628,7 @@ $('lang').onclick=()=>setLang(lang==='en'?'ja':'en');
 $('music').onclick=()=>{A();musicOn=!musicOn;if(musicOn)musicStart();else musicStop();drawMusic()};
 $('media').onclick=e=>{const t=e.target.closest('.tile');if(t)openLB(i,+t.dataset.m)};
 $('lbx').onclick=closeLB;
+$('vnx').onclick=()=>{vnClosed=true;voiceNote()};
 $('lb').onclick=e=>{if(e.target.id==='lb')closeLB()};
 addEventListener('pointerdown',()=>{if(started&&musicOn&&!MUS.timer)musicStart()});
 $('map').onclick=e=>{const d=e.target.closest('.dot');if(d&&started)fly(+d.dataset.j)};
