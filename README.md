@@ -74,6 +74,7 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `photo-triton`: NASA / Jet Propulsion Lab / U.S. Geological Survey · Public domain · [File:Triton moon mosaic Voyager 2 (large).jpg](https://commons.wikimedia.org/wiki/File:Triton_moon_mosaic_Voyager_2_(large).jpg)
 - `photo-uranus`: NASA/JPL-Caltech · Public domain · [File:Uranus2.jpg](https://commons.wikimedia.org/wiki/File:Uranus2.jpg)
 - `photo-venus`: NASA or Ricardo Nunes · Public domain · [File:Venus-real color.jpg](https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg)
+- `tex-charon`: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute · Public domain · [File:Charon map iau1803c.jpg](https://commons.wikimedia.org/wiki/File:Charon_map_iau1803c.jpg)
 - `tex-earth`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k earth daymap.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg)
 - `tex-jupiter`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k jupiter.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg)
 - `tex-mars`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k mars.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg)
