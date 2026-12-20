@@ -6,7 +6,7 @@
 <title>Rocket trip through space</title>
 <meta name="claude:search" content="An interactive space adventure for young children: fly a rocket from stop to stop through the solar system, from the Sun past every planet, the Moon, the asteroid belt and the dwarf planets Ceres, Pluto, Haumea, Makemake and Eris. Each stop shows a smiling cartoon planet with three simple facts read aloud, and tapping the planet reveals a secret fact. Big buttons, a starry night sky, whoosh sounds a sticker-style map of places visited, a zoom-out view of the whole solar system with the planets orbiting the Sun, real spacecraft photos and spinning globes, gentle space music, and a choice of English or Japanese, a comet on a stretched orbit, and moons that orbit their planets (tap a planet to see them), a zoom out to the Milky Way galaxy and into the black hole at its centre. A kids' planet learning game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+Symbols:wght@500&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#140b33;--ink:#fff8ec;--sun:#ffd23f;--go:#ff5a3c;--teal:#3ee0c5;--card:#21164d;--card2:#2d2066}
 *{box-sizing:border-box;min-width:0}
@@ -45,6 +45,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .bounce{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
 .rocket{position:absolute;left:3%;bottom:6%;width:clamp(80px,24cqmin,170px);z-index:4;transition:left .7s ease-in-out,bottom .7s ease-in-out,transform .7s ease-in-out;transform:rotate(-14deg);animation:hover 2.4s ease-in-out infinite}
 .rocket svg{display:block;width:100%;transition:transform .3s}
+.rocket .flame{transition:opacity .4s}.rocket.landed .flame{opacity:0}
 .flame{transform-origin:26px 30px;animation:flick .12s infinite alternate}
 .fly .rocket{left:50%;bottom:50%;transform:translate(-50%,50%) scale(1.35);animation:shake .12s infinite}
 .fly .flame{animation:flickbig .08s infinite alternate}
@@ -77,10 +78,15 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .go.ready{animation:pulse 1.4s ease-in-out infinite}
 .back{background:#3d2e85;box-shadow:0 7px 0 #221756}
 .big:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
-.map{display:flex;gap:8px;overflow-x:auto;padding:22px 6px 6px;scrollbar-width:thin;align-items:center}
+.map{position:relative;display:flex;gap:8px;overflow-x:auto;padding:22px 6px 6px;scrollbar-width:thin;align-items:center}
 .dot{flex:none;width:44px;height:44px;border-radius:50%;position:relative;padding:0}
 .dot i{position:absolute;inset:5px;border-radius:50%;filter:grayscale(1) brightness(.55);transition:filter .4s}
 .dot.seen i{filter:none}
+.map.dock{overflow:visible;z-index:5}
+.map.dock .dot{transition:transform .09s linear;transform-origin:50% 100%}
+.map .dot{transition:transform .25s ease-out}
+.dtip{position:fixed;z-index:40;transform:translate(-50%,-100%);background:rgba(20,12,50,.92);color:#fff;font-weight:600;font-size:15px;padding:4px 12px;border-radius:10px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.dtip[hidden]{display:none}
 .dot.cur{background:rgba(255,210,63,.22);box-shadow:0 0 0 3px var(--sun)}
 .dot.cur::after{content:"";position:absolute;left:50%;top:-20px;width:26px;height:15px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 15'%3E%3Cpath d='M13 15 2 2h22z' fill='%23ffd23f'/%3E%3C/svg%3E") center/contain no-repeat}
 
@@ -126,6 +132,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #sys .hint{bottom:16px;position:absolute}
 /* photos, language, music */
 .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.sym{font-family:'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif;font-size:clamp(30px,4.4vw,44px);line-height:1;color:var(--k);margin:0 0 8px}
+.sym:empty{display:none}
 .kj{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;color:var(--k);margin:0 0 8px}
 .vnote{background:#fff8ec;color:#1d1033;border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:15px;line-height:1.45;position:relative;padding-right:44px}
 .vnote[hidden]{display:none}
@@ -238,7 +246,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     </div>
     <section class="card" id="card" aria-live="polite">
       <span class="kind" id="kind">Planet</span><span class="stop" id="stop"></span>
-      <div class="head"><div><h2 id="name">Earth</h2><div class="kj" id="kj"></div></div><div class="media" id="media"></div></div>
+      <div class="head"><div><h2 id="name">Earth</h2><div class="kj" id="kj"></div><div class="sym" id="sym"></div></div><div class="media" id="media"></div></div>
       <div class="vnote" id="vnote" hidden><button id="vnx" aria-label="Close">×</button><b>このデバイスには にほんごの こえが ありません</b>This device has no Japanese voice installed, so it can't read aloud in Japanese yet. To add one: <br>· iPhone / iPad: Settings › Accessibility › Spoken Content › Voices › Japanese<br>· Android: Settings › Google Text-to-speech › Install voice data › Japanese<br>· Windows: Settings › Time &amp; language › Speech › Add voices › 日本語<br>· Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices › Japanese<br>Then reload this page. Or try Chrome or Edge, which include a Japanese voice.</div>
       <ul id="facts"></ul>
       <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
@@ -393,6 +401,7 @@ const B=[
   x:"A spaceship called Rosetta landed a little robot on a comet!"}
 ];
 const EARTH=3,COMETJ=15;
+const SYM=['\u2609','\u263F','\u2640','\u{1F728}','\u2642','','\u26B3','\u2643','\u2644','\u26E2','\u2646','\u2647','\u{1F77B}','\u{1F77C}','\u2BF0','\u2604'];
 const KJ={star:'こうせい',planet:'わくせい',moon:'えいせい',belt:'しょうわくせいたい',comet:'ほうきぼし',dwarf:'わいわくせい'};
 const JA=[
  {n:'たいよう',kj:'太陽',f:['たいようは ほし だよ。とても あつい ガスの おおきな たま なんだ。','ひかりを くれて、ちきゅうを あたためて くれるよ。','とても おおきくて、ちきゅうが およそ 100まんこも はいるんだ!'],x:'たいようを ぜったいに じっと みては だめ。まぶしすぎて めを いためるよ!'},
@@ -495,7 +504,7 @@ const T={
   capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
 };
 let lang='en',kanjiOnly=false;
-Object.assign(T.en,{scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Sizes',tabDist:'Distances',tabBoth:'Both',sortBig:'Biggest to smallest',sortOrder:'Back in order',sclNext:'Next',sclPrev:'Back',
+Object.assign(T.en,{symTip:'Astronomical symbol',scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Sizes',tabDist:'Distances',tabBoth:'Both',sortBig:'Biggest to smallest',sortOrder:'Back in order',sclNext:'Next',sclPrev:'Back',
  sizeSay:"Here is everything at its real size! The Sun is so big that only its edge fits on the screen.",
  bigSay:"Now from biggest to smallest! Jupiter is the biggest planet, and the little comet is the smallest of all.",
  orderSay:"Back in order, going out from the Sun.",
@@ -503,7 +512,7 @@ Object.assign(T.en,{scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Sizes',
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
 Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
-Object.assign(T.ja,{scaleBtn:'ほんとうの おおきさ',sclTitle:'ほんとうの おおきさ',tabSize:'おおきさ',tabDist:'きょり',tabBoth:'りょうほう',sortBig:'おおきい じゅん',sortOrder:'もとの じゅん',sclNext:'つぎ',sclPrev:'もどる',
+Object.assign(T.ja,{symTip:'てんもんの きごう',scaleBtn:'ほんとうの おおきさ',sclTitle:'ほんとうの おおきさ',tabSize:'おおきさ',tabDist:'きょり',tabBoth:'りょうほう',sortBig:'おおきい じゅん',sortOrder:'もとの じゅん',sclNext:'つぎ',sclPrev:'もどる',
  sizeSay:'ぜんぶ ほんとうの おおきさ だよ! たいようは おおきすぎて、はじっこしか みえないね。',
  bigSay:'おおきい じゅんに ならべたよ! いちばん おおきい わくせいは もくせい。いちばん ちいさいのは ほうきぼし だよ。',
  orderSay:'たいようから じゅんばんに もどしたよ。',
@@ -555,7 +564,7 @@ function drawCard(flyingTo){
     $('card').style.setProperty('--k','#c9c4ff');$('card').classList.remove('flying');
     $('kind').textContent=tr('moonOf')(l.n);
     $('stop').textContent=tr('stop').replace('{a}',j+1).replace('{b}',B.length);
-    $('name').textContent=mName(moonSel);$('kj').textContent=lang==='ja'?mo.ja.kj:'';
+    $('name').textContent=mName(moonSel);$('kj').textContent=lang==='ja'?mo.ja.kj:'';$('sym').textContent=moonSel==='moon'?'\u263E':'';
     $('facts').innerHTML=(lang==='ja'?mo.ja.f:mo.f).map(t=>`<li>${t}</li>`).join('');
     $('media').innerHTML=mo.media.map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
     $('toPlanetT').textContent=tr('toPlanet')(l.n);
@@ -566,7 +575,7 @@ function drawCard(flyingTo){
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
   $('stop').textContent=tr('stop').replace('{a}',j+1).replace('{b}',B.length);
   $('name').textContent=l.n;
-  $('kj').textContent=lang==='ja'?JA[j].kj:'';
+  $('kj').textContent=lang==='ja'?JA[j].kj:'';$('sym').textContent=SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
   $('facts').innerHTML=flyingTo!=null?'':l.f.map(t=>`<li>${t}</li>`).join('');
   $('media').innerHTML=flyingTo!=null?'':MEDIA[j].map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
 }
@@ -836,7 +845,7 @@ function moonFrame(now){
     const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,sz=Math.max(30,bw*MOONS[id].sz);
     el.style.width=el.style.height=sz+'px';el.style.transform=`translate(${x-sz/2}px,${y-sz/2}px)`;
     el.style.zIndex=Math.sin(a)>0?5:1;el.classList.toggle('sel',moonSel===id);
-    if(rk&&rk.id===id)rocketStep(now,x,y,sz,sr);
+    if(rk&&rk.id===id)rocketStep(now,x,y,sz,sr,el.style.zIndex);
   });
   moonRAF=requestAnimationFrame(moonFrame);
 }
@@ -848,20 +857,26 @@ function rocketGo(id){
   rk={id,t0:performance.now(),x0:x,y0:y,lx:x,ly:y,w:rr.width};
   rocketEl.style.transition='none';rocketEl.style.animation='none';
 }
-function rocketStep(now,mx,my,msz,sr){
-  const w=rocketEl.offsetWidth||rk.w,sc=Math.min(.75,Math.max(.4,msz*1.7/w)),dur=reduce?1:1150;
-  const tx=mx-msz/2-w*sc*.92-w*(1-sc)/2,tb=sr.height-my-w*.25;
+function rocketStep(now,mx,my,msz,sr,z){
+  // fly over, then turn upright and touch down tail-first on top of the moon
+  const w=rocketEl.offsetWidth||rk.w,h=w/2,sc=Math.min(.6,Math.max(.28,msz*1.6/w)),dur=reduce?1:1500;
+  const top=my-msz/2+1,tx=mx-w/2,tb=sr.height-(top-w*sc/2+w*sc*.2)-h/2;
   const p=Math.min(1,(now-rk.t0)/dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
-  const x=rk.x0+(tx-rk.x0)*e,y=rk.y0+(tb-rk.y0)*e+Math.sin(Math.PI*p)*60;
-  const ang=p<1?-Math.atan2(y-rk.ly,x-rk.lx)*180/Math.PI:0;
+  const x=rk.x0+(tx-rk.x0)*e,y=rk.y0+(tb-rk.y0)*e+Math.sin(Math.PI*Math.min(1,p*1.25))*70;
+  const travel=-Math.atan2(y-rk.ly,x-rk.lx)*180/Math.PI;
+  if(p<1&&Math.hypot(x-rk.lx,y-rk.ly)>.5)rk.ang=travel;
+  const land=Math.max(0,Math.min(1,(p-.6)/.35)),ls=land*land*(3-2*land);
+  const a0=rk.ang??-14,ang=a0+(-90-a0)*ls;
   rk.lx=x;rk.ly=y;
   rocketEl.style.left=x+'px';rocketEl.style.bottom=y+'px';
-  rocketEl.style.transform=`rotate(${p<1&&Math.abs(x-rk.x0)>2?ang:-8}deg) scale(${1+(sc-1)*e})`;
+  rocketEl.style.transform=`rotate(${ang}deg) scale(${1+(sc-1)*e})`;
+  rocketEl.style.zIndex=p>.8?z:'';
+  rocketEl.classList.toggle('landed',p>=1);
   if(p>=1&&!rk.arrived){rk.arrived=1;chime();}
 }
 function rocketHome(){
   if(!rk)return;rk=null;
-  rocketEl.style.transition='';rocketEl.style.left=rocketEl.style.bottom=rocketEl.style.transform='';
+  rocketEl.classList.remove('landed');rocketEl.style.transition='';rocketEl.style.left=rocketEl.style.bottom=rocketEl.style.transform=rocketEl.style.zIndex='';
   setTimeout(()=>{if(!rk)rocketEl.style.animation=''},750);
 }
 function pickMoon(id){
@@ -973,6 +988,36 @@ $('vnx').onclick=()=>{vnClosed=true;voiceNote()};
 $('lb').onclick=e=>{if(e.target.id==='lb')closeLB()};
 addEventListener('pointerdown',()=>{if(started&&musicOn&&!MUS.timer)musicStart()});
 $('map').onclick=e=>{const d=e.target.closest('.dot');if(d&&started)fly(+d.dataset.j)};
+/* Dock-style magnifier on the bottom row (mouse only) with a name label */
+(function(){
+  const map=$('map'),tip=document.createElement('div');tip.className='dtip';tip.hidden=true;document.body.append(tip);
+  let mx=null;
+  function upd(){
+    const dots=[...map.querySelectorAll('.dot')];
+    if(mx==null||map.scrollWidth>map.clientWidth+1){map.classList.remove('dock');dots.forEach(d=>d.style.transform='');tip.hidden=true;return}
+    map.classList.add('dock');
+    const mr=map.getBoundingClientRect(),R=120,MAX=.95;
+    const base=dots.map(d=>({l:mr.left+d.offsetLeft-map.scrollLeft,w:d.offsetWidth}));
+    const sc=base.map(b=>{const dd=Math.abs(mx-(b.l+b.w/2));return 1+(dd<R?MAX*(Math.cos(Math.PI*dd/R)+1)/2:0)});
+    const ext=sc.map((s,k)=>(s-1)*base[k].w);
+    let at=0;base.forEach((b,k)=>{at+=ext[k]*Math.max(0,Math.min(1,(mx-b.l)/b.w))});
+    let cum=0,best=-1,bd=1e9;
+    dots.forEach((d,k)=>{
+      const shift=cum+ext[k]/2-at;cum+=ext[k];
+      d.style.transform=`translateX(${shift}px) scale(${sc[k]})`;
+      const c=base[k].l+base[k].w/2,dd=Math.abs(mx-c);if(dd<bd){bd=dd;best=k}
+      d._x=c+shift;d._top=mr.bottom-(mr.bottom-(base[k].l?d.getBoundingClientRect().top:0));
+    });
+    if(best>=0&&bd<base[best].w*.75){
+      const d=dots[best],r=d.getBoundingClientRect();
+      tip.textContent=d.getAttribute('aria-label');tip.style.left=d._x+'px';tip.style.top=(r.top-8)+'px';tip.hidden=false;
+    }else tip.hidden=true;
+  }
+  let raf=0;const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)};
+  map.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;go()});
+  map.addEventListener('pointerleave',()=>{mx=null;go()});
+  addEventListener('scroll',()=>{if(mx!=null)go()},true);
+})();
 $('home').onclick=()=>{$('endOv').hidden=true;fly(EARTH)};
 $('again').onclick=()=>{$('endOv').hidden=true;visited.clear();drawMap();fly(0)};
 addEventListener('keydown',e=>{
@@ -1221,7 +1266,7 @@ function labels(items,y0,fs){
   for(const it of items){
     const w=sx.measureText(it.t).width+8;let l=0;
     while(lv[l]!=null&&lv[l]>it.x-w/2&&l<13)l++;lv[l]=it.x+w/2;
-    const ly=y0+l*(fs+5);
+    const ly=Math.max(y0,it.top+8)+l*(fs+5);
     sx.globalAlpha=it.al;sx.strokeStyle='rgba(255,255,255,.28)';sx.lineWidth=1;sx.beginPath();sx.moveTo(it.x,it.top);sx.lineTo(it.x,ly-2);sx.stroke();
     sx.fillStyle=it.c||'#fff';sx.fillText(it.t,it.x,ly);
   }
@@ -1284,7 +1329,7 @@ function bothFrame(now){
       sx.strokeStyle='rgba(201,196,255,.22)';sx.beginPath();sx.arc(x,base,ar,0,6.283);sx.stroke();
       const a=sT*(.6/Math.sqrt(n+1))+n*2.1,mx=x+Math.cos(a)*ar,my=base+Math.sin(a)*ar;
       drawObj(m,mx,my,m.r*k,1);
-      if(ar>26&&mx>-50&&mx<sW+50)labs.push({x:mx,top:my+Math.max(m.r*k,2)+3,t:oName(m),al:.85,c:'#c9c4ff'});
+      if(ar>26&&mx>-50&&mx<sW+50){sx.font='600 13px Fredoka,"M PLUS Rounded 1c",sans-serif';sx.textAlign='center';sx.textBaseline='top';sx.fillStyle='#c9c4ff';sx.globalAlpha=.9;sx.fillText(oName(m),mx,my+Math.max(m.r*k,2)+5);sx.globalAlpha=1}
     });
     drawObj(o,x,base,r,1);
     if(r<5&&!camFly&&HOPS[hop]===o.j){sx.strokeStyle='rgba(255,210,63,.8)';sx.setLineDash([4,4]);sx.beginPath();sx.arc(x,base,14+Math.sin(sT*3)*2,0,6.283);sx.stroke();sx.setLineDash([])}
