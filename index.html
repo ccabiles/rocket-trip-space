@@ -576,40 +576,66 @@ function mediaHTML(m){
   return `<img src="img/${m.f}" alt="" loading="lazy" onerror="const t=this.closest('.tile');if(t)t.hidden=true">`;
 }
 /* real 3D spinning globes, drawn pixel by pixel from flat surface maps */
-const TEXD={},GLOBE={'tex-earth.jpg':[23.4,1],'tex-mars.jpg':[25,1],'tex-jupiter.jpg':[3,1.6],'tex-saturn.jpg':[27,1.5],'tex-uranus.jpg':[98,-1],'tex-neptune.jpg':[28,1.1],'tex-venus.jpg':[3,-.6],'tex-mercury.jpg':[0,.7],'tex-moon.jpg':[6.7,.8],'tex-sun.jpg':[7,.5]};
+const TEXD={},GLOBE={'tex-earth.jpg':[23.4,1],'tex-mars.jpg':[25,1],'tex-jupiter.jpg':[3,1.6],'tex-saturn.jpg':[27,1.5,1],'tex-uranus.jpg':[98,-1],'tex-neptune.jpg':[28,1.1],'tex-venus.jpg':[3,-.6],'tex-mercury.jpg':[0,.7],'tex-moon.jpg':[6.7,.8],'tex-sun.jpg':[7,.5]};
 function texData(f){
   if(TEXD[f])return TEXD[f].ok?TEXD[f]:null;
   const im=new Image(),t=TEXD[f]={};
   im.onload=()=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.drawImage(im,0,0,1024,512);t.d=x.getImageData(0,0,1024,512).data;t.ok=1};
   im.src='img/'+f;return null;
 }
+function ringAt(r){
+  // Saturn's rings, in planet radii: C ring, B ring, Cassini division, A ring with the Encke gap
+  if(r<1.24||r>2.27)return null;
+  const w=.07*Math.sin(r*41)+.04*Math.sin(r*67+1);
+  if(r<1.53)return[138,125,107,.22+w];
+  if(r<1.95)return[222,206,170,.82+w];
+  if(r<2.03)return[90,80,70,.08];
+  if(r>2.21&&r<2.225)return[90,80,70,.12];
+  return[200,186,150,.6+w];
+}
 function globePrep(cv,f){
   const n=Math.max(16,Math.min(360,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1))));
   if(cv.width===n&&cv._f===f)return cv._g;
   cv.width=cv.height=n;cv._f=f;
-  const [tiltDeg]=GLOBE[f]||[0,1],tl=tiltDeg*Math.PI/180,ct=Math.cos(tl),st=Math.sin(tl),sun=f==='tex-sun.jpg';
+  const G=GLOBE[f]||[0,1],tl=G[0]*Math.PI/180,ct=Math.cos(tl),st=Math.sin(tl),sun=f==='tex-sun.jpg',ring=!!G[2];
+  const el=ring?.42:0,ce=Math.cos(el),se=Math.sin(el),R=ring?1/2.35:1;
   const L=[-.45,.4,.8],ll=Math.hypot(...L);L.forEach((v,k)=>L[k]=v/ll);
-  const idx=[],u=[],v=[],sh=[];
+  const idx=[],u=[],v=[],sh=[],rc=[];
   for(let py=0;py<n;py++)for(let px=0;px<n;px++){
-    const X=(px+.5)/n*2-1,Y=1-(py+.5)/n*2,r2=X*X+Y*Y;if(r2>1)continue;
-    const Z=Math.sqrt(1-r2);
-    // undo the axial tilt (rotation in the picture plane), then read latitude and longitude
+    const X=((px+.5)/n*2-1)/R,Y=(1-(py+.5)/n*2)/R,r2=X*X+Y*Y,hit=r2<=1;
     const x=X*ct+Y*st,y=-X*st+Y*ct;
-    idx.push((py*n+px)*4);u.push((Math.atan2(x,Z)/(2*Math.PI)+.5)*1024);v.push(Math.min(511,Math.max(0,Math.floor((.5-Math.asin(y)/Math.PI)*512)))*1024);
-    const lam=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]);
-    sh.push(sun?.62+.38*Math.pow(Z,.45):Math.min(1.15,.08+1.05*lam)*(r2>.94?1-(r2-.94)*6:1));
+    let rg=null;
+    if(ring){
+      const zr=-y*ce/se,xp=x,zp=-y*se+zr*ce,rr=Math.hypot(xp,zp),c=ringAt(rr);
+      if(c&&(!hit||zr>Math.sqrt(1-r2))){
+        const P=[X,Y,zr],d=P[0]*L[0]+P[1]*L[1]+P[2]*L[2],q=[P[0]-d*L[0],P[1]-d*L[1],P[2]-d*L[2]];
+        const shade=d<0&&Math.hypot(...q)<1?.28:1;
+        rg=[c[0]*shade,c[1]*shade,c[2]*shade,Math.max(0,Math.min(1,c[3]))];
+      }
+    }
+    if(!hit&&!rg)continue;
+    idx.push((py*n+px)*4);rc.push(rg);
+    if(hit){
+      const Z=Math.sqrt(1-r2),yp=y*ce+Z*se,zp=-y*se+Z*ce;
+      u.push((Math.atan2(x,zp)/(2*Math.PI)+.5)*1024);v.push(Math.min(511,Math.max(0,Math.floor((.5-Math.asin(Math.max(-1,Math.min(1,yp)))/Math.PI)*512)))*1024);
+      const lam=Math.max(0,X*L[0]+Y*L[1]+Z*L[2]);
+      sh.push(sun?.62+.38*Math.pow(Z,.45):Math.min(1.15,.08+1.05*lam)*(r2>.94?1-(r2-.94)*6:1));
+    }else{u.push(0);v.push(0);sh.push(-1)}
   }
-  return cv._g={n,idx:Int32Array.from(idx),u:Float32Array.from(u),v:Int32Array.from(v),sh:Float32Array.from(sh),img:cv.getContext('2d').createImageData(n,n)};
+  const rgb=new Float32Array(rc.length*4);rc.forEach((c,k)=>{if(c)rgb.set(c,k*4)});
+  return cv._g={n,idx:Int32Array.from(idx),u:Float32Array.from(u),v:Int32Array.from(v),sh:Float32Array.from(sh),rg:rgb,img:cv.getContext('2d').createImageData(n,n)};
 }
 function globeFrame(now){
   document.querySelectorAll('canvas.globe3d').forEach(cv=>{
     const f=cv.dataset.tex,t=texData(f);if(!t||!cv.clientWidth)return;
-    const g=globePrep(cv,f),d=g.img.data,td=t.d,spd=(GLOBE[f]||[0,1])[1];
+    const g=globePrep(cv,f),d=g.img.data,td=t.d,spd=(GLOBE[f]||[0,1])[1],rg=g.rg;
     const off=reduce?0:(now/1000)*spd*1024/22;
     for(let k=0;k<g.idx.length;k++){
-      let x=(g.u[k]-off)%1024;if(x<0)x+=1024;
-      const q=(g.v[k]+(x|0))*4,o=g.idx[k],s=g.sh[k];
-      d[o]=td[q]*s;d[o+1]=td[q+1]*s;d[o+2]=td[q+2]*s;d[o+3]=255;
+      const o=g.idx[k],s=g.sh[k],a=rg[k*4+3];
+      let r=0,gg=0,b=0,al=0;
+      if(s>=0){let x=(g.u[k]-off)%1024;if(x<0)x+=1024;const q=(g.v[k]+(x|0))*4;r=td[q]*s;gg=td[q+1]*s;b=td[q+2]*s;al=255}
+      if(a>0){r=r*(1-a)+rg[k*4]*a;gg=gg*(1-a)+rg[k*4+1]*a;b=b*(1-a)+rg[k*4+2]*a;al=s>=0?255:a*255;if(s<0){r=rg[k*4];gg=rg[k*4+1];b=rg[k*4+2]}}
+      d[o]=r;d[o+1]=gg;d[o+2]=b;d[o+3]=al;
     }
     cv.getContext('2d').putImageData(g.img,0,0);
   });
