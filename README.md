@@ -2,8 +2,10 @@
 
 A picture-book style website where young kids fly a rocket through the solar system,
 stop by stop: the Sun, all eight planets, the asteroid belt, the dwarf planets Ceres, Pluto,
-Haumea, Makemake and Eris, and a comet. Tap Earth, Jupiter, Saturn or Neptune to see their big
-moons (the Moon, Io, Europa, Ganymede, Callisto, Titan and Triton) orbit around them.
+Haumea, Makemake and Eris, and a comet. Tap Earth, Mars, Jupiter, Saturn, Uranus, Neptune or Pluto to see their
+moons orbit around them: the Moon, Phobos and Deimos, Io, Europa, Ganymede and Callisto,
+Enceladus and Titan, Miranda, Titania and Oberon, Triton, and Pluto's Charon. Tap a moon and the rocket
+flies over to it.
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
@@ -11,7 +13,10 @@ moons (the Moon, Io, Europa, Ganymede, Callisto, Titan and Triton) orbit around 
 - Places visited light up like stickers; finish the trip for a celebration
 - **Zoom out** to see the whole solar system with every planet (and the big moons) orbiting; tap one and the
   rocket flies across to it before zooming in
-- Real spacecraft and telescope photos of each stop, plus spinning globes made from real surface maps
+- Real spacecraft and telescope photos of each stop, plus 3D spinning globes made from real surface maps
+  (tilted on their real axes; Venus spins backwards and Uranus rolls on its side)
+- **Real sizes** in the solar system view: everything at true size (tap to sort biggest to smallest),
+  true distances, or both at once with a rocket flight from the Sun outwards
 - **English or Japanese** (にほんご): text and read-aloud voice switch together
 - Gentle space music, made live in the browser (music button to turn it off)
 - A comet on a long, stretched orbit in the solar system view; it's also the last stop of the trip
