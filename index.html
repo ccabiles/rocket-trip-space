@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocket trip through space</title>
+<meta name="claude:search" content="An interactive space adventure for young children: fly a rocket from stop to stop through the solar system, from the Sun past every planet, the Moon, the asteroid belt and the dwarf planets Ceres, Pluto, Haumea, Makemake and Eris. Each stop shows a smiling cartoon planet with three simple facts read aloud, and tapping the planet reveals a secret fact. Big buttons, a starry night sky, whoosh sounds and a sticker-style map of places visited. A kids' planet learning game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140b33;--ink:#fff8ec;--sun:#ffd23f;--go:#ff5a3c;--teal:#3ee0c5;--card:#21164d;--card2:#2d2066}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+.app{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px;gap:12px}
+h1{font-size:clamp(24px,4vw,34px);margin:0;font-weight:700;line-height:1.05}
+h1 span{color:var(--sun)}
+.round{width:54px;height:54px;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex:none}
+.round svg{width:28px;height:28px}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
+@media(min-width:880px) and (min-aspect-ratio:5/4){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center}}
+
+/* scene */
+.scene{position:relative;container-type:size;overflow:hidden;height:100%;min-height:210px}
+.stage{position:absolute;inset:0;display:grid;place-items:center}
+.tap{display:grid;place-items:center;padding:0;border-radius:50%}
+.body{position:relative;width:max(calc(var(--s)*1.1cqmin),76px);aspect-ratio:var(--r,1);animation:bob 4s ease-in-out infinite}
+.ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:2}
+.ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.4),transparent 30%),radial-gradient(circle at 38% 32%,transparent 48%,rgba(12,0,40,.5) 100%)}
+.glow .ball{overflow:visible;box-shadow:0 0 6cqmin #ffb02e,0 0 16cqmin rgba(255,150,40,.5)}
+.glow::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:repeating-conic-gradient(rgba(255,210,63,.45) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(closest-side,transparent 70%,#000 72%,transparent 100%);mask:radial-gradient(closest-side,transparent 70%,#000 72%,transparent 100%);animation:spin 30s linear infinite}
+.rings{position:absolute;left:50%;top:50%;width:var(--rw,225%);aspect-ratio:1;transform:translate(-50%,-50%) var(--rt);background:var(--rg);border-radius:50%;pointer-events:none}
+.rb{z-index:1}.rf{z-index:3;clip-path:inset(50% 0 0 0)}
+.face{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.eyes{transform-origin:50px 46px;animation:blink 5s infinite}
+.extra{position:absolute;z-index:1}
+.belt{position:relative;width:96cqmin;max-width:96cqw;aspect-ratio:2}
+.rock{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle at 30% 35%,#7b6b5c 0 10%,transparent 11%),radial-gradient(circle at 65% 62%,#7b6b5c 0 14%,transparent 15%),radial-gradient(circle at 35% 30%,#c4b19b,#8f7b67 60%,#5e4f42);animation:float 5s ease-in-out infinite;display:block}
+.rock .face{z-index:2}
+.bounce{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
+.rocket{position:absolute;left:3%;bottom:6%;width:clamp(80px,24cqmin,170px);z-index:4;transition:left .7s ease-in-out,bottom .7s ease-in-out,transform .7s ease-in-out;transform:rotate(-14deg);animation:hover 2.4s ease-in-out infinite}
+.rocket svg{display:block;width:100%;transition:transform .3s}
+.flame{transform-origin:26px 30px;animation:flick .12s infinite alternate}
+.fly .rocket{left:50%;bottom:50%;transform:translate(-50%,50%) scale(1.35);animation:shake .12s infinite}
+.fly .flame{animation:flickbig .08s infinite alternate}
+.backward .rocket svg{transform:scaleX(-1)}
+.hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--sun);color:#2a1650;font-weight:600;border-radius:999px;padding:6px 16px;font-size:17px;z-index:4;pointer-events:none;animation:nudge 1.6s ease-in-out infinite;white-space:nowrap}
+.fly .hint,.bubble:not([hidden])~.hint{display:none}
+.bubble{position:absolute;top:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92%,440px);background:var(--ink);color:#1d1033;padding:12px 18px;border-radius:22px;font-size:clamp(17px,2.2vw,20px);font-weight:500;z-index:5;box-shadow:0 8px 0 rgba(0,0,0,.25);text-align:center}
+.bubble b{color:#c2368a;display:block;font-size:15px}
+
+/* card */
+.card{background:var(--card);border-radius:28px;padding:16px 22px 18px;overflow:auto;max-height:100%;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+@media(max-width:879px),(max-aspect-ratio:5/4){.card{max-height:38dvh}}
+.kind{display:inline-block;background:var(--k);color:#1d1033;font-weight:600;border-radius:999px;padding:3px 14px;font-size:16px}
+.stop{float:right;font-size:15px;opacity:.75;padding-top:4px}
+h2{font-size:clamp(38px,6vw,58px);line-height:1.05;margin:6px 0 8px;font-weight:700}
+#facts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+#facts li{font-size:clamp(17px,2.1vw,22px);padding:8px 12px 8px 44px;border-radius:16px;position:relative;transition:background .3s,color .3s}
+#facts li::before{content:"";position:absolute;left:12px;top:14px;width:20px;height:20px;background:var(--k);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#facts li.on{background:rgba(255,210,63,.16);color:var(--sun)}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--card2);border-radius:999px;padding:0 22px 0 16px;height:52px;font-weight:600;font-size:19px}
+.pill svg{width:26px;height:26px}
+.flying h2{opacity:.6}
+
+/* footer */
+footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px 14px}
+@media(max-width:640px){footer{grid-template-columns:1fr 1.4fr;padding-top:4px}.map{grid-column:1/-1;order:-1}}
+.big{height:74px;border-radius:37px;padding:0 26px;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s,box-shadow .1s}
+.big svg{width:34px;height:34px;flex:none}
+.go{background:var(--go);box-shadow:0 7px 0 #a82a14}
+.go.ready{animation:pulse 1.4s ease-in-out infinite}
+.back{background:#3d2e85;box-shadow:0 7px 0 #221756}
+.big:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.map{display:flex;gap:8px;overflow-x:auto;padding:22px 6px 6px;scrollbar-width:thin;align-items:center}
+.dot{flex:none;width:44px;height:44px;border-radius:50%;position:relative;padding:0}
+.dot i{position:absolute;inset:5px;border-radius:50%;filter:grayscale(1) brightness(.55);transition:filter .4s}
+.dot.seen i{filter:none}
+.dot.cur{background:rgba(255,210,63,.22);box-shadow:0 0 0 3px var(--sun)}
+.dot.cur::after{content:"";position:absolute;left:50%;top:-20px;width:26px;height:15px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 15'%3E%3Cpath d='M13 15 2 2h22z' fill='%23ffd23f'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(20,11,51,.86);padding:20px;text-align:center}
+.ov[hidden]{display:none}
+.ov .in{max-width:560px;display:grid;justify-items:center;gap:14px}
+.ov h2{margin:0;font-size:clamp(36px,7vw,60px)}
+.ov p{margin:0;font-size:clamp(18px,2.6vw,24px)}
+.ov .ship{width:min(260px,55vw);transform:rotate(-30deg);animation:hover 2.4s ease-in-out infinite}
+.blast{width:170px;height:170px;border-radius:50%;font-size:30px;font-weight:700;background:var(--go);box-shadow:0 9px 0 #a82a14;animation:pulse 1.4s ease-in-out infinite;line-height:1.1}
+.blast:active{transform:translateY(6px);box-shadow:0 3px 0 #a82a14}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+#count{font-size:min(34vmin,260px);font-weight:700;color:var(--sun);background:transparent;pointer-events:none}
+#count.word{font-size:min(16vmin,120px)}
+.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.conf i{position:absolute;top:-30px;width:22px;height:22px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:fall linear infinite}
+
+@keyframes bob{50%{transform:translateY(-3%)}}
+@keyframes float{50%{transform:translate(-50%,-62%) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.18,.86)}60%{transform:scale(.92,1.1)}100%{transform:scale(1)}}
+@keyframes hover{50%{translate:0 -8px}}
+@keyframes flick{to{transform:scaleX(.75)}}
+@keyframes flickbig{from{transform:scaleX(1.6)}to{transform:scaleX(2.1)}}
+@keyframes shake{0%{translate:0 -2px}100%{translate:0 2px}}
+@keyframes nudge{50%{translate:0 -5px}}
+@keyframes pulse{50%{scale:1.06}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="app">
+  <header>
+    <h1>Rocket trip through <span>space</span></h1>
+    <button class="round" id="mute" aria-label="Sound on or off"></button>
+  </header>
+  <main>
+    <div class="scene" id="scene">
+      <div class="stage" id="stage"></div>
+      <div class="bubble" id="bubble" hidden></div>
+      <div class="hint" id="hint">Tap me!</div>
+      <div class="rocket" id="rocket"></div>
+    </div>
+    <section class="card" id="card" aria-live="polite">
+      <span class="kind" id="kind">Planet</span><span class="stop" id="stop"></span>
+      <h2 id="name">Earth</h2>
+      <ul id="facts"></ul>
+      <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Hear it again</button>
+    </section>
+  </main>
+  <footer>
+    <button class="big back" id="back" aria-label="Fly back"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg>Back</button>
+    <nav class="map" id="map" aria-label="Places in space"></nav>
+    <button class="big go ready" id="go">Go!<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4 17 12l-8.5 8-2-2 6.4-6-6.4-6z"/></svg></button>
+  </footer>
+</div>
+
+<div class="ov" id="startOv">
+  <div class="in">
+    <div class="ship" id="ship1"></div>
+    <h2>Ready, astronaut?</h2>
+    <p>Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!</p>
+    <button class="blast" id="blast">Blast<br>off!</button>
+  </div>
+</div>
+<div class="ov" id="countOv" hidden><div id="count">3</div></div>
+<div class="ov" id="endOv" hidden>
+  <div class="conf" id="conf"></div>
+  <div class="in">
+    <div class="ship" id="ship2"></div>
+    <h2>You did it!</h2>
+    <p>You flew through the whole solar system and visited all <b id="total">16</b> stops. Super astronaut!</p>
+    <div class="row">
+      <button class="big go" id="home">Fly home to Earth</button>
+      <button class="big back" id="again">Start over</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const K={star:['Star','a star','#ffd23f'],planet:['Planet','a planet','#3ee0c5'],moon:['Moon','a moon','#c9c4ff'],belt:['Asteroid belt','a belt of space rocks','#f0a868'],dwarf:['Dwarf planet','a dwarf planet','#ff8fc8']};
+const crater=(x,y,r,c)=>`radial-gradient(circle at ${x}% ${y}%,${c} 0 ${r}%,transparent ${r+1}%)`;
+const blob=(w,h,x,y,c)=>`radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%,${c} 96%,transparent 100%)`;
+const RG={
+  saturn:{t:'rotate(-18deg) scaleY(.3)',w:'235%',g:'radial-gradient(closest-side,transparent 50%,#b8955a 51%,#ead39c 58%,#d8bd85 63%,transparent 64% 66%,#e0c48c 67%,#b08a55 80%,transparent 81%)'},
+  uranus:{t:'rotate(78deg) scaleY(.22)',w:'190%',g:'radial-gradient(closest-side,transparent 64%,rgba(210,245,255,.55) 65% 67%,transparent 68% 74%,rgba(210,245,255,.35) 75% 76%,transparent 77%)'},
+  haumea:{t:'rotate(-8deg) scaleY(.28)',w:'170%',g:'radial-gradient(closest-side,transparent 72%,rgba(220,225,240,.7) 73% 77%,transparent 78%)'}
+};
+const HEART='<svg class="extra" viewBox="0 0 100 100" style="left:38%;top:42%;width:44%"><path d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56z" fill="#f6ead6"/></svg>';
+const B=[
+ {n:'Sun',k:'star',s:66,glow:1,bg:'radial-gradient(circle at 40% 35%,#fff6b0,#ffd23f 40%,#ff9e1f 80%,#ff7a1a)',mini:'#ffc22e',
+  f:["The Sun is a star. It's a giant ball of super hot, glowing gas.","It gives us light and keeps Earth nice and warm.","It's so big that about one million Earths could fit inside!"],
+  x:"Never look right at the Sun. It's much too bright for your eyes!"},
+ {n:'Mercury',k:'planet',s:20,bg:[crater(30,35,8,'#8a8580'),crater(65,60,11,'#8a8580'),crater(45,78,6,'#8f8a84'),crater(72,28,5,'#8f8a84'),'#b9b3ac'].join(','),
+  f:["Mercury is the smallest planet, and the closest one to the Sun.","It's covered in bumpy holes called craters, just like our Moon.","It zooms around the Sun faster than any other planet. A year there is only 88 days!"],
+  x:"In the daytime Mercury is hot enough to melt some metals, but at night it gets freezing cold!"},
+ {n:'Venus',k:'planet',s:28,bg:'radial-gradient(ellipse at 30% 30%,#fff1c2,transparent 50%),linear-gradient(160deg,#f2cf7e,#e3a85a 40%,#f3cc7a 55%,#d8964a 75%,#ecc173)',
+  f:["Venus is the hottest planet, even hotter than Mercury!","It's wrapped up in thick, yellow clouds.","It's the brightest planet in our night sky. Look for it near sunset!"],
+  x:"Venus spins backwards, so the Sun comes up in the west!"},
+ {n:'Earth',k:'planet',s:30,bg:[blob(30,22,35,38,'#52c46a'),blob(20,30,70,62,'#46b45e'),blob(14,9,28,70,'#52c46a'),blob(26,9,52,9,'#fff'),blob(26,8,50,95,'#fff'),'#2f7fe0'].join(','),
+  f:["Earth is our home! It's the only planet where we know there is life.","Most of Earth is covered with water. That's why it looks blue.","Earth has one moon. Let's fly there next!"],
+  x:"Earth spins all the way around once every day. That's what makes day and night!"},
+ {n:'Moon',k:'moon',s:17,bg:[crater(32,30,10,'#b5b0a7'),crater(62,58,13,'#b5b0a7'),crater(40,74,7,'#bcb7ae'),crater(72,30,6,'#bcb7ae'),'#dedad2'].join(','),
+  f:["The Moon is Earth's best buddy. It goes around and around our planet.","Astronauts have walked on the Moon and bounced around in their space suits!","There's no wind on the Moon, so their footprints are still there."],
+  x:"The Moon doesn't make its own light. It shines because sunlight bounces off it!"},
+ {n:'Mars',k:'planet',s:24,bg:[blob(32,10,50,4,'#fff'),crater(33,58,12,'#a8432a'),blob(20,8,66,40,'#b44b2f'),blob(14,7,58,78,'#b44b2f'),'#e2633d'].join(','),
+  f:["Mars is called the Red Planet because it's covered in rusty red dust.","Robot rovers are driving around on Mars right now, taking pictures!","Mars has the biggest volcano in the whole solar system. It's called Olympus Mons."],
+  x:"Mars has two tiny moons named Phobos and Deimos. They're shaped like potatoes!"},
+ {n:'Asteroid belt',k:'belt',mini:'radial-gradient(circle at 30% 35%,#c4b19b 0 22%,transparent 24%),radial-gradient(circle at 70% 62%,#a8937c 0 18%,transparent 20%),radial-gradient(circle at 40% 76%,#8f7b67 0 12%,transparent 14%),#3b2f55',
+  f:["The asteroid belt is a giant ring of space rocks between Mars and Jupiter.","Some asteroids are tiny like pebbles, and some are bigger than mountains!","The rocks are very far apart, so spaceships can fly right through."],
+  x:"A big asteroid called Vesta has a mountain more than twice as tall as Mount Everest!"},
+ {n:'Ceres',k:'dwarf',s:16,bg:[crater(56,46,4,'#fff'),crater(62,52,2.5,'#fff'),crater(30,35,9,'#7f7871'),crater(40,74,8,'#7f7871'),'#a19a92'].join(','),
+  f:["Ceres is a dwarf planet. It's round like a planet, but much smaller.","It lives in the asteroid belt, and it's the biggest thing there.","It has shiny bright spots made of salt!"],
+  x:"Ceres was discovered more than 200 years ago, long before Pluto!"},
+ {n:'Jupiter',k:'planet',s:54,bg:blob(14,9,64,64,'#c8502f')+',linear-gradient(180deg,#e9d7b8 0 12%,#c99a6b 12% 22%,#f1e3c6 22% 34%,#b97f52 34% 44%,#efdcbc 44% 56%,#c48c5e 56% 70%,#ead6b4 70% 82%,#b98458 82% 90%,#e6d2ae 90%)',
+  f:["Jupiter is the biggest planet of all. More than 1,000 Earths could fit inside!","It's made of gas, so there's no ground to stand on.","That big red spot is a giant storm, and it's bigger than the whole Earth!"],
+  x:"Jupiter has more than 90 moons!"},
+ {n:'Saturn',k:'planet',s:40,ring:'saturn',bg:'linear-gradient(180deg,#f3e2b3 0 20%,#e2c587 20% 35%,#f5e7c0 35% 52%,#d9b977 52% 66%,#f1dfae 66% 82%,#d4b06e 82%)',
+  f:["Saturn has beautiful rings made of ice and rock.","Some ring pieces are tiny like sand, and some are as big as a house!","Saturn has the most moons of any planet: more than 200!"],
+  x:"Saturn is so light and fluffy that it could float in a giant bathtub!"},
+ {n:'Uranus',k:'planet',s:34,ring:'uranus',bg:'radial-gradient(circle at 40% 35%,#d4fbf7,#8fe3e6 45%,#5cc7d6)',
+  f:["Uranus is an ice giant. It's very, very cold there.","It spins on its side, rolling around the Sun like a ball.","Its pretty blue-green color comes from a gas called methane."],
+  x:"Uranus has thin, dark rings too, but they're very hard to see!"},
+ {n:'Neptune',k:'planet',s:33,bg:blob(14,8,40,58,'#1b2e8a')+','+blob(10,3,62,36,'#c9d8ff')+',radial-gradient(circle at 40% 35%,#7fa6ff,#3d63e0 50%,#2a43b8)',
+  f:["Neptune is the farthest planet from the Sun. Brrr, it's freezing!","It has the strongest winds in the solar system, faster than a jet plane!","It takes Neptune 165 years to go around the Sun just once."],
+  x:"Neptune was found using math, before anyone ever saw it in a telescope!"},
+ {n:'Pluto',k:'dwarf',s:16,extra:HEART,bg:[blob(30,22,22,30,'#9c6f4a'),blob(18,14,30,78,'#9c6f4a'),'#d6b48d'].join(','),
+  f:["Pluto is a dwarf planet. It's even smaller than our Moon!","It has a big, bright heart shape on it, made of ice.","A spaceship called New Horizons flew past Pluto and took its picture."],
+  x:"Pluto has five moons. The biggest one is called Charon."},
+ {n:'Haumea',say:'How may ah',k:'dwarf',s:22,r:1.6,ring:'haumea',bg:'radial-gradient(circle at 40% 35%,#ffffff,#dfe6ee 60%,#b9c4d2)',
+  f:["Haumea is a dwarf planet shaped like an egg!","It spins super fast. One day there is only 4 hours long.","It even has a ring around it, like a tiny Saturn."],
+  x:"Haumea is named after a goddess from Hawaii."},
+ {n:'Makemake',say:'Mah kay Mah kay',k:'dwarf',s:16,bg:crater(62,60,9,'#9b5233')+',radial-gradient(circle at 40% 35%,#eeb488,#c06e45 60%,#8a4428)',
+  f:["Makemake is a reddish-brown dwarf planet, way out past Pluto.","It's covered in frozen ice, and it's super cold.","It has one little moon."],
+  x:"It was found just after Easter, so it's named after a god from Easter Island!"},
+ {n:'Eris',k:'dwarf',s:17,bg:crater(36,62,8,'#d3d8e0')+',radial-gradient(circle at 40% 35%,#ffffff,#e5e9ef 55%,#bfc6d1)',
+  f:["Eris is a dwarf planet almost exactly the same size as Pluto.","It's very far away. It takes 557 years to go around the Sun once!","It's icy white and shiny, like fresh snow."],
+  x:"When Eris was found, scientists decided that Pluto and Eris should both be called dwarf planets."}
+];
+const EARTH=3;
+const FACE='<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><g class="eyes"><ellipse cx="37" cy="46" rx="5" ry="7" fill="#1d1033"/><ellipse cx="63" cy="46" rx="5" ry="7" fill="#1d1033"/><circle cx="38.5" cy="43" r="2" fill="#fff"/><circle cx="64.5" cy="43" r="2" fill="#fff"/></g><circle cx="27" cy="58" r="5.5" fill="#ff6f9c" opacity=".45"/><circle cx="73" cy="58" r="5.5" fill="#ff6f9c" opacity=".45"/><path d="M41 59 Q50 69 59 59" stroke="#1d1033" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const ROCKS=[[9,52,13],[22,28,9],[29,70,11],[47,48,24,1],[60,20,8],[66,74,12],[78,40,15],[91,64,9],[93,24,7],[14,84,6],[50,88,6],[38,14,5]];
+const RAD=['45% 55% 50% 40% / 50% 40% 60% 45%','60% 40% 55% 45% / 45% 55% 40% 60%','50% 50% 40% 60% / 60% 45% 55% 40%'];
+const ROCKET='<svg viewBox="0 0 120 60" aria-hidden="true"><g class="flame"><path d="M27 21Q-6 30 27 39Z" fill="#ff8a1f"/><path d="M27 24Q6 30 27 36Z" fill="#ffd23f"/><path d="M27 26.5Q14 30 27 33.5Z" fill="#fff6c8"/></g><path d="M31 18 19 3h20l13 15z" fill="#ff5a3c"/><path d="M31 42 19 57h20l13-15z" fill="#ff5a3c"/><path d="M25 18h55q24 0 35 12-11 12-35 12H25z" fill="#f4f1ff"/><path d="M89 18.6q17 2 26 11.4-9 9.4-26 11.4z" fill="#ff5a3c"/><rect x="25" y="18" width="7" height="24" fill="#c9c4ff"/><circle cx="68" cy="30" r="8" fill="#3ee0c5" stroke="#2b2060" stroke-width="3"/><circle cx="65.5" cy="27.5" r="2.4" fill="#fff" opacity=".8"/><path d="M44 30h8" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/></svg>';
+const SPK_ON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const SPK_OFF='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.9-2.9-1.4-1.4-2.9 2.9-2.9-2.9-1.4 1.4 2.9 2.9-2.9 2.9 1.4 1.4 2.9-2.9 2.9 2.9 1.4-1.4z"/></svg>';
+
+const scene=$('scene'),stage=$('stage'),bubble=$('bubble'),hint=$('hint');
+let i=EARTH,started=false,busy=false,muted=false,bubbleT=0;
+const visited=new Set();
+
+/* ---------- drawing ---------- */
+function bodyHTML(b){
+  if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}</div>`;
+  const R=b.ring&&RG[b.ring];
+  const ring=c=>R?`<div class="rings ${c}" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></div>`:'';
+  return `<div class="body${b.glow?' glow':''}" style="--s:${b.s};--r:${b.r||1}">${ring('rb')}<div class="ball" style="background:${b.bg}">${b.extra||''}${FACE}</div>${ring('rf')}</div>`;
+}
+function drawStage(){
+  const b=B[i];
+  stage.innerHTML=`<button class="tap" id="tap" aria-label="Tap ${b.n} for a secret">${bodyHTML(b)}</button>`;
+  $('tap').onclick=secret;
+}
+function drawCard(flyingTo){
+  const b=B[flyingTo??i],k=K[b.k];
+  $('card').style.setProperty('--k',k[2]);
+  $('card').classList.toggle('flying',flyingTo!=null);
+  $('kind').textContent=flyingTo!=null?'Flying to...':k[0];
+  $('stop').textContent=`Stop ${(flyingTo??i)+1} of ${B.length}`;
+  $('name').textContent=b.n;
+  $('facts').innerHTML=flyingTo!=null?'':b.f.map(t=>`<li>${t}</li>`).join('');
+}
+function drawMap(){
+  $('map').innerHTML=B.map((b,j)=>`<button class="dot${visited.has(j)?' seen':''}${j===i?' cur':''}" data-j="${j}" aria-label="Fly to ${b.n}" title="${b.n}"><i style="background:${b.mini||b.bg}"></i></button>`).join('');
+  const cur=$('map').querySelector('.cur');
+  if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+function drawButtons(){
+  $('back').disabled=!started||i===0;
+  $('go').classList.toggle('ready',!busy);
+}
+['rocket','ship1','ship2'].forEach(id=>$(id).innerHTML=ROCKET);
+
+/* ---------- sound ---------- */
+let ac;
+function A(){
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(ac&&ac.state==='suspended')ac.resume();
+  return ac;
+}
+function tone(f1,f2,dur,type,vol,delay){
+  const a=A();if(!a||muted)return;
+  const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05);
+}
+function whoosh(){
+  const a=A();if(!a||muted)return;
+  const d=2.1,buf=a.createBuffer(1,a.sampleRate*d,a.sampleRate),ch=buf.getChannelData(0);
+  for(let j=0;j<ch.length;j++)ch[j]=Math.random()*2-1;
+  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;
+  src.buffer=buf;f.type='bandpass';f.Q.value=1.4;
+  f.frequency.setValueAtTime(180,t);f.frequency.exponentialRampToValueAtTime(1500,t+.95);f.frequency.exponentialRampToValueAtTime(220,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  src.connect(f).connect(g).connect(a.destination);src.start(t);
+}
+const chime=()=>{tone(660,660,.35,'sine',.16);tone(990,990,.55,'sine',.14,.14)};
+const boing=()=>{tone(200,640,.22,'triangle',.25);tone(640,170,.32,'triangle',.2,.2)};
+
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis;
+let voice=null;
+function pickVoice(){
+  if(!synth)return;
+  const v=synth.getVoices().filter(x=>/^en/i.test(x.lang));
+  voice=v.find(x=>/samantha|google us english|aria|jenny|karen|moira/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v[0]||null;
+}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+function hush(){if(synth)synth.cancel();hl(-1)}
+function talk(parts,onStart){
+  if(!synth||muted)return;
+  synth.cancel();
+  parts.forEach((t,k)=>{
+    const u=new SpeechSynthesisUtterance(t);
+    u.rate=.88;u.pitch=1.15;if(voice)u.voice=voice;
+    if(onStart){u.onstart=()=>onStart(k);if(k===parts.length-1)u.onend=()=>onStart(-2)}
+    synth.speak(u);
+  });
+}
+function hl(j){document.querySelectorAll('#facts li').forEach((li,n)=>li.classList.toggle('on',n===j))}
+const say=b=>b.say||b.n;
+const spk=(b,t)=>b.say?t.split(b.n).join(b.say):t;
+function speakStop(){
+  const b=B[i];
+  const intro=b.k==='belt'?`This is the asteroid belt! It's ${K.belt[1]}.`:`This is ${say(b)}! It's ${K[b.k][1]}.`;
+  talk([intro,...b.f.map(t=>spk(b,t)),`Tap ${b.k==='belt'?'the rocks':say(b)} for a secret!`],k=>hl(k-1));
+}
+
+/* ---------- actions ---------- */
+function secret(){
+  if(busy)return;
+  const b=B[i],el=stage.querySelector('.body,.belt');
+  boing();
+  if(el){el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}
+  bubble.innerHTML='<b>Secret!</b>';bubble.append(b.x);bubble.hidden=false;
+  clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,9000);
+  hl(-1);talk(['Secret! '+spk(b,b.x)]);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function fly(to){
+  if(busy||to===i||to<0||to>=B.length)return;
+  busy=true;hush();whoosh();
+  bubble.hidden=true;
+  const dir=to>i?1:-1;
+  scene.classList.add('fly');scene.classList.toggle('backward',dir<0);
+  starTarget=reduce?0:dir*26;
+  drawCard(to);drawButtons();
+  stage.style.transition='transform .95s cubic-bezier(.55,0,.9,.45)';
+  stage.style.transform=`translateX(${-dir*135}%)`;
+  setTimeout(()=>{
+    i=to;drawStage();drawMap();
+    stage.style.transition='none';
+    stage.style.transform=`translateX(${dir*135}%)`;
+    void stage.offsetWidth;
+    stage.style.transition='transform 1s cubic-bezier(.1,.55,.45,1)';
+    stage.style.transform='none';
+  },1000);
+  setTimeout(()=>{
+    scene.classList.remove('fly','backward');
+    starTarget=reduce?0:.3;busy=false;
+    visited.add(i);drawCard();drawMap();drawButtons();chime();
+    setTimeout(speakStop,450);
+  },2150);
+}
+function go(){
+  if(!started||busy)return;
+  if(i===B.length-1)return finish();
+  fly(i+1);
+}
+function finish(){
+  hush();
+  $('total').textContent=B.length;
+  $('conf').innerHTML=Array.from({length:36},(_,n)=>`<i style="left:${Math.random()*100}%;background:${['#ffd23f','#ff5a3c','#3ee0c5','#ff8fc8','#c9c4ff'][n%5]};animation-duration:${3+Math.random()*4}s;animation-delay:${-Math.random()*6}s"></i>`).join('');
+  $('endOv').hidden=false;
+  [0,4,7,12].forEach((n,k)=>tone(523*2**(n/12),523*2**(n/12),.4,'sine',.16,k*.15));
+  talk(['You did it! You flew through the whole solar system. You are a super astronaut!']);
+}
+async function blastOff(){
+  A();
+  $('startOv').hidden=true;
+  const ov=$('countOv'),c=$('count');ov.hidden=false;
+  for(const n of ['3','2','1']){
+    c.className='';c.textContent=n;talk([n]);tone(520,520,.18,'square',.07);
+    await wait(1000);
+  }
+  c.className='word';c.textContent='Blast off!';talk(['Blast off!']);tone(260,900,.8,'sawtooth',.06);
+  await wait(800);
+  ov.hidden=true;started=true;drawButtons();
+  fly(0);
+}
+function setMute(m){
+  muted=m;$('mute').innerHTML=m?SPK_OFF:SPK_ON;
+  if(m)hush();
+}
+
+$('go').onclick=go;
+$('back').onclick=()=>{if(started)fly(i-1)};
+$('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy)speakStop()};
+$('mute').onclick=()=>setMute(!muted);
+$('blast').onclick=blastOff;
+$('map').onclick=e=>{const d=e.target.closest('.dot');if(d&&started)fly(+d.dataset.j)};
+$('home').onclick=()=>{$('endOv').hidden=true;fly(EARTH)};
+$('again').onclick=()=>{$('endOv').hidden=true;visited.clear();drawMap();fly(0)};
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go();
+  else if(e.key==='ArrowLeft'&&started)fly(i-1);
+});
+
+/* ---------- stars ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('sky'),cx=cv.getContext('2d');
+let W=0,Hh=0,starSpeed=0,starTarget=reduce?0:.3,stars=[];
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;
+  cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);
+  if(!stars.length)stars=Array.from({length:240},()=>({x:Math.random()*W,y:Math.random()*Hh,z:Math.random()*.9+.1,c:Math.random()<.12?['#ffd9a0','#a8c8ff','#ffb3d1'][Math.floor(Math.random()*3)]:'#ffffff'}));
+}
+function frame(){
+  starSpeed+=(starTarget-starSpeed)*.06;
+  cx.clearRect(0,0,W,Hh);
+  for(const s of stars){
+    s.x-=starSpeed*s.z;
+    if(s.x<-60)s.x+=W+120;else if(s.x>W+60)s.x-=W+120;
+    cx.globalAlpha=.35+s.z*.65;
+    if(Math.abs(starSpeed)>2){
+      cx.strokeStyle=s.c;cx.lineWidth=s.z*2;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+starSpeed*s.z*5,s.y);cx.stroke();
+    }else{
+      cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,s.z*1.7,0,6.283);cx.fill();
+    }
+  }
+  cx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(size);ro.observe(document.body);
+size();requestAnimationFrame(frame);
+
+/* ---------- state ---------- */
+const H=window.claude?.hot;
+H?.snapshot?.(()=>({i,v:[...visited],st:started,m:muted}));
+function start(d){
+  d=d||{};
+  if(Number.isInteger(d.i)&&B[d.i])i=d.i;
+  (d.v||[]).forEach(x=>{if(B[x])visited.add(x)});
+  started=!!d.st;
+  if(started)$('startOv').hidden=true;
+  setMute(!!d.m);
+  drawStage();drawCard();drawMap();drawButtons();
+}
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
