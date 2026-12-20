@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rocket trip through space</title>
-<meta name="claude:search" content="An interactive space adventure for young children: fly a rocket from stop to stop through the solar system, from the Sun past every planet, the Moon, the asteroid belt and the dwarf planets Ceres, Pluto, Haumea, Makemake and Eris. Each stop shows a smiling cartoon planet with three simple facts read aloud, and tapping the planet reveals a secret fact. Big buttons, a starry night sky, whoosh sounds a sticker-style map of places visited, a zoom-out view of the whole solar system with the planets orbiting the Sun, real spacecraft photos and spinning globes, gentle space music, and a choice of English or Japanese, a comet on a stretched orbit, and a zoom out to the Milky Way galaxy and into the black hole at its centre. A kids' planet learning game.">
+<meta name="claude:search" content="An interactive space adventure for young children: fly a rocket from stop to stop through the solar system, from the Sun past every planet, the Moon, the asteroid belt and the dwarf planets Ceres, Pluto, Haumea, Makemake and Eris. Each stop shows a smiling cartoon planet with three simple facts read aloud, and tapping the planet reveals a secret fact. Big buttons, a starry night sky, whoosh sounds a sticker-style map of places visited, a zoom-out view of the whole solar system with the planets orbiting the Sun, real spacecraft photos and spinning globes, gentle space music, and a choice of English or Japanese, a comet on a stretched orbit, and moons that orbit their planets (tap a planet to see them), a zoom out to the Milky Way galaxy and into the black hole at its centre. A kids' planet learning game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -175,6 +175,22 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .facts li::before{content:"";position:absolute;left:10px;top:11px;width:18px;height:18px;background:var(--k);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .facts li.on{background:rgba(255,210,63,.16);color:var(--sun)}
 :lang(ja) .facts li{word-break:keep-all;overflow-wrap:anywhere}
+/* comet stop and orbiting moons */
+.cometart{position:relative;width:92cqmin;max-width:94cqw;aspect-ratio:2.2}
+.nuc{position:absolute;right:8%;top:50%;width:24%;aspect-ratio:1;transform:translateY(-50%);z-index:2;border-radius:45% 55% 50% 45%/50% 45% 55% 50%;background:radial-gradient(circle at 35% 30%,#b3a89c,#756a61 60%,#4a413b);box-shadow:0 0 0 1.4cqmin rgba(200,240,255,.35),0 0 7cqmin 3cqmin rgba(170,225,255,.55)}
+.tail{position:absolute;right:16%;top:50%;height:30%;width:84%;transform:translateY(-50%);border-radius:50%;background:linear-gradient(90deg,transparent,rgba(150,210,255,.8));filter:blur(.6cqmin);animation:shimmer 3s ease-in-out infinite}
+.t2{height:46%;top:38%;transform:translateY(-50%) rotate(-9deg);transform-origin:right center;background:linear-gradient(90deg,transparent,rgba(255,240,205,.6));animation-delay:-1.5s}
+@keyframes shimmer{50%{opacity:.65}}
+.sb.hide{display:none}
+.tap{position:relative;z-index:2;transition:transform .5s}
+.stage.withmoons .tap{transform:scale(.74)}
+.morb{position:absolute;inset:0;pointer-events:none}
+.moonb{position:absolute;left:0;top:0;border-radius:50%;padding:0;pointer-events:auto;transition:box-shadow .2s}
+.moonb::before{content:"";position:absolute;inset:-10px;border-radius:50%}
+.moonb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,transparent 45%,rgba(12,0,40,.55) 100%)}
+.moonb.sel{box-shadow:0 0 0 3px var(--sun)}
+.ml{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:clamp(11px,2.2vmin,14px);font-weight:600;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000,0 0 6px #140b33}
+#toPlanet{margin-left:8px}
 @keyframes bob{50%{transform:translateY(-3%)}}
 @keyframes float{50%{transform:translate(-50%,-62%) rotate(8deg)}}
 @keyframes spin{to{transform:rotate(1turn)}}
@@ -215,6 +231,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
       <div class="vnote" id="vnote" hidden><button id="vnx" aria-label="Close">×</button><b>このデバイスには にほんごの こえが ありません</b>This device has no Japanese voice installed, so it can't read aloud in Japanese yet. To add one: <br>· iPhone / iPad: Settings › Accessibility › Spoken Content › Voices › Japanese<br>· Android: Settings › Google Text-to-speech › Install voice data › Japanese<br>· Windows: Settings › Time &amp; language › Speech › Add voices › 日本語<br>· Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices › Japanese<br>Then reload this page. Or try Chrome or Edge, which include a Japanese voice.</div>
       <ul id="facts"></ul>
       <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
+      <button class="pill" id="toPlanet" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span id="toPlanetT"></span></button>
     </section>
   </main>
   <footer>
@@ -290,7 +307,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 <script>
 {
 const $=id=>document.getElementById(id);
-const K={star:['Star','a star','#ffd23f'],planet:['Planet','a planet','#3ee0c5'],moon:['Moon','a moon','#c9c4ff'],belt:['Asteroid belt','a belt of space rocks','#f0a868'],dwarf:['Dwarf planet','a dwarf planet','#ff8fc8']};
+const K={star:['Star','a star','#ffd23f'],planet:['Planet','a planet','#3ee0c5'],moon:['Moon','a moon','#c9c4ff'],belt:['Asteroid belt','a belt of space rocks','#f0a868'],comet:['Comet','a comet','#9fe3ff'],dwarf:['Dwarf planet','a dwarf planet','#ff8fc8']};
 const crater=(x,y,r,c)=>`radial-gradient(circle at ${x}% ${y}%,${c} 0 ${r}%,transparent ${r+1}%)`;
 const blob=(w,h,x,y,c)=>`radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%,${c} 96%,transparent 100%)`;
 const RG={
@@ -310,11 +327,8 @@ const B=[
   f:["Venus is the hottest planet, even hotter than Mercury!","It's wrapped up in thick, yellow clouds.","It's the brightest planet in our night sky. Look for it near sunset!"],
   x:"Venus spins backwards, so the Sun comes up in the west!"},
  {n:'Earth',k:'planet',s:30,bg:[blob(30,22,35,38,'#52c46a'),blob(20,30,70,62,'#46b45e'),blob(14,9,28,70,'#52c46a'),blob(26,9,52,9,'#fff'),blob(26,8,50,95,'#fff'),'#2f7fe0'].join(','),
-  f:["Earth is our home! It's the only planet where we know there is life.","Most of Earth is covered with water. That's why it looks blue.","Earth has one moon. Let's fly there next!"],
+  f:["Earth is our home! It's the only planet where we know there is life.","Most of Earth is covered with water. That's why it looks blue.","Earth has one moon. Tap Earth to see it!"],
   x:"Earth spins all the way around once every day. That's what makes day and night!"},
- {n:'Moon',k:'moon',s:17,bg:[crater(32,30,10,'#b5b0a7'),crater(62,58,13,'#b5b0a7'),crater(40,74,7,'#bcb7ae'),crater(72,30,6,'#bcb7ae'),'#dedad2'].join(','),
-  f:["The Moon is Earth's best buddy. It goes around and around our planet.","Astronauts have walked on the Moon and bounced around in their space suits!","There's no wind on the Moon, so their footprints are still there."],
-  x:"The Moon doesn't make its own light. It shines because sunlight bounces off it!"},
  {n:'Mars',k:'planet',s:24,bg:[blob(32,10,50,4,'#fff'),crater(33,58,12,'#a8432a'),blob(20,8,66,40,'#b44b2f'),blob(14,7,58,78,'#b44b2f'),'#e2633d'].join(','),
   f:["Mars is called the Red Planet because it's covered in rusty red dust.","Robot rovers are driving around on Mars right now, taking pictures!","Mars has the biggest volcano in the whole solar system. It's called Olympus Mons."],
   x:"Mars has two tiny moons named Phobos and Deimos. They're shaped like potatoes!"},
@@ -347,16 +361,18 @@ const B=[
   x:"It was found just after Easter, so it's named after a god from Easter Island!"},
  {n:'Eris',k:'dwarf',s:17,bg:crater(36,62,8,'#d3d8e0')+',radial-gradient(circle at 40% 35%,#ffffff,#e5e9ef 55%,#bfc6d1)',
   f:["Eris is a dwarf planet almost exactly the same size as Pluto.","It's very far away. It takes 557 years to go around the Sun once!","It's icy white and shiny, like fresh snow."],
-  x:"When Eris was found, scientists decided that Pluto and Eris should both be called dwarf planets."}
+  x:"When Eris was found, scientists decided that Pluto and Eris should both be called dwarf planets."},
+ {n:'Comet',say:'the comet',k:'comet',s:30,bg:'#9fe3ff',mini:'radial-gradient(circle at 72% 50%,#fff 0 13%,rgba(190,235,255,.85) 22%,transparent 42%),linear-gradient(90deg,transparent 5%,rgba(160,215,255,.55) 62%,transparent 72%),#1d1440',
+  f:["A comet is a big, dirty snowball made of ice, rock and dust.","When it comes close to the Sun, it melts a little and grows a long, glowing tail. The tail always points away from the Sun!","Halley's Comet comes back every 76 years. Its next visit is in 2061!"],
+  x:"A spaceship called Rosetta landed a little robot on a comet!"}
 ];
-const EARTH=3;
-const KJ={star:'こうせい',planet:'わくせい',moon:'えいせい',belt:'しょうわくせいたい',dwarf:'わいわくせい'};
+const EARTH=3,COMETJ=15;
+const KJ={star:'こうせい',planet:'わくせい',moon:'えいせい',belt:'しょうわくせいたい',comet:'ほうきぼし',dwarf:'わいわくせい'};
 const JA=[
  {n:'たいよう',kj:'太陽',f:['たいようは ほし だよ。とても あつい ガスの おおきな たま なんだ。','ひかりを くれて、ちきゅうを あたためて くれるよ。','とても おおきくて、ちきゅうが およそ 100まんこも はいるんだ!'],x:'たいようを ぜったいに じっと みては だめ。まぶしすぎて めを いためるよ!'},
  {n:'すいせい',kj:'水星',f:['すいせいは いちばん ちいさい わくせいで、たいようの いちばん ちかくに あるよ。','つきみたいに、クレーターという でこぼこの あなが いっぱい あるよ。','たいようの まわりを いちばん はやく まわるよ。1ねんが たった 88にち なんだ!'],x:'ひるは きんぞくが とけるほど あついのに、よるは こおるほど さむいんだ!'},
  {n:'きんせい',kj:'金星',f:['きんせいは いちばん あつい わくせい。すいせいより あついんだ!','ぶあつい きいろい くもに つつまれて いるよ。','よぞらで いちばん あかるく ひかる わくせい。ゆうがたに さがしてみてね!'],x:'きんせいは ぎゃくむきに まわるから、たいようが にしから のぼるんだ!'},
- {n:'ちきゅう',kj:'地球',f:['ちきゅうは ぼくたちの おうち! いきものが いると わかっている ただ ひとつの わくせいだよ。','ちきゅうは ほとんど うみで おおわれて いるよ。だから あおく みえるんだ。','ちきゅうには つきが ひとつ あるよ。つぎは つきへ いこう!'],x:'ちきゅうは 1にちで ぐるっと 1かい まわるよ。だから ひると よるが あるんだ!'},
- {n:'つき',kj:'月',f:['つきは ちきゅうの なかよし。ちきゅうの まわりを ぐるぐる まわって いるよ。','うちゅうひこうしは つきを あるいて、ぴょんぴょん はねたんだ!','つきには かぜが ないから、あしあとが いまも のこって いるよ。'],x:'つきは じぶんで ひからないよ。たいようの ひかりが はねかえって ひかって みえるんだ!'},
+ {n:'ちきゅう',kj:'地球',f:['ちきゅうは ぼくたちの おうち! いきものが いると わかっている ただ ひとつの わくせいだよ。','ちきゅうは ほとんど うみで おおわれて いるよ。だから あおく みえるんだ。','ちきゅうには つきが ひとつ あるよ。ちきゅうを さわって みてね!'],x:'ちきゅうは 1にちで ぐるっと 1かい まわるよ。だから ひると よるが あるんだ!'},
  {n:'かせい',kj:'火星',f:['かせいは さびた あかい すなで おおわれて いるから、あかい わくせい と よばれるよ。','いまも ロボットの たんさしゃが かせいを はしって、しゃしんを とって いるよ!','たいようけいで いちばん おおきな かざん、オリンポスやまが あるよ。'],x:'かせいには フォボスと ダイモスという ちいさな つきが ふたつ。じゃがいもみたいな かたち なんだ!'},
  {n:'しょうわくせいたい',kj:'小惑星帯',f:['しょうわくせいたいは、かせいと もくせいの あいだに ある、うちゅうの いわの おおきな わ だよ。','こいしみたいに ちいさい いわも、やまより おおきい いわも あるよ!','いわと いわは とても はなれて いるから、うちゅうせんも とおりぬけ られるよ。'],x:'ベスタという しょうわくせいには、エベレストの 2ばいいじょう たかい やまが あるんだ!'},
  {n:'ケレス',kj:'',f:['ケレスは わいわくせい。わくせいみたいに まるいけど、ずっと ちいさいよ。','しょうわくせいたいの なかに あって、そこで いちばん おおきいんだ。','しおで できた ぴかぴかの しろい てんが あるよ!'],x:'ケレスは 200ねんいじょう まえに みつかったよ。めいおうせいより ずっと まえなんだ!'},
@@ -367,7 +383,8 @@ const JA=[
  {n:'めいおうせい',kj:'冥王星',f:['めいおうせいは わいわくせい。つきよりも ちいさいんだ!','こおりで できた おおきな ハートの もようが あるよ。','ニューホライズンズという うちゅうせんが そばを とんで、しゃしんを とったよ。'],x:'めいおうせいには つきが 5こ。いちばん おおきいのは カロン だよ。'},
  {n:'ハウメア',kj:'',f:['ハウメアは たまごの かたちを した わいわくせい!','すごく はやく まわるよ。1にちが たった 4じかん なんだ。','ちいさな どせいみたいに、わも あるんだよ。'],x:'ハウメアは ハワイの めがみさまの なまえ なんだ。'},
  {n:'マケマケ',kj:'',f:['マケマケは めいおうせいより とおくに ある、あかちゃいろの わいわくせい。','こおりで おおわれて いて、とても さむいよ。','ちいさな つきが ひとつ あるよ。'],x:'イースターの すぐ あとに みつかったから、イースターとうの かみさまの なまえが ついたんだ!'},
- {n:'エリス',kj:'',f:['エリスは めいおうせいと ほとんど おなじ おおきさの わいわくせい。','とても とおくて、たいようを 1しゅう するのに 557ねんも かかるよ!','ふりたての ゆきみたいに しろくて ぴかぴか なんだ。'],x:'エリスが みつかって、めいおうせいと エリスは わいわくせい と よばれる ことに なったんだ。'}
+ {n:'エリス',kj:'',f:['エリスは めいおうせいと ほとんど おなじ おおきさの わいわくせい。','とても とおくて、たいようを 1しゅう するのに 557ねんも かかるよ!','ふりたての ゆきみたいに しろくて ぴかぴか なんだ。'],x:'エリスが みつかって、めいおうせいと エリスは わいわくせい と よばれる ことに なったんだ。'},
+ {n:'ほうきぼし',kj:'彗星',f:['ほうきぼしは、こおりと いわと ちりで できた、おおきな ゆきだま。','たいようの ちかくに くると すこし とけて、ながく ひかる しっぽが のびるよ。しっぽは いつも たいようと はんたいを むいて いるんだ!','ハレーすいせいは 76ねんに いちど もどって くるよ。つぎに くるのは 2061ねん!'],x:'ロゼッタという うちゅうせんが、ちいさな ロボットを ほうきぼしに おろしたんだ!'}
 ];
 // who took each real photo: [English, Japanese]
 const SRC={sdo:['the SDO space telescope','たいようを みはる うちゅうぼうえんきょう'],messenger:['the MESSENGER spaceship','うちゅうせん メッセンジャー'],mariner:['the Mariner 10 spaceship','うちゅうせん マリナー10ごう'],apollo:['the Apollo 17 astronauts','アポロ17ごうの うちゅうひこうし'],scope:['a telescope here on Earth','ちきゅうの ぼうえんきょう'],rosetta:['the Rosetta spaceship','うちゅうせん ロゼッタ'],dawn:['the Dawn spaceship','うちゅうせん ドーン'],hubble:['the Hubble Space Telescope','ハッブル うちゅうぼうえんきょう'],cassini:['the Cassini spaceship','うちゅうせん カッシーニ'],voyager:['the Voyager 2 spaceship','うちゅうせん ボイジャー2ごう'],nh:['the New Horizons spaceship','うちゅうせん ニューホライズンズ']};
@@ -375,11 +392,45 @@ const ph=(k,s,x)=>Object.assign({t:'photo',f:k+'.webp',c:'photo-'+k,s},x);
 const sp=k=>({t:'spin',f:'tex-'+k+'.jpg',c:'tex-'+k});
 const MEDIA=[
  [ph('sun','sdo'),sp('sun')],[ph('mercury','messenger'),sp('mercury')],[ph('venus','mariner'),sp('venus')],[ph('earth','apollo'),sp('earth')],
- [ph('moon','scope'),sp('moon')],[ph('mars','rosetta'),sp('mars')],[ph('belt','dawn',{of:['Vesta, a big asteroid','おおきな しょうわくせい ベスタ']})],[ph('ceres','dawn')],
+ [ph('mars','rosetta'),sp('mars')],[ph('belt','dawn',{of:['Vesta, a big asteroid','おおきな しょうわくせい ベスタ']})],[ph('ceres','dawn')],
  [ph('jupiter','hubble'),sp('jupiter')],[ph('saturn','cassini'),sp('saturn')],[ph('uranus','voyager'),sp('uranus')],[ph('neptune','voyager'),sp('neptune')],
- [ph('pluto','nh')],[{t:'anim',f:'haumea.mp4',c:'orig-haumea'}],[{t:'art',f:'makemake.webp',c:'photo-makemake'}],[ph('eris','hubble',{fuzzy:1})]
+ [ph('pluto','nh')],[{t:'anim',f:'haumea.mp4',c:'orig-haumea'}],[{t:'art',f:'makemake.webp',c:'photo-makemake'}],[ph('eris','hubble',{fuzzy:1})],
+ [ph('comet67p','rosetta',{of:['Comet 67P','ほうきぼし 67P']}),ph('halebopp','scope',{of:['Comet Hale-Bopp','ヘール・ボップ すいせい']})]
 ];
-const CREDITS={"photo-ceres": {"a": "Justin Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"}, "photo-eris": {"a": "NASA, ESA, and M. Brown", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg"}, "photo-moon": {"a": "Gregory H. Revera", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"}, "photo-jupiter": {"a": "NASA, ESA, and A. Simon (Goddard Space Flight Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"}, "photo-makemake": {"a": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg"}, "photo-mercury": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"}, "photo-neptune": {"a": "NASA / JPL / Voyager-ISS / Aster Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"}, "photo-mars": {"a": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"}, "photo-pluto": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"}, "photo-saturn": {"a": "NASA / JPL / Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"}, "photo-earth": {"a": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"}, "photo-sun": {"a": "NASA/SDO (AIA)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"}, "photo-uranus": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg"}, "photo-venus": {"a": "NASA or Ricardo Nunes", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg"}, "photo-belt": {"a": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"}, "tex-earth": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg"}, "tex-jupiter": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg"}, "tex-mars": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg"}, "tex-mercury": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg"}, "tex-moon": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg"}, "tex-neptune": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg"}, "tex-saturn": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg"}, "tex-sun": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg"}, "tex-uranus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg"}, "tex-venus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg"}, "orig-haumea": {"a": "Stephanie Hoover", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif"}};
+const CREDITS={"photo-ceres": {"a": "Justin Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"}, "photo-eris": {"a": "NASA, ESA, and M. Brown", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg"}, "photo-moon": {"a": "Gregory H. Revera", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"}, "photo-jupiter": {"a": "NASA, ESA, and A. Simon (Goddard Space Flight Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"}, "photo-makemake": {"a": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg"}, "photo-mercury": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"}, "photo-neptune": {"a": "NASA / JPL / Voyager-ISS / Aster Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"}, "photo-mars": {"a": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"}, "photo-pluto": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"}, "photo-saturn": {"a": "NASA / JPL / Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"}, "photo-earth": {"a": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"}, "photo-sun": {"a": "NASA/SDO (AIA)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"}, "photo-uranus": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg"}, "photo-venus": {"a": "NASA or Ricardo Nunes", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg"}, "photo-belt": {"a": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"}, "tex-earth": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg"}, "tex-jupiter": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg"}, "tex-mars": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg"}, "tex-mercury": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg"}, "tex-moon": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg"}, "tex-neptune": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg"}, "tex-saturn": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg"}, "tex-sun": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg"}, "tex-uranus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg"}, "tex-venus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg"}, "orig-haumea": {"a": "Stephanie Hoover", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif"}, "photo-callisto": {"a": "NASA/JPL/DLR(German Aerospace Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Callisto.jpg"}, "photo-comet67p": {"a": "ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"}, "photo-halebopp": {"a": "E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Austria (https://sternwarte.at)", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg"}, "photo-europa": {"a": "NASA/JPL/DLR", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg"}, "photo-ganymede": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png"}, "photo-io": {"a": "NASA / JPL / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"}, "photo-titan": {"a": "NASA/JPL-Caltech/Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg"}, "photo-triton": {"a": "NASA / Jet Propulsion Lab / U.S. Geological Survey", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Triton_moon_mosaic_Voyager_2_(large).jpg"}};
+Object.assign(SRC,{galileo:['the Galileo spaceship','うちゅうせん ガリレオ'],juno:['the Juno spaceship','うちゅうせん ジュノー']});
+const mph=(k,s,n)=>({t:'photo',f:k+'.webp',c:'photo-'+k,s,of:n});
+const MOONS={
+ moon:{p:3,n:'Moon',sz:.3,dot:'#dcd8cf',bg:[crater(32,30,10,'#b5b0a7'),crater(62,58,13,'#b5b0a7'),crater(40,74,7,'#bcb7ae'),crater(72,30,6,'#bcb7ae'),'#dedad2'].join(','),
+  f:["The Moon is Earth's best buddy. It goes around and around our planet.","Astronauts have walked on the Moon and bounced around in their space suits!","There's no wind on the Moon, so their footprints are still there."],
+  ja:{n:'つき',kj:'月',f:['つきは ちきゅうの なかよし。ちきゅうの まわりを ぐるぐる まわって いるよ。','うちゅうひこうしは つきを あるいて、ぴょんぴょん はねたんだ!','つきには かぜが ないから、あしあとが いまも のこって いるよ。']},
+  media:[mph('moon','scope',['the Moon','つき']),{t:'spin',f:'tex-moon.jpg',c:'tex-moon',of:['the Moon','つき']}]},
+ io:{p:7,n:'Io',sz:.16,dot:'#f1d25a',bg:[crater(30,35,8,'#c96a2b'),crater(62,55,10,'#f3eeb0'),crater(45,72,6,'#b85020'),crater(70,30,5,'#7a3d1a'),'radial-gradient(circle at 40% 35%,#fff7a8,#f1d25a 55%,#d99a3a)'].join(','),
+  f:["Io has more volcanoes than anywhere else in the solar system!","Its volcanoes shoot fountains of lava high up toward space.","It's yellow and orange with spots, a bit like a pizza!"],
+  ja:{n:'イオ',kj:'',f:['イオは たいようけいで いちばん かざんが おおい ところ なんだ!','かざんから ようがんが うちゅうに むかって ふきだすよ。','きいろと オレンジいろの もようで、ピザみたい だね!']},
+  media:[mph('io','galileo',['Io','イオ'])]},
+ europa:{p:7,n:'Europa',sz:.14,dot:'#efe4cf',bg:'repeating-linear-gradient(35deg,transparent 0 9%,rgba(150,80,50,.55) 9% 10.5%),repeating-linear-gradient(-50deg,transparent 0 14%,rgba(150,80,50,.4) 14% 15%),radial-gradient(circle at 40% 35%,#fffaf0,#e9dcc4 60%,#c9b493)',
+  f:["Europa is covered in a shell of ice, smooth like an ice rink.","Under the ice is a giant, salty ocean!","Scientists wonder if tiny living things could live in that ocean."],
+  ja:{n:'エウロパ',kj:'',f:['エウロパは こおりの からで おおわれて いるよ。スケートリンクみたいに つるつる!','こおりの したには、しおからい おおきな うみが あるんだ!','その うみに ちいさな いきものが いるかもしれないと、かがくしゃは かんがえて いるよ。']},
+  media:[mph('europa','galileo',['Europa','エウロパ'])]},
+ ganymede:{p:7,n:'Ganymede',sz:.2,dot:'#b5ab9d',bg:[blob(30,25,35,40,'#7d7266'),blob(22,18,65,65,'#8a7f72'),'radial-gradient(circle at 40% 35%,#d9d2c8,#aaa093 60%,#857a6d)'].join(','),
+  f:["Ganymede is the biggest moon in the whole solar system.","It's even bigger than the planet Mercury!","Deep under its icy ground, there's a hidden ocean."],
+  ja:{n:'ガニメデ',kj:'',f:['ガニメデは たいようけいで いちばん おおきな つき。','わくせいの すいせいよりも おおきいんだ!','こおりの じめんの ふかい ところに、うみが かくれて いるよ。']},
+  media:[mph('ganymede','juno',['Ganymede','ガニメデ'])]},
+ callisto:{p:7,n:'Callisto',sz:.18,dot:'#8a7d6b',bg:[crater(30,35,5,'#e8e2d8'),crater(60,60,4,'#e8e2d8'),crater(45,25,3,'#d8d0c4'),crater(70,40,3,'#d8d0c4'),crater(35,70,3.5,'#d8d0c4'),'radial-gradient(circle at 40% 35%,#8a7d6b,#5e5346 60%,#3f372e)'].join(','),
+  f:["Callisto is covered in craters, more than almost anywhere else in the solar system.","Its bumpy ground is very, very old, almost as old as the solar system.","It goes around Jupiter farther out than Jupiter's other three big moons."],
+  ja:{n:'カリスト',kj:'',f:['カリストは クレーターが いっぱい! たいようけいで いちばん でこぼこな ものの ひとつ だよ。','カリストの じめんは とても ふるくて、たいようけいと おなじくらい むかしから あるんだ。','もくせいの 4つの おおきな つきの なかで、いちばん そとがわを まわって いるよ。']},
+  media:[mph('callisto','galileo',['Callisto','カリスト'])]},
+ titan:{p:8,n:'Titan',sz:.2,dot:'#e8a33d',bg:'radial-gradient(circle at 40% 35%,#ffd98a,#e8a33d 55%,#b8711f)',
+  f:["Titan is Saturn's biggest moon. It has a thick, orange sky.","It has lakes and rivers, but they're full of liquid gas, not water!","A probe called Huygens landed on Titan in 2005."],
+  ja:{n:'タイタン',kj:'',f:['タイタンは どせいで いちばん おおきな つき。オレンジいろの ぶあつい そらが あるよ。','みずうみや かわが あるけど、なかみは みずじゃなくて、えきたいの ガス なんだ!','2005ねんに ホイヘンスという たんさきが タイタンに おりたよ。']},
+  media:[mph('titan','cassini',['Titan','タイタン'])]},
+ triton:{p:10,n:'Triton',sz:.24,dot:'#e9dfd2',bg:[blob(40,14,50,80,'#f3c9c0'),crater(40,40,6,'#9aa7a0'),'radial-gradient(circle at 40% 35%,#f4f1ea,#d6d0c4 60%,#a9a294)'].join(','),
+  f:["Triton is Neptune's biggest moon.","It goes around Neptune backwards, the opposite way from how Neptune spins!","It's super cold, and it has icy geysers that shoot out gas and dust."],
+  ja:{n:'トリトン',kj:'',f:['トリトンは かいおうせいで いちばん おおきな つき。','かいおうせいの まわる むきと はんたいに、ぎゃくまわりで まわって いるよ!','とても さむくて、こおりの かんけつせんから ガスや ちりが ふきでて いるんだ。']},
+  media:[mph('triton','voyager',['Triton','トリトン'])]}
+};
+B[3].moons=['moon'];B[7].moons=['io','europa','ganymede','callisto'];B[8].moons=['titan'];B[10].moons=['triton'];
 const T={
  en:{h1a:'Rocket trip through ',h1b:'space',zoom:'Zoom out',tap:'Tap me!',hear:'Hear it again',back:'Back',go:'Go!',sys:'Our solar system',fast:'Faster!',slow:'Slower',sysBack:'Back to rocket',sysHint:'Tap a planet to fly there!',startH:'Ready, astronaut?',startP:"Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!",blast:'Blast<br>off!',endH:'You did it!',endP:'You flew through the whole solar system and visited all <b>{n}</b> stops. Super astronaut!',home:'Fly home to Earth',again:'Start over',close:'Close',flying:'Flying to...',stop:'Stop {a} of {b}',secret:'Secret!',photo:'Real photo',spin:'Spinning',art:'Drawing',anim:'Drawing',cd:['3','2','1'],blastW:'Blast off!',endTalk:'You did it! You flew through the whole solar system. You are a super astronaut!',sysTalk:'Wow! This is our whole solar system. All the planets go around and around the Sun. Tap one to fly there!',hello:"Let's go on a rocket trip!",langBtn:'あ',langLabel:'日本語にする',
   capPhoto:(n,s)=>`A real photo of ${n}, taken by ${s}!`,fuzzy:" It's so far away that it looks fuzzy!",capArt:n=>`This is a drawing of ${n}. It's so far away that no spaceship has visited it yet!`,capSpin:n=>`This is ${n} spinning around. It's made from real maps of ${n}.`},
@@ -387,8 +438,8 @@ const T={
   capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
 };
 let lang='en',kanjiOnly=false;
-Object.assign(T.en,{toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
-Object.assign(T.ja,{toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
+Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
+Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
 const KJL={sunHere:'太陽系',bhHere:'ブラックホール'};
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
@@ -414,6 +465,7 @@ const visited=new Set();
 
 /* ---------- drawing ---------- */
 function bodyHTML(b){
+  if(b.k==='comet')return `<div class="cometart"><i class="tail t1"></i><i class="tail t2"></i><span class="nuc">${FACE}</span></div>`;
   if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}</div>`;
   const R=b.ring&&RG[b.ring];
   const ring=c=>R?`<div class="rings ${c}" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></div>`:'';
@@ -426,6 +478,18 @@ function drawStage(){
 }
 function drawCard(flyingTo){
   const j=flyingTo??i,b=B[j],l=L(j);
+  $('toPlanet').hidden=!(flyingTo==null&&moonSel);
+  if(flyingTo==null&&moonSel){
+    const mo=MOONS[moonSel];
+    $('card').style.setProperty('--k','#c9c4ff');$('card').classList.remove('flying');
+    $('kind').textContent=tr('moonOf')(l.n);
+    $('stop').textContent=tr('stop').replace('{a}',j+1).replace('{b}',B.length);
+    $('name').textContent=mName(moonSel);$('kj').textContent=lang==='ja'?mo.ja.kj:'';
+    $('facts').innerHTML=(lang==='ja'?mo.ja.f:mo.f).map(t=>`<li>${t}</li>`).join('');
+    $('media').innerHTML=mo.media.map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
+    $('toPlanetT').textContent=tr('toPlanet')(l.n);
+    return;
+  }
   $('card').style.setProperty('--k',K[b.k][2]);
   $('card').classList.toggle('flying',flyingTo!=null);
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
@@ -445,7 +509,7 @@ function capOf(j,m){
   return m.t==='spin'?tr('capSpin')(nm):m.t==='photo'?tr('capPhoto')(nm,SRC[m.s][lang==='ja'?1:0])+(m.fuzzy?tr('fuzzy'):''):tr('capArt')(nm);
 }
 function openLB(j,n){
-  const m=MEDIA[j][n];if(!m)return;
+  const m=(moonSel?MOONS[moonSel].media:MEDIA[j])[n];if(!m)return;
   const cap=capOf(j,m);
   $('lbm').innerHTML=mediaHTML(m);
   $('lbc').textContent=cap;
@@ -599,16 +663,56 @@ function talk(parts,onStart){
 function hl(j){document.querySelectorAll(galOn?'#gfacts li':'#facts li').forEach((li,n)=>li.classList.toggle('on',n===j))}
 const spk=(j,t)=>lang==='en'&&B[j].say?t.split(B[j].n).join(B[j].say):t;
 function stopParts(j){
-  const b=B[j],l=L(j),belt=b.k==='belt';
-  return lang==='ja'
-    ?[belt?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`これは ${l.n} だよ! ${l.kind} だよ。`,...l.f,`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`]
-    :[belt?`This is the asteroid belt! It's ${K.belt[1]}.`:`This is ${l.say}! It's ${K[b.k][1]}.`,...l.f.map(t=>spk(j,t)),`Tap ${belt?'the rocks':l.say} for a secret!`];
+  const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
+  const intro=b.k==='comet'?(ja?'これは ほうきぼし だよ!':"This is a comet!"):belt?(ja?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`This is the asteroid belt! It's ${K.belt[1]}.`):(ja?`これは ${l.n} だよ! ${l.kind} だよ。`:`This is ${l.say}! It's ${K[b.k][1]}.`);
+  const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${b.moons.length>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
+  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),tap];
 }
+const mName=id=>lang==='ja'?MOONS[id].ja.n:MOONS[id].n;
+function moonParts(id){
+  const m=MOONS[id],P=L(m.p),ja=lang==='ja';
+  const intro=id==='moon'?(ja?'これは ちきゅうの なかよし、つき だよ!':'This is our Moon!'):(ja?`これは ${P.n}の つき、${m.ja.n} だよ!`:`This is ${m.n}, a moon of ${B[m.p].n}!`);
+  return [intro,...(ja?m.ja.f:m.f)];
+}
+function speakMoon(){talk(moonParts(moonSel),k=>hl(k-1))}
 function speakStop(){talk(stopParts(i),k=>hl(k-1))}
 /* ---------- actions ---------- */
+let moonOn=false,moonSel=null,moonRAF=0;
+function showMoons(){
+  const b=B[i];if(!b.moons||moonOn)return;
+  moonOn=true;stage.classList.add('withmoons');
+  stage.insertAdjacentHTML('beforeend',`<div class="morb" id="morb">${b.moons.map(id=>`<button class="moonb" data-m="${id}" aria-label="${mName(id)}" style="background:${MOONS[id].bg}"><span class="ml">${mName(id)}</span></button>`).join('')}</div>`);
+  $('morb').onclick=e=>{const m=e.target.closest('.moonb');if(m){e.stopPropagation();pickMoon(m.dataset.m)}};
+  cancelAnimationFrame(moonRAF);moonRAF=requestAnimationFrame(moonFrame);
+}
+function hideMoons(){moonOn=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove()}
+function moonFrame(now){
+  const o=$('morb'),body=stage.querySelector('.body');
+  if(!o||!body||!moonOn)return;
+  const sr=scene.getBoundingClientRect(),br=body.getBoundingClientRect(),ids=B[i].moons;
+  const cx=br.left+br.width/2-sr.left,cy=br.top+br.height/2-sr.top,bw=br.width;
+  const base=B[i].ring==='saturn'?bw*1.2:bw*.62,maxRx=Math.min(cx,sr.width-cx)-28;
+  const step=Math.max(14,Math.min(Math.max(30,bw*.2),(maxRx-base)/ids.length));
+  ids.forEach((id,k)=>{
+    const el=o.children[k],rx=Math.min(maxRx,base+(k+1)*step),ry=rx*.42,a=(reduce?0:now/1000)*.45+k*6.283/ids.length+.6;
+    const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,sz=Math.max(30,bw*MOONS[id].sz);
+    el.style.width=el.style.height=sz+'px';el.style.transform=`translate(${x-sz/2}px,${y-sz/2}px)`;
+    el.style.zIndex=Math.sin(a)>0?5:1;el.classList.toggle('sel',moonSel===id);
+  });
+  moonRAF=requestAnimationFrame(moonFrame);
+}
+function pickMoon(id){
+  if(busy)return;
+  boing();moonSel=id;bubble.hidden=true;drawCard();speakMoon();
+}
 function secret(){
   if(busy)return;
-  const b=B[i],el=stage.querySelector('.body,.belt');
+  if(B[i].moons&&!moonOn){
+    showMoons();boing();
+    const el=stage.querySelector('.body');if(el){el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}
+    hl(-1);talk([tr('tapMoon')]);return;
+  }
+  const b=B[i],el=stage.querySelector('.body,.belt,.cometart');
   boing();
   if(el){el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}
   bubble.innerHTML=`<b>${tr('secret')}</b>`;bubble.append(L(i).x);bubble.hidden=false;
@@ -618,7 +722,7 @@ function secret(){
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function fly(to){
   if(busy||to===i||to<0||to>=B.length)return;
-  busy=true;hush();whoosh();
+  busy=true;hush();whoosh();hideMoons();
   bubble.hidden=true;
   const dir=to>i?1:-1;
   scene.classList.add('fly');scene.classList.toggle('backward',dir<0);
@@ -681,6 +785,7 @@ function applyLang(){
   $('lang').textContent=t.langBtn;$('lang').setAttribute('aria-label',t.langLabel);$('lang').title=t.langLabel;
   $('fastT').textContent=t[fast===1?'fast':'slow'];
   refreshLabels();if(galOn)galCard();
+  document.querySelectorAll('.moonb').forEach(e=>{e.querySelector('.ml').textContent=mName(e.dataset.m);e.setAttribute('aria-label',mName(e.dataset.m))});
   const tap=$('tap');if(tap)tap.setAttribute('aria-label',L(i).n);
   drawCard(busy?undefined:null);drawMap();
   pickVoice();voiceNote();
@@ -693,7 +798,8 @@ function setLang(l){
 
 $('go').onclick=go;
 $('back').onclick=()=>{if(started)fly(i-1)};
-$('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy)speakStop()};
+$('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy){if(moonSel)speakMoon();else speakStop()}};
+$('toPlanet').onclick=()=>{moonSel=null;drawCard();speakStop()};
 $('mute').onclick=()=>setMute(!muted);
 $('blast').onclick=blastOff;
 document.querySelectorAll('.lg').forEach(b=>b.onclick=()=>{A();setLang(b.dataset.l)});
@@ -745,12 +851,12 @@ size();requestAnimationFrame(frame);
 
 /* ---------- zoomed-out solar system ---------- */
 // [distance from Sun (0..1 of screen), size]; not to scale, just in the right order
-const ORB=[[0,9],[.14,1.6],[.2,2.3],[.27,2.4],[0,1],[.34,2],[.425,2.2],[.425,1.3],[.52,4.4],[.61,3.6],[.69,2.8],[.77,2.7],[.84,1.3],[.89,1.3],[.94,1.3],[1,1.3]];
+const ORB=[[0,9],[.14,1.6],[.2,2.3],[.27,2.4],[.34,2],[.425,2.2],[.425,1.3],[.52,4.4],[.61,3.6],[.69,2.8],[.77,2.7],[.84,1.3],[.89,1.3],[.94,1.3],[1,1.3],[0,1]];
 const sys=$('sys'),world=$('world'),oc=$('orbits'),ox=oc.getContext('2d'),mark=$('mark'),app=document.querySelector('.app');
 mark.innerHTML=ROCKET;
 mark.insertAdjacentHTML('beforebegin',B.map((b,j)=>{
   const R=b.ring&&RG[b.ring];
-  return `<button class="sb${j===0?' sun':''}" data-j="${j}" aria-label="${L(j).n}" style="background:${b.mini||b.bg}">${R?`<i class="ring" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}<span class="sl">${L(j).n}</span></button>`;
+  return `<button class="sb${j===0?' sun':''}${b.k==='comet'?' hide':''}" data-j="${j}" aria-label="${L(j).n}" style="background:${b.mini||b.bg}">${R?`<i class="ring" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}<span class="sl">${L(j).n}</span></button>`;
 }).join(''));
 const sbs=[...world.querySelectorAll('.sb')];
 const dots=Array.from({length:190},(_,n)=>n<120
@@ -763,10 +869,10 @@ function sysLayout(){
   const top=$('sysbar').offsetHeight,U=Math.min(SW,SH-top)/100,d=Math.min(devicePixelRatio||1,2);
   SU=U;CX=SW/2;CY=top+(SH-top)/2-8;RX=SW/2-30;RY=(SH-top)/2-46;
   oc.width=SW*d;oc.height=SH*d;oc.style.width=SW+'px';oc.style.height=SH+'px';ox.setTransform(d,0,0,d,0,0);
-  sbs.forEach((el,j)=>{const s=Math.max(ORB[j][1]*U*1.5,j===4?11:17);SZ[j]=s;el.style.width=(j===13?s*1.5:s)+'px';el.style.height=s+'px'});
+  sbs.forEach((el,j)=>{const s=Math.max(ORB[j][1]*U*1.5,17);SZ[j]=s;el.style.width=(j===12?s*1.5:s)+'px';el.style.height=s+'px'});
 }
 function pos(j){
-  if(j===4){const e=pos(3),a=sysT*1.6,d=SZ[3]*.5+SZ[4]+3;return{x:e.x+Math.cos(a)*d,y:e.y+Math.sin(a)*d}}
+  if(j===COMETJ)return cometXY(cometE(sysT+COM.t0));
   const r=ORB[j][0];if(!r)return{x:CX,y:CY};
   const a=j*2.4+sysT*om(r);
   return{x:CX+Math.cos(a)*r*RX,y:CY+Math.sin(a)*r*RY};
@@ -790,7 +896,7 @@ function sysFrame(now){
   world.style.transform=`translate(${CX-fx*s}px,${CY-fy*s}px) scale(${s})`;
   ox.clearRect(0,0,SW,SH);ox.lineWidth=1.5;
   ORB.forEach(([r],j)=>{
-    if(!r||j===6||j===7)return;
+    if(!r||j===5||j===6)return;
     ox.strokeStyle=j===i?K[B[j].k][2]:'rgba(255,255,255,.16)';
     ox.beginPath();ox.ellipse(CX,CY,r*RX,r*RY,0,0,6.283);ox.stroke();
   });
@@ -801,18 +907,20 @@ function sysFrame(now){
   }
   ox.globalAlpha=1;
   drawComet();
+  drawMoonDots();
   sbs.forEach((el,j)=>{
-    const p=pos(j),h=SZ[j],wd=j===13?h*1.5:h;
+    const p=pos(j),h=SZ[j],wd=j===12?h*1.5:h;
     el.style.transform=`translate(${p.x-wd/2}px,${p.y-h/2}px)`;
     el.classList.toggle('cur',j===i);
   });
-  const p=pos(i);
-  mark.style.transform=`translate(${p.x+SZ[i]*.4}px,${p.y-SZ[i]*.5-30}px) rotate(-25deg)`;
+  if(sysTrip)tripFrame(now);
+  else{const k=sysAnim&&focusJ!==i?focusJ:i,p=pos(k);
+  mark.style.transform=`translate(${p.x+SZ[k]*.4}px,${p.y-SZ[k]*.5-30}px) rotate(-25deg)`;}
   requestAnimationFrame(sysFrame);
 }
 function stagePx(j){
   const r=scene.getBoundingClientRect(),m=Math.min(r.width,r.height);
-  return j===6?m*.5:Math.max(m*.011*B[j].s,76);
+  return j===5?m*.5:Math.max(m*.011*B[j].s,76);
 }
 const zoomS=j=>Math.min(30,Math.max(2.5,stagePx(j)/SZ[j]));
 function openSys(){
@@ -825,12 +933,33 @@ function openSys(){
     done:()=>talk([tr('sysTalk')])};
   requestAnimationFrame(sysFrame);
 }
+let sysTrip=null;
 function closeSys(j){
-  if(!sysOn||sysAnim)return;
-  hush();whoosh();focusJ=j;s0=zoomS(j);
+  if(!sysOn||sysAnim||sysTrip)return;
+  if(j!==i&&!reduce){
+    const a=pos(i),b=pos(j),d=Math.hypot(b.x-a.x,b.y-a.y);
+    hush();whoosh();$('sysbar').style.pointerEvents='none';
+    sysTrip={to:j,t0:performance.now(),dur:Math.min(2800,Math.max(1300,d*6)),trail:[]};
+    return;
+  }
+  zoomIn(j);
+}
+function tripFrame(now){
+  const T=sysTrip,p=Math.min(1,(now-T.t0)/T.dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
+  const pt=q=>{const a=pos(i),b=pos(T.to),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,h=Math.sin(Math.PI*q)*Math.min(90,d*.25);
+    return{x:a.x+dx*q-dy/d*h,y:a.y+dy*q+dx/d*h}};
+  const c=pt(e),n=pt(Math.min(1,e+.02)),c0=pt(Math.max(0,e-.02));
+  const ang=Math.atan2(n.y-c0.y,n.x-c0.x)*180/Math.PI,sc=1+Math.sin(Math.PI*p)*.5;
+  T.trail.push({x:c.x,y:c.y,t:now});T.trail=T.trail.filter(d=>now-d.t<700);
+  for(const d of T.trail){const k=1-(now-d.t)/700;ox.fillStyle=`rgba(255,${180+60*k|0},90,${k*.8})`;ox.beginPath();ox.arc(d.x,d.y,1+3*k,0,6.283);ox.fill()}
+  mark.style.transform=`translate(${c.x-23}px,${c.y-11.5}px) rotate(${ang}deg) scale(${sc})`;
+  if(p>=1){const j=T.to;sysTrip=null;$('sysbar').style.pointerEvents='';zoomIn(j,true)}
+}
+function zoomIn(j,quiet){
+  hush();if(!quiet)whoosh();focusJ=j;s0=zoomS(j);
   sysAnim={from:0,to:1,dur:reduce?10:1500,t0:performance.now(),done:()=>{
     sysOn=false;sys.hidden=true;app.classList.remove('away');
-    if(j!==i){i=j;drawStage()}
+    if(j!==i){hideMoons();i=j;drawStage()}
     visited.add(i);drawCard();drawMap();drawButtons();chime();
     setTimeout(speakStop,450);
   }};
@@ -876,6 +1005,16 @@ function drawComet(){
   }
   cometEl.style.transform=`translate(${p.x}px,${p.y}px)`;
 }
+function drawMoonDots(){
+  B.forEach((b,j)=>{
+    if(!b.moons)return;
+    const p=pos(j),base=b.ring==='saturn'?SZ[j]*1.25:SZ[j]*.5+5;
+    b.moons.forEach((id,k)=>{
+      const r=base+k*6,a=sysT*(2.4/(k+1))+k*2;
+      ox.fillStyle=MOONS[id].dot;ox.beginPath();ox.arc(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r*.8,Math.max(1.8,SZ[j]*.07),0,6.283);ox.fill();
+    });
+  });
+}
 function cometTalk(){
   if(sysAnim||galOn)return;
   boing();
@@ -884,7 +1023,7 @@ function cometTalk(){
   clearTimeout(cometT);cometT=setTimeout(()=>b.hidden=true,15000);
   talk(d.f);
 }
-cometEl.onclick=e=>{e.stopPropagation();cometTalk()};
+cometEl.onclick=e=>{e.stopPropagation();if(!sysAnim)closeSys(COMETJ)};
 function refreshLabels(){
   const km=lang==='ja'&&kanjiOnly;
   sbs.forEach((el,j)=>{el.querySelector('.sl').textContent=km&&JA[j].kj?JA[j].kj:L(j).n;el.setAttribute('aria-label',L(j).n)});
@@ -1036,6 +1175,8 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t))});
   GT.comet.ja.f.forEach(t=>out.add(t));
+  out.add(tr('tapMoon'));
+  Object.keys(MOONS).forEach(id=>{moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
   lang=o;return[...out];
 };
 
