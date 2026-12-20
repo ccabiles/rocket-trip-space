@@ -134,6 +134,9 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .sym{font-family:'Noto Sans Symbols','Noto Sans Symbols 2','Segoe UI Symbol',sans-serif;font-size:clamp(30px,4.4vw,44px);line-height:1;color:var(--k);margin:0 0 8px}
 .sym:empty{display:none}
+.mcount{display:flex;align-items:center;gap:8px;margin:2px 0 12px;font-weight:600;color:#c9c4ff;font-size:clamp(16px,1.9vw,20px)}
+.mcount svg{width:22px;height:22px;flex:none}
+.mcount[hidden],#showMoons[hidden]{display:none}
 .kj{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;color:var(--k);margin:0 0 8px}
 .vnote{background:#fff8ec;color:#1d1033;border-radius:16px;padding:10px 14px;margin:0 0 10px;font-size:15px;line-height:1.45;position:relative;padding-right:44px}
 .vnote[hidden]{display:none}
@@ -249,7 +252,9 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
       <div class="head"><div><h2 id="name">Earth</h2><div class="kj" id="kj"></div><div class="sym" id="sym"></div></div><div class="media" id="media"></div></div>
       <div class="vnote" id="vnote" hidden><button id="vnx" aria-label="Close">×</button><b>このデバイスには にほんごの こえが ありません</b>This device has no Japanese voice installed, so it can't read aloud in Japanese yet. To add one: <br>· iPhone / iPad: Settings › Accessibility › Spoken Content › Voices › Japanese<br>· Android: Settings › Google Text-to-speech › Install voice data › Japanese<br>· Windows: Settings › Time &amp; language › Speech › Add voices › 日本語<br>· Mac: System Settings › Accessibility › Spoken Content › System voice › Manage Voices › Japanese<br>Then reload this page. Or try Chrome or Edge, which include a Japanese voice.</div>
       <ul id="facts"></ul>
+      <p class="mcount" id="mcount" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 17 7.5 7.5 0 0 1 14.5 2.5z"/></svg><span id="mcountT"></span></p>
       <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
+      <button class="pill zoom" id="showMoons" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 17 7.5 7.5 0 0 1 14.5 2.5z"/></svg><span id="showMoonsT"></span></button>
       <button class="pill" id="toPlanet" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span id="toPlanetT"></span></button>
     </section>
   </main>
@@ -361,7 +366,7 @@ const B=[
   f:["Venus is the hottest planet, even hotter than Mercury!","It's wrapped up in thick, yellow clouds.","It's the brightest planet in our night sky. Look for it near sunset!"],
   x:"Venus spins backwards, so the Sun comes up in the west!"},
  {n:'Earth',k:'planet',s:30,bg:[blob(30,22,35,38,'#52c46a'),blob(20,30,70,62,'#46b45e'),blob(14,9,28,70,'#52c46a'),blob(26,9,52,9,'#fff'),blob(26,8,50,95,'#fff'),'#2f7fe0'].join(','),
-  f:["Earth is our home! It's the only planet where we know there is life.","Most of Earth is covered with water. That's why it looks blue.","Earth has one moon. Tap Earth to see it!"],
+  f:["Earth is our home! It's the only planet where we know there is life.","Most of Earth is covered with water. That's why it looks blue.","Earth spins around once every day. That's why we have day and night!"],
   x:"Earth spins all the way around once every day. That's what makes day and night!"},
  {n:'Mars',k:'planet',s:24,bg:[blob(32,10,50,4,'#fff'),crater(33,58,12,'#a8432a'),blob(20,8,66,40,'#b44b2f'),blob(14,7,58,78,'#b44b2f'),'#e2633d'].join(','),
   f:["Mars is called the Red Planet because it's covered in rusty red dust.","Robot rovers are driving around on Mars right now, taking pictures!","Mars has the biggest volcano in the whole solar system. It's called Olympus Mons."],
@@ -376,7 +381,7 @@ const B=[
   f:["Jupiter is the biggest planet of all. More than 1,000 Earths could fit inside!","It's made of gas, so there's no ground to stand on.","That big red spot is a giant storm, and it's bigger than the whole Earth!"],
   x:"Jupiter has more than 90 moons!"},
  {n:'Saturn',k:'planet',s:40,ring:'saturn',bg:'linear-gradient(180deg,#f3e2b3 0 20%,#e2c587 20% 35%,#f5e7c0 35% 52%,#d9b977 52% 66%,#f1dfae 66% 82%,#d4b06e 82%)',
-  f:["Saturn has beautiful rings made of ice and rock.","Some ring pieces are tiny like sand, and some are as big as a house!","Saturn has the most moons of any planet: more than 200!"],
+  f:["Saturn has beautiful rings made of ice and rock.","Some ring pieces are tiny like sand, and some are as big as a house!","Saturn is so light that it could float in a giant bathtub!"],
   x:"Saturn is so light and fluffy that it could float in a giant bathtub!"},
  {n:'Uranus',k:'planet',s:34,ring:'uranus',bg:'radial-gradient(circle at 40% 35%,#d4fbf7,#8fe3e6 45%,#5cc7d6)',
   f:["Uranus is an ice giant. It's very, very cold there.","It spins on its side, rolling around the Sun like a ball.","Its pretty blue-green color comes from a gas called methane."],
@@ -391,7 +396,7 @@ const B=[
   f:["Haumea is a dwarf planet shaped like an egg!","It spins super fast. One day there is only 4 hours long.","It even has a ring around it, like a tiny Saturn."],
   x:"Haumea is named after a goddess from Hawaii."},
  {n:'Makemake',say:'Mah kay Mah kay',k:'dwarf',s:16,bg:crater(62,60,9,'#9b5233')+',radial-gradient(circle at 40% 35%,#eeb488,#c06e45 60%,#8a4428)',
-  f:["Makemake is a reddish-brown dwarf planet, way out past Pluto.","It's covered in frozen ice, and it's super cold.","It has one little moon."],
+  f:["Makemake is a reddish-brown dwarf planet, way out past Pluto.","It's covered in frozen ice, and it's super cold.","It takes about 300 years to go around the Sun once!"],
   x:"It was found just after Easter, so it's named after a god from Easter Island!"},
  {n:'Eris',k:'dwarf',s:17,bg:crater(36,62,8,'#d3d8e0')+',radial-gradient(circle at 40% 35%,#ffffff,#e5e9ef 55%,#bfc6d1)',
   f:["Eris is a dwarf planet almost exactly the same size as Pluto.","It's very far away. It takes 557 years to go around the Sun once!","It's icy white and shiny, like fresh snow."],
@@ -401,23 +406,26 @@ const B=[
   x:"A spaceship called Rosetta landed a little robot on a comet!"}
 ];
 const EARTH=3,COMETJ=15;
+// how many moons each planet and dwarf planet has (known so far)
+const MCOUNT={1:["Mercury has no moons.",'すいせいには つきが ないよ。'],2:["Venus has no moons.",'きんせいには つきが ないよ。'],3:["Earth has 1 moon: our Moon.",'ちきゅうには つきが 1こ あるよ。'],4:["Mars has 2 moons.",'かせいには つきが 2こ あるよ。'],6:["Ceres has no moons.",'ケレスには つきが ないよ。'],7:["Jupiter has more than 90 moons!",'もくせいには つきが 90こいじょう あるよ!'],8:["Saturn has more than 270 moons, the most of any planet!",'どせいには つきが 270こいじょう! わくせいで いちばん おおいんだ。'],9:["Uranus has about 30 moons.",'てんのうせいには つきが やく 30こ あるよ。'],10:["Neptune has 16 moons.",'かいおうせいには つきが 16こ あるよ。'],11:["Pluto has 5 moons.",'めいおうせいには つきが 5こ あるよ。'],12:["Haumea has 2 moons.",'ハウメアには つきが 2こ あるよ。'],13:["Makemake has 1 moon.",'マケマケには つきが 1こ あるよ。'],14:["Eris has 1 moon.",'エリスには つきが 1こ あるよ。']};
+const mCount=j=>MCOUNT[j]?MCOUNT[j][lang==='ja'?1:0]:'';
 const SYM=['\u2609','\u263F','\u2640','\u{1F728}','\u2642','','\u26B3','\u2643','\u2644','\u26E2','\u2646','\u2647','\u{1F77B}','\u{1F77C}','\u2BF0','\u2604'];
 const KJ={star:'こうせい',planet:'わくせい',moon:'えいせい',belt:'しょうわくせいたい',comet:'ほうきぼし',dwarf:'わいわくせい'};
 const JA=[
  {n:'たいよう',kj:'太陽',f:['たいようは ほし だよ。とても あつい ガスの おおきな たま なんだ。','ひかりを くれて、ちきゅうを あたためて くれるよ。','とても おおきくて、ちきゅうが およそ 100まんこも はいるんだ!'],x:'たいようを ぜったいに じっと みては だめ。まぶしすぎて めを いためるよ!'},
  {n:'すいせい',kj:'水星',f:['すいせいは いちばん ちいさい わくせいで、たいようの いちばん ちかくに あるよ。','つきみたいに、クレーターという でこぼこの あなが いっぱい あるよ。','たいようの まわりを いちばん はやく まわるよ。1ねんが たった 88にち なんだ!'],x:'ひるは きんぞくが とけるほど あついのに、よるは こおるほど さむいんだ!'},
  {n:'きんせい',kj:'金星',f:['きんせいは いちばん あつい わくせい。すいせいより あついんだ!','ぶあつい きいろい くもに つつまれて いるよ。','よぞらで いちばん あかるく ひかる わくせい。ゆうがたに さがしてみてね!'],x:'きんせいは ぎゃくむきに まわるから、たいようが にしから のぼるんだ!'},
- {n:'ちきゅう',kj:'地球',f:['ちきゅうは ぼくたちの おうち! いきものが いると わかっている ただ ひとつの わくせいだよ。','ちきゅうは ほとんど うみで おおわれて いるよ。だから あおく みえるんだ。','ちきゅうには つきが ひとつ あるよ。ちきゅうを さわって みてね!'],x:'ちきゅうは 1にちで ぐるっと 1かい まわるよ。だから ひると よるが あるんだ!'},
+ {n:'ちきゅう',kj:'地球',f:['ちきゅうは ぼくたちの おうち! いきものが いると わかっている ただ ひとつの わくせいだよ。','ちきゅうは ほとんど うみで おおわれて いるよ。だから あおく みえるんだ。','ちきゅうは いちにちに いっかい くるっと まわるよ。だから ひると よるが あるんだ!'],x:'ちきゅうは 1にちで ぐるっと 1かい まわるよ。だから ひると よるが あるんだ!'},
  {n:'かせい',kj:'火星',f:['かせいは さびた あかい すなで おおわれて いるから、あかい わくせい と よばれるよ。','いまも ロボットの たんさしゃが かせいを はしって、しゃしんを とって いるよ!','たいようけいで いちばん おおきな かざん、オリンポスやまが あるよ。'],x:'かせいには フォボスと ダイモスという ちいさな つきが ふたつ。じゃがいもみたいな かたち なんだ!'},
  {n:'しょうわくせいたい',kj:'小惑星帯',f:['しょうわくせいたいは、かせいと もくせいの あいだに ある、うちゅうの いわの おおきな わ だよ。','こいしみたいに ちいさい いわも、やまより おおきい いわも あるよ!','いわと いわは とても はなれて いるから、うちゅうせんも とおりぬけ られるよ。'],x:'ベスタという しょうわくせいには、エベレストの 2ばいいじょう たかい やまが あるんだ!'},
  {n:'ケレス',kj:'',f:['ケレスは わいわくせい。わくせいみたいに まるいけど、ずっと ちいさいよ。','しょうわくせいたいの なかに あって、そこで いちばん おおきいんだ。','しおで できた ぴかぴかの しろい てんが あるよ!'],x:'ケレスは 200ねんいじょう まえに みつかったよ。めいおうせいより ずっと まえなんだ!'},
  {n:'もくせい',kj:'木星',f:['もくせいは いちばん おおきな わくせい。ちきゅうが 1000こいじょう はいるよ!','ガスで できて いるから、たてる じめんが ないんだ。','あの おおきな あかい もようは、ちきゅうより おおきな あらし なんだ!'],x:'もくせいには つきが 90こいじょう あるよ!'},
- {n:'どせい',kj:'土星',f:['どせいには こおりと いわで できた きれいな わが あるよ。','わの かけらは すなみたいに ちいさい ものも、いえくらい おおきい ものも あるよ!','どせいは つきが いちばん おおい わくせい。200こいじょう あるんだ!'],x:'どせいは とても かるいから、おおきな おふろが あったら ぷかぷか うかんじゃうよ!'},
+ {n:'どせい',kj:'土星',f:['どせいには こおりと いわで できた きれいな わが あるよ。','わの かけらは すなみたいに ちいさい ものも、いえくらい おおきい ものも あるよ!','どせいは とても かるいから、おおきな おふろが あったら ぷかぷか うかぶんだ!'],x:'どせいは とても かるいから、おおきな おふろが あったら ぷかぷか うかんじゃうよ!'},
  {n:'てんのうせい',kj:'天王星',f:['てんのうせいは こおりの おおきな わくせい。とても とても さむいよ。','よこだおしに なって、ボールみたいに ころがりながら たいようを まわるよ。','きれいな あおみどりいろは、メタンという ガスの いろ なんだ。'],x:'てんのうせいにも ほそくて くらい わが あるけど、とても みえにくいんだ!'},
  {n:'かいおうせい',kj:'海王星',f:['かいおうせいは たいようから いちばん とおい わくせい。ぶるぶる、こおるほど さむいよ!','たいようけいで いちばん つよい かぜが ふくよ。ジェットきより はやいんだ!','たいようを 1しゅう するのに 165ねんも かかるよ。'],x:'かいおうせいは、ぼうえんきょうで みる まえに、さんすうの けいさんで みつかったんだ!'},
  {n:'めいおうせい',kj:'冥王星',f:['めいおうせいは わいわくせい。つきよりも ちいさいんだ!','こおりで できた おおきな ハートの もようが あるよ。','ニューホライズンズという うちゅうせんが そばを とんで、しゃしんを とったよ。'],x:'めいおうせいには つきが 5こ。いちばん おおきいのは カロン だよ。'},
  {n:'ハウメア',kj:'',f:['ハウメアは たまごの かたちを した わいわくせい!','すごく はやく まわるよ。1にちが たった 4じかん なんだ。','ちいさな どせいみたいに、わも あるんだよ。'],x:'ハウメアは ハワイの めがみさまの なまえ なんだ。'},
- {n:'マケマケ',kj:'',f:['マケマケは めいおうせいより とおくに ある、あかちゃいろの わいわくせい。','こおりで おおわれて いて、とても さむいよ。','ちいさな つきが ひとつ あるよ。'],x:'イースターの すぐ あとに みつかったから、イースターとうの かみさまの なまえが ついたんだ!'},
+ {n:'マケマケ',kj:'',f:['マケマケは めいおうせいより とおくに ある、あかちゃいろの わいわくせい。','こおりで おおわれて いて、とても さむいよ。','たいようの まわりを いっしゅう するのに、やく 300ねんも かかるよ!'],x:'イースターの すぐ あとに みつかったから、イースターとうの かみさまの なまえが ついたんだ!'},
  {n:'エリス',kj:'',f:['エリスは めいおうせいと ほとんど おなじ おおきさの わいわくせい。','とても とおくて、たいようを 1しゅう するのに 557ねんも かかるよ!','ふりたての ゆきみたいに しろくて ぴかぴか なんだ。'],x:'エリスが みつかって、めいおうせいと エリスは わいわくせい と よばれる ことに なったんだ。'},
  {n:'ほうきぼし',kj:'彗星',f:['ほうきぼしは、こおりと いわと ちりで できた、おおきな ゆきだま。','たいようの ちかくに くると すこし とけて、ながく ひかる しっぽが のびるよ。しっぽは いつも たいようと はんたいを むいて いるんだ!','ハレーすいせいは 76ねんに いちど もどって くるよ。つぎに くるのは 2061ねん!'],x:'ロゼッタという うちゅうせんが、ちいさな ロボットを ほうきぼしに おろしたんだ!'}
 ];
@@ -504,7 +512,7 @@ const T={
   capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
 };
 let lang='en',kanjiOnly=false;
-Object.assign(T.en,{symTip:'Astronomical symbol',scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Sizes',tabDist:'Distances',tabBoth:'Both',sortBig:'Biggest to smallest',sortOrder:'Back in order',sclNext:'Next',sclPrev:'Back',
+Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astronomical symbol',scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Sizes',tabDist:'Distances',tabBoth:'Both',sortBig:'Biggest to smallest',sortOrder:'Back in order',sclNext:'Next',sclPrev:'Back',
  sizeSay:"Here is everything at its real size! The Sun is so big that only its edge fits on the screen.",
  bigSay:"Now from biggest to smallest! Jupiter is the biggest planet, and the little comet is the smallest of all.",
  orderSay:"Back in order, going out from the Sun.",
@@ -512,7 +520,7 @@ Object.assign(T.en,{symTip:'Astronomical symbol',scaleBtn:'Real sizes',sclTitle:
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
 Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
-Object.assign(T.ja,{symTip:'てんもんの きごう',scaleBtn:'ほんとうの おおきさ',sclTitle:'ほんとうの おおきさ',tabSize:'おおきさ',tabDist:'きょり',tabBoth:'りょうほう',sortBig:'おおきい じゅん',sortOrder:'もとの じゅん',sclNext:'つぎ',sclPrev:'もどる',
+Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす',symTip:'てんもんの きごう',scaleBtn:'ほんとうの おおきさ',sclTitle:'ほんとうの おおきさ',tabSize:'おおきさ',tabDist:'きょり',tabBoth:'りょうほう',sortBig:'おおきい じゅん',sortOrder:'もとの じゅん',sclNext:'つぎ',sclPrev:'もどる',
  sizeSay:'ぜんぶ ほんとうの おおきさ だよ! たいようは おおきすぎて、はじっこしか みえないね。',
  bigSay:'おおきい じゅんに ならべたよ! いちばん おおきい わくせいは もくせい。いちばん ちいさいのは ほうきぼし だよ。',
  orderSay:'たいようから じゅんばんに もどしたよ。',
@@ -568,6 +576,7 @@ function drawCard(flyingTo){
     $('facts').innerHTML=(lang==='ja'?mo.ja.f:mo.f).map(t=>`<li>${t}</li>`).join('');
     $('media').innerHTML=mo.media.map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
     $('toPlanetT').textContent=tr('toPlanet')(l.n);
+    $('mcount').hidden=$('showMoons').hidden=true;
     return;
   }
   $('card').style.setProperty('--k',K[b.k][2]);
@@ -575,6 +584,7 @@ function drawCard(flyingTo){
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
   $('stop').textContent=tr('stop').replace('{a}',j+1).replace('{b}',B.length);
   $('name').textContent=l.n;
+  $('mcount').hidden=!MCOUNT[j];$('mcountT').textContent=mCount(j);moonBtn(j,flyingTo!=null);
   $('kj').textContent=lang==='ja'?JA[j].kj:'';$('sym').textContent=SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
   $('facts').innerHTML=flyingTo!=null?'':l.f.map(t=>`<li>${t}</li>`).join('');
   $('media').innerHTML=flyingTo!=null?'':MEDIA[j].map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
@@ -813,7 +823,7 @@ function stopParts(j){
   const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
   const intro=b.k==='comet'?(ja?'これは ほうきぼし だよ!':"This is a comet!"):belt?(ja?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`This is the asteroid belt! It's ${K.belt[1]}.`):(ja?`これは ${l.n} だよ! ${l.kind} だよ。`:`This is ${l.say}! It's ${K[b.k][1]}.`);
   const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${b.moons.length>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
-  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),tap];
+  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap];
 }
 const mName=id=>lang==='ja'?MOONS[id].ja.n:MOONS[id].n;
 function moonParts(id){
@@ -827,12 +837,14 @@ function speakStop(){talk(stopParts(i),k=>hl(k-1))}
 let moonOn=false,moonSel=null,moonRAF=0;
 function showMoons(){
   const b=B[i];if(!b.moons||moonOn)return;
-  moonOn=true;stage.classList.add('withmoons');
+  moonOn=true;stage.classList.add('withmoons');moonBtn(i);
   stage.insertAdjacentHTML('beforeend',`<div class="morb" id="morb">${b.moons.map(id=>`<button class="moonb${MOONS[id].lumpy?' lumpy':''}" data-m="${id}" aria-label="${mName(id)}" style="background:${MOONS[id].bg}"><span class="ml">${mName(id)}</span></button>`).join('')}</div>`);
   $('morb').onclick=e=>{const m=e.target.closest('.moonb');if(m){e.stopPropagation();pickMoon(m.dataset.m)}};
   cancelAnimationFrame(moonRAF);moonRAF=requestAnimationFrame(moonFrame);
 }
-function hideMoons(){rocketHome();moonOn=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove()}
+function hideMoons(){rocketHome();moonOn=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
+function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons')}
+$('showMoons').onclick=()=>{A();if(busy)return;if(moonOn){hush();hideMoons();drawCard()}else secret()};
 function moonFrame(now){
   const o=$('morb'),body=stage.querySelector('.body');
   if(!o||!body||!moonOn)return;
