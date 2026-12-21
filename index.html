@@ -72,6 +72,7 @@ h2{font-size:clamp(38px,6vw,58px);line-height:1.05;margin:6px 0 8px;font-weight:
 #facts li.on{background:rgba(255,210,63,.16);color:var(--sun)}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--card2);border-radius:999px;padding:0 22px 0 16px;height:52px;font-weight:600;font-size:19px}
 .pill svg{width:26px;height:26px}
+.pill.ico{padding:0;width:56px;justify-content:center;flex:none}.pill.ico span{display:none}.pill.ico svg{width:32px;height:32px}
 .flying h2{opacity:.6}
 
 /* footer */
@@ -304,7 +305,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <header>
     <h1><b data-t="h1a">Rocket trip through </b><span data-t="h1b">space</span></h1>
     <div class="hb">
-      <button class="pill zoom" id="zoom" aria-label="Zoom out to see the whole solar system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10.5" ry="5.5"/><ellipse cx="12" cy="12" rx="6.5" ry="3.3"/><circle cx="12" cy="12" r="3" fill="#ff8a1f" stroke="none"/><circle cx="22.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="8" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg><span data-t="zoom">Zoom out</span></button>
+      <button class="pill zoom ico" id="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="zoom">Zoom out</span></button>
       <button class="round lang-btn" id="lang">あ</button>
       <button class="round" id="music" aria-label="Music on or off"></button>
       <button class="round" id="mute" aria-label="Sound on or off"></button>
@@ -342,9 +343,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <h2 data-t="sys">Our solar system</h2>
     <div class="hb">
       <label class="kcheck" id="kanjiBox" hidden><input type="checkbox" id="kanjiOnly"><span>漢字だけ</span></label>
-      <button class="pill zoom" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c1.5-1.8 4.5-1.2 5 1.2.6 3-3 5.6-6.6 4.8C6.5 17 5 12.5 7.3 9 9.6 5.6 15 5 18.6 7.7"/><path d="M12 12c-1.5 1.8-4.5 1.2-5-1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span data-t="toMW">Zoom out more</span></button>
+      <button class="pill zoom ico" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toMW">Zoom out more</span></button>
       <button class="pill" id="sysCmp"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></svg><span data-t="cmpBtn">Compare</span></button>
-      <button class="pill" id="sysScale"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="13" r="6"/><circle cx="16.5" cy="15" r="3.6"/><circle cx="21.5" cy="16.5" r="1.8"/></svg><span data-t="scaleBtn">Real sizes</span></button>
       <button class="pill" id="fast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/></svg><span id="fastT">Faster!</span></button>
       <button class="pill home" id="sysBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="sysBack">Back to rocket</span></button>
     </div>
@@ -355,9 +355,10 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 <div id="scl" hidden>
   <canvas id="sclc"></canvas>
   <div class="sysbar" id="sclbar">
-    <h2 data-t="sclTitle">Real sizes</h2>
+    <h2 data-t="cmpTitle">Compare the planets</h2>
     <div class="hb">
-      <div class="seg"><button class="tab on" data-m="size" data-t="tabSize">Sizes</button><button class="tab" data-m="dist" data-t="tabDist">Distances</button><button class="tab" data-m="both" data-t="tabBoth">Both</button></div>
+      <div class="seg ctabs"><button class="tab ctab" data-c="size" data-t="tSize">Size</button><button class="tab ctab" data-c="day" data-t="tDay">Day</button><button class="tab ctab" data-c="year" data-t="tYear">Year</button><button class="tab ctab" data-c="grav" data-t="tGrav">Gravity</button><button class="tab ctab" data-c="temp" data-t="tTemp">Temperature</button></div>
+      <div class="seg" id="sclTabs"><button class="tab on" data-m="size" data-t="tabSize">Side by side</button><button class="tab" data-m="dist" data-t="tabDist">Distances</button><button class="tab" data-m="both" data-t="tabBoth">Both</button></div>
       <div class="filt" id="sclFilt"><label><input type="checkbox" data-f="planet" checked><span data-t="fPlanets">Planets</span></label><label><input type="checkbox" data-f="dwarf" checked><span data-t="fDwarfs">Dwarf planets</span></label><label><input type="checkbox" data-f="moon" checked><span data-t="fMoons">Moons</span></label></div>
       <button class="pill zoom" id="sclSort"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="4"/><circle cx="13" cy="12" r="2.8"/><circle cx="19.5" cy="12" r="1.7"/></svg><span id="sclSortT"></span></button>
       <button class="pill" id="sclPrev" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="sclPrev">Back</span></button>
@@ -371,7 +372,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="cmpbar">
     <h2 data-t="cmpTitle">Compare the planets</h2>
     <div class="hb">
-      <div class="seg" id="cmpTabs"><button class="tab on" data-m="temp" data-t="tTemp">Hot &amp; cold</button><button class="tab" data-m="day" data-t="tDay">Day</button><button class="tab" data-m="year" data-t="tYear">Year</button><button class="tab" data-m="grav" data-t="tGrav">Gravity</button></div>
+      <div class="seg ctabs" id="cmpTabs"><button class="tab ctab" data-c="size" data-t="tSize">Size</button><button class="tab ctab" data-c="day" data-t="tDay">Day</button><button class="tab ctab" data-c="year" data-t="tYear">Year</button><button class="tab ctab" data-c="grav" data-t="tGrav">Gravity</button><button class="tab ctab" data-c="temp" data-t="tTemp">Temperature</button></div>
       <button class="pill home" id="cmpBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
     </div>
   </div>
@@ -396,8 +397,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="unibar">
     <h2 id="uniT"></h2>
     <div class="hb">
-      <button class="pill zoom" id="uniIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
-      <button class="pill zoom" id="uniOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toUni">Zoom out more</span></button>
+      <button class="pill zoom ico" id="uniIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
+      <button class="pill zoom ico" id="uniOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="uniBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toGal">Back to the Milky Way</span></button>
     </div>
   </div>
@@ -414,10 +415,10 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="galbar">
     <h2 id="galT">The Milky Way</h2>
     <div class="hb">
-      <button class="pill zoom" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="toCenter">Zoom to the middle</span></button>
+      <button class="pill zoom ico" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="toCenter">Zoom to the middle</span></button>
       <button class="pill zoom" id="galStar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z"/></svg><span data-t="toStar">Closest star</span></button>
-      <button class="pill zoom" id="galOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c1.5-1.8 4.5-1.2 5 1.2.6 3-3 5.6-6.6 4.8C6.5 17 5 12.5 7.3 9 9.6 5.6 15 5 18.6 7.7"/><path d="M12 12c-1.5 1.8-4.5 1.2-5-1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span data-t="toGalaxy">Back out</span></button>
-      <button class="pill zoom" id="galUni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="8" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1.3" fill="currentColor"/><circle cx="9.5" cy="16" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span data-t="toUni">Zoom out more</span></button>
+      <button class="pill zoom ico" id="galOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toGalaxy">Back out</span></button>
+      <button class="pill zoom ico" id="galUni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="galBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
     </div>
   </div>
@@ -647,13 +648,13 @@ Object.assign(T.en,{toUni:'Zoom out more',toGal:'Back to the Milky Way',again2:'
  uSay1:"Our whole Milky Way is shrinking to a tiny speck. There's our neighbor, the Andromeda galaxy!",
  uSay2:"This is the whole observable universe! Every tiny dot is a galaxy, and each galaxy has billions of stars. Galaxies line up in long threads, like a giant spider web. Our Milky Way is one tiny speck in the middle.",
  uCap:{mw:'Our Milky Way galaxy: about 100,000 light years across.',lg:'The Local Group: our galaxy, Andromeda and about 80 small galaxies.',lan:'Laniakea: our supercluster, with about 100,000 galaxies.',obs:'The observable universe: about 2 trillion galaxies, as far as light has had time to reach us.'},
-cmpBtn:'Compare',cmpTitle:'Compare the planets',tTemp:'Hot & cold',tDay:'Day',tYear:'Year',tGrav:'Gravity',fPlanets:'Planets',fDwarfs:'Dwarf planets',fMoons:'Moons',water:'Water freezes',
+cmpBtn:'Compare',cmpTitle:'Compare the planets',tTemp:'Temperature',tSize:'Size',tDay:'Day',tYear:'Year',tGrav:'Gravity',fPlanets:'Planets',fDwarfs:'Dwarf planets',fMoons:'Moons',water:'Water freezes',
  tempSay:"Which planet is the hottest? Venus! Its thick clouds trap the heat. The planets far from the Sun are freezing cold.",
  daySay:"A day is one spin. Jupiter spins the fastest, so a day there is only about 10 hours. Venus spins so slowly that one day lasts 117 Earth days!",
  yearSay:"A year is one trip around the Sun. Mercury zooms around in just 88 days. Neptune takes 165 years!",
  gravSay:"Gravity pulls you down. On little Pluto, the astronaut can jump super high. On giant Jupiter, the astronaut feels heavy and squished!",
  hrs:h=>h<48?`${+h.toFixed(1)} hours`:`${Math.round(h/24)} Earth days`,dys:d=>d<730?`${Math.round(d)} days`:`${+(d/365.25).toFixed(d<36500?1:0)} years`,gx:g=>`${g}× Earth`,deg:(a,b)=>a===b?`${a}°C`:`${a}° to ${b}°C`});
-Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astronomical symbol',scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Sizes',tabDist:'Distances',tabBoth:'Both',sortBig:'Biggest to smallest',sortOrder:'Back in order',sclNext:'Next',sclPrev:'Back',
+Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astronomical symbol',scaleBtn:'Real sizes',sclTitle:'Real sizes',tabSize:'Side by side',tabDist:'Distances',tabBoth:'Both',sortBig:'Biggest to smallest',sortOrder:'Back in order',sclNext:'Next',sclPrev:'Back',
  sizeSay:"Here is everything at its real size! The Sun is so big that only its edge fits on the screen.",
  bigSay:"Now from biggest to smallest! Jupiter is the biggest planet, and the little comet is the smallest of all.",
  orderSay:"Back in order, going out from the Sun.",
@@ -666,13 +667,13 @@ Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわ�
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
  uSay2:'これが みえる うちゅう ぜんぶ! ちいさな てんの ひとつ ひとつが ぎんが なんだ。ぎんがには ほしが なんおくこも あるよ。ぎんがは くもの すみたいに ながく つながって いるんだ。あまのがわ ぎんがは まんなかの ちいさな ひとつぶ だよ。',
  uCap:{mw:'あまのがわ ぎんが: はしから はしまで ひかりで 10まんねん。',lg:'ぎんがの なかま: あまのがわ、アンドロメダ、ちいさな ぎんがが 80こくらい。',lan:'ラニアケア: ぎんがが 10まんこくらい あつまって いるよ。',obs:'みえる うちゅう: ぎんがが 2ちょうこくらい あるんだ。'},
-cmpBtn:'くらべる',cmpTitle:'わくせいを くらべよう',tTemp:'あつい・さむい',tDay:'いちにち',tYear:'いちねん',tGrav:'じゅうりょく',fPlanets:'わくせい',fDwarfs:'わいわくせい',fMoons:'つき',water:'みずが こおる',
+cmpBtn:'くらべる',cmpTitle:'わくせいを くらべよう',tTemp:'おんど',tSize:'おおきさ',tDay:'いちにち',tYear:'いちねん',tGrav:'じゅうりょく',fPlanets:'わくせい',fDwarfs:'わいわくせい',fMoons:'つき',water:'みずが こおる',
  tempSay:'いちばん あつい わくせいは きんせい! ぶあつい くもが ねつを とじこめるんだ。たいようから とおい わくせいは とっても さむいよ。',
  daySay:'いちにちは いっかい まわる じかん。もくせいは いちばん はやく まわるから、いちにちは 10じかんくらい。きんせいは とても ゆっくりで、いちにちが ちきゅうの 117にちぶん も あるんだ!',
  yearSay:'いちねんは たいようを いっしゅう する じかん。すいせいは たった 88にちで ひとまわり。かいおうせいは 165ねんも かかるよ!',
  gravSay:'じゅうりょくは したに ひっぱる ちから。ちいさな めいおうせいでは、うちゅうひこうしが とても たかく とべるよ。おおきな もくせいでは、からだが おもくて ぺしゃんこ!',
  hrs:h=>h<48?`${+h.toFixed(1)}じかん`:`ちきゅうの ${Math.round(h/24)}にちぶん`,dys:d=>d<730?`${Math.round(d)}にち`:`${+(d/365.25).toFixed(d<36500?1:0)}ねん`,gx:g=>`ちきゅうの ${g}ばい`,deg:(a,b)=>a===b?`${a}°C`:`${a}°C〜${b}°C`});
-Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす',symTip:'てんもんの きごう',scaleBtn:'ほんとうの おおきさ',sclTitle:'ほんとうの おおきさ',tabSize:'おおきさ',tabDist:'きょり',tabBoth:'りょうほう',sortBig:'おおきい じゅん',sortOrder:'もとの じゅん',sclNext:'つぎ',sclPrev:'もどる',
+Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす',symTip:'てんもんの きごう',scaleBtn:'ほんとうの おおきさ',sclTitle:'ほんとうの おおきさ',tabSize:'ならべる',tabDist:'きょり',tabBoth:'りょうほう',sortBig:'おおきい じゅん',sortOrder:'もとの じゅん',sclNext:'つぎ',sclPrev:'もどる',
  sizeSay:'ぜんぶ ほんとうの おおきさ だよ! たいようは おおきすぎて、はじっこしか みえないね。',
  bigSay:'おおきい じゅんに ならべたよ! いちばん おおきい わくせいは もくせい。いちばん ちいさいのは ほうきぼし だよ。',
  orderSay:'たいようから じゅんばんに もどしたよ。',
@@ -1216,6 +1217,7 @@ function setMute(m){
   musicVol();
 }
 function applyLang(){
+  setTimeout(icoNames,0);
   const t=T[lang];
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
@@ -1479,7 +1481,7 @@ function cmpDraw(){
     return `<div class="ccol"><div class="cviz">${viz}</div><i class="cball" style="background:${b.mini||b.bg}"></i><b>${lang==='ja'&&kanjiOnly&&JA[j].kj?JA[j].kj:L(j).n}</b><span class="cval">${val}</span></div>`;
   }).join('');
   if(cMode==='temp')requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.therm i').forEach(e=>{e.style.bottom=e.dataset.b+'%';e.style.height=e.dataset.h+'%'})));
-  document.querySelectorAll('#cmpTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.m===cMode));
+  document.querySelectorAll('#cmpTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.c===cMode));
   cT0=performance.now();
 }
 function cmpFrame(now){
@@ -1513,8 +1515,8 @@ function openCmp(){
   cancelAnimationFrame(cRAF);cRAF=requestAnimationFrame(cmpFrame);setTimeout(()=>{if(cmpOn)talk([tr('tempSay')])},450);
 }
 function closeCmp(){if(!cmpOn)return;hush();whoosh();cmp.style.opacity=0;setTimeout(()=>{cmpOn=false;cmp.hidden=true;$('cmpGrid').innerHTML=''},reduce?0:500)}
-$('sysCmp').onclick=openCmp;$('cmpBack').onclick=closeCmp;
-document.querySelectorAll('#cmpTabs .tab').forEach(b=>b.onclick=()=>setCMode(b.dataset.m));
+$('sysCmp').onclick=()=>openScl();$('cmpBack').onclick=closeCmp;
+document.querySelectorAll('#cmpTabs .tab').forEach(b=>b.onclick=()=>b.dataset.c==='size'?cmpToSize():setCMode(b.dataset.c));
 addEventListener('resize',()=>{if(cmpOn)cmpLayout()});
 
 /* ---------- real sizes and distances ---------- */
@@ -1735,7 +1737,7 @@ function sclButtons(){
   $('sclSort').hidden=sMode!=='size';$('sclSortT').textContent=tr(sOrder==='big'?'sortOrder':'sortBig');
   $('sclPrev').hidden=$('sclNext').hidden=sMode!=='both';
   $('sclPrev').disabled=hop===0||!!camFly;$('sclNext').disabled=hop===HOPS.length-1||!!camFly;
-  document.querySelectorAll('#scl .tab').forEach(b=>b.classList.toggle('on',b.dataset.m===sMode));
+  document.querySelectorAll('#sclTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.m===sMode));document.querySelectorAll('#scl .ctab').forEach(b=>b.classList.toggle('on',b.dataset.c==='size'));
 }
 function sclSay(k){$('sclCap').textContent=tr(k);talk([tr(k)])}
 function setSMode(m){
@@ -1781,8 +1783,25 @@ function closeScl(){
   $('sclCap').textContent='';
   scl.style.transition='background 1.2s .3s';scl.style.background='rgba(12,6,36,0)';
 }
-$('sysScale').onclick=openScl;$('sclBack').onclick=closeScl;
-document.querySelectorAll('#scl .tab').forEach(b=>b.onclick=()=>setSMode(b.dataset.m));
+$('sclBack').onclick=closeScl;
+document.querySelectorAll('#sclTabs .tab').forEach(b=>b.onclick=()=>setSMode(b.dataset.m));
+document.querySelectorAll('#scl .ctab').forEach(b=>b.onclick=()=>{if(b.dataset.c!=='size')sizeToCmp(b.dataset.c)});
+function sclReset(){sclOn=false;sBack=null;sAnim=null;camFly=null;scl.classList.remove('moving');scl.hidden=true;scl.style.background='';scl.style.transition='';scl.style.opacity='';world.classList.remove('fly');$('sclCap').textContent=''}
+// Size tab lives in the real-sizes view; the other tabs in the compare grid. Switching lays one over the other.
+function sizeToCmp(m){
+  if(!sclOn||sBack||cmpOn)return;hush();whoosh();
+  cmpOn=true;cmp.style.opacity=0;cmp.hidden=false;cMode='';requestAnimationFrame(()=>cmp.style.opacity=1);
+  cancelAnimationFrame(cRAF);cRAF=requestAnimationFrame(cmpFrame);setCMode(m);
+  setTimeout(sclReset,reduce?0:520);
+}
+function cmpToSize(){
+  if(!cmpOn||sclOn)return;hush();whoosh();
+  sclOn=true;sMode='size';sOrder='order';sCur={};sPan=0;sAnim=null;camFly=null;sBack=null;
+  scl.hidden=false;scl.style.opacity=1;scl.style.background='';world.classList.add('fly');sclButtons();sclLayout();
+  sLast=0;requestAnimationFrame(sclFrame);
+  cmp.style.opacity=0;setTimeout(()=>{cmpOn=false;cmp.hidden=true;$('cmpGrid').innerHTML=''},reduce?0:500);
+  setTimeout(()=>sclSay('sizeSay'),400);
+}
 document.querySelectorAll('#sclFilt input').forEach(c=>c.onchange=()=>{
   FILT[c.dataset.f]=c.checked;tone(c.checked?700:420,c.checked?900:300,.2,'triangle',.14);
   if(sMode!=='both'&&!sAnim){sPan=0;sGo(()=>{});sAnim.order=sOrder}
@@ -2118,7 +2137,8 @@ function uniFrame(now){
   requestAnimationFrame(uniFrame);
 }
 function uSpeak(){const d=GT[USTOP[uIdx].id][lang];talk([d.hi,...d.f],k=>hl(k-1))}
-function uBtns(){$('uniOut').hidden=uIdx===UAND-1;$('uniIn').hidden=uIdx===UAND;$('uAnd').hidden=uIdx!==0;$('uniOut').querySelector('span').textContent=tr(uIdx===UAND?'toLG':'toUni')}
+function icoNames(){document.querySelectorAll('.pill.ico').forEach(b=>{const t=b.querySelector('span');if(t&&t.textContent){b.title=t.textContent;b.setAttribute('aria-label',t.textContent)}})}
+function uBtns(){$('uniOut').hidden=uIdx===UAND-1;$('uniIn').hidden=uIdx===UAND;$('uAnd').hidden=uIdx!==0;$('uniOut').querySelector('span').textContent=tr(uIdx===UAND?'toLG':'toUni');icoNames()}
 function uGo(n){
   if(!uniOn||uAnim||n<-1||n>=USTOP.length)return;
   if(n<0){closeUni();return}

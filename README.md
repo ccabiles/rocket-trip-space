@@ -13,12 +13,11 @@ flies over to it.
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
 - Tap the planet to hear a secret fact
 - Places visited light up like stickers; finish the trip for a celebration
+- Zoom buttons are magnifying glasses: **−** zooms out, **+** zooms in, in every view
 - **Zoom out** to see the whole solar system with every planet (and the big moons) orbiting; tap one and the
   rocket flies across to it before zooming in
 - Real spacecraft and telescope photos of each stop, plus 3D spinning globes made from real surface maps
   (tilted on their real axes; Venus spins backwards and Uranus rolls on its side)
-- **Real sizes** in the solar system view: everything at true size (tap to sort biggest to smallest),
-  true distances, or both at once with a rocket flight from the Sun outwards
 - **English or Japanese** (にほんご): text and read-aloud voice switch together
 - Gentle space music, made live in the browser (music button to turn it off)
 - A comet on a long, stretched orbit in the solar system view; it's also the last stop of the trip
@@ -29,9 +28,11 @@ flies over to it.
   whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,
   "Visit Andromeda" (or tapping it) flies to the Andromeda galaxy
 - **Closest star** in the Milky Way view zooms in by our Sun to Alpha Centauri, with real photos
-- **Compare** button in the solar system view: hottest and coldest, length of day and year, and gravity shown by an
-  astronaut jumping on each planet
-- In **Real sizes**, checkboxes hide planets, dwarf planets or moons
+- **Compare** button in the solar system view, with tabs for Size, Day, Year, Gravity and Temperature:
+  - **Size** (opens first): everything at true size side by side (sort biggest to smallest), true distances, or
+    both at once with a rocket flight from the Sun outwards; checkboxes hide planets, dwarf planets or moons
+  - **Day** and **Year**: how long each planet takes to spin and to go around the Sun, with its axis tilt
+  - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
 - Each info page shows the object's astronomical symbol and how many moons it has, with a button to show them
 - On computers, the row of planets at the bottom magnifies under the mouse like a dock and shows each name
 - Japanese read-aloud plays pre-recorded clips from `audio/ja/` (named by a hash of each line, listed in
