@@ -7,6 +7,10 @@ moons orbit around them: the Moon, Phobos and Deimos, Io, Europa, Ganymede and C
 Enceladus and Titan, Miranda, Titania and Oberon, Triton, and Pluto's Charon. Tap a moon and the rocket
 flies over and lands on it, then the view zooms in to the moon's own page; "Back to" zooms out again. Tap the moon on its page to hear its secret.
 
+Navigation is the same everywhere: **+** zooms in and **−** zooms out (rocket ⇄ solar system ⇄ Milky Way ⇄ universe; a
+button turns grey when there's nowhere further to go), orange buttons go back up a level, and the purple Back
+button at the bottom steps to the previous stop. Tappable spots on planets glow gently.
+
 Info cards keep their words at a readable size and fit without scrolling on tablets and most phones
 (on very small phones, such as iPhone SE size, the row of planets at the bottom is hidden to make room,
 and a few long Japanese pages still need a little scrolling). Every page speaks in English (device voice)

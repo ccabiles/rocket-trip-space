@@ -33,7 +33,8 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .tap{display:grid;place-items:center;padding:0;border-radius:50%}
 .body{position:relative;width:max(calc(var(--s)*1.1cqmin),76px);aspect-ratio:var(--r,1);animation:bob 4s ease-in-out infinite}
 .ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:2}
-.spot{position:absolute;z-index:3;border-radius:50%;cursor:zoom-in}
+.spot{position:absolute;z-index:3;border-radius:50%;cursor:zoom-in;animation:spothint 2.4s ease-in-out infinite}
+@keyframes spothint{0%,55%,100%{box-shadow:0 0 0 0 rgba(255,236,150,0)}25%{box-shadow:0 0 0 4px rgba(255,236,150,.75)}}
 .spot.on{animation:spotring 1.2s ease-out 3}
 @keyframes spotring{0%{box-shadow:0 0 0 0 rgba(255,210,63,.9)}100%{box-shadow:0 0 0 18px rgba(255,210,63,0)}}
 .spotpic{display:block;margin:8px auto 2px;width:min(190px,60%);padding:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;position:relative}.spotpic .pic{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:0}.spotpic img{width:100%;height:100%;object-fit:cover;display:block}.spotpic i{position:absolute;left:8px;bottom:6px;font-style:normal;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:2px 8px}
@@ -322,6 +323,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <header>
     <h1><b data-t="h1a">Rocket Trip Through </b><span data-t="h1b">Space</span></h1>
     <div class="hb">
+      <button class="pill zoom ico" id="zoomIn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
       <button class="pill zoom ico" id="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="zoom">Zoom out</span></button>
       <button class="round lang-btn" id="lang">あ</button>
       <button class="round" id="music" aria-label="Music on or off"></button>
@@ -344,7 +346,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
       <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
       <span class="mrow"><button class="pill zoom" id="showMoons" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 17 7.5 7.5 0 0 1 14.5 2.5z"/></svg><span id="showMoonsT"></span></button>
       <label class="allm" id="allMoonsL" hidden><input type="checkbox" id="allMoons"><span id="allMoonsT"></span></label></span>
-      <button class="pill" id="toPlanet" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span id="toPlanetT"></span></button>
+      <button class="pill home" id="toPlanet" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span id="toPlanetT"></span></button>
     </section>
   </main>
   <footer>
@@ -360,6 +362,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <h2 data-t="sys">Our Solar System</h2>
     <div class="hb">
       <label class="kcheck" id="kanjiBox" hidden><input type="checkbox" id="kanjiOnly"><span>漢字だけ</span></label>
+      <button class="pill zoom ico" id="sysIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
       <button class="pill zoom ico" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toMW">Zoom out more</span></button>
       <button class="pill" id="sysCmp"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></svg><span data-t="cmpBtn">Compare</span></button>
       <button class="pill" id="fast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/></svg><span id="fastT">Faster!</span></button>
@@ -418,6 +421,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="unibar">
     <h2 id="uniT"></h2>
     <div class="hb">
+      <button class="pill zoom" id="uAnd" hidden><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" opacity=".55"/><circle cx="12" cy="12" r="2.6"/></svg><span data-t="toAnd">Visit Andromeda</span></button>
       <button class="pill zoom ico" id="uniIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
       <button class="pill zoom ico" id="uniOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="uniBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toGal">Back to the Milky Way</span></button>
@@ -427,7 +431,6 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <span class="kind" id="ukind"></span>
     <div class="head"><div><h2 id="uname"></h2><div class="kj" id="ukj"></div></div><div class="media" id="umedia"></div></div>
     <ul id="ufacts" class="facts"></ul>
-    <button class="pill zoom" id="uAnd" hidden><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" opacity=".55"/><circle cx="12" cy="12" r="2.6"/></svg><span data-t="toAnd">Visit Andromeda</span></button>
     <button class="pill" id="uhear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
   </section>
 </div>
@@ -1639,7 +1642,7 @@ function zoomIn(j,quiet){
   }};
 }
 $('zoom').onclick=openSys;
-$('sysBack').onclick=()=>closeSys(i);
+$('sysBack').onclick=()=>closeSys(i);$('sysIn').onclick=()=>closeSys(i);
 world.onclick=e=>{const b=e.target.closest('.sb');if(b)closeSys(+b.dataset.j)};
 $('fast').onclick=()=>{
   fast=fast===1?6:1;
