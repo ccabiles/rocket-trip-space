@@ -15,6 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 Fredoka,"M PLU
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
 button:disabled{opacity:.35;cursor:default}
+.pill.ico:disabled{opacity:1;background:#4b4761;color:#8d88a3;box-shadow:none}
 #sky{position:fixed;inset:0;width:100%;height:100%;display:block}
 .app{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px;gap:12px}
@@ -36,7 +37,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .glow::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:repeating-conic-gradient(rgba(255,210,63,.45) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(closest-side,transparent 70%,#000 72%,transparent 100%);mask:radial-gradient(closest-side,transparent 70%,#000 72%,transparent 100%);animation:spin 30s linear infinite}
 .rings{position:absolute;left:50%;top:50%;width:var(--rw,225%);aspect-ratio:1;transform:translate(-50%,-50%) var(--rt);background:var(--rg);border-radius:50%;pointer-events:none}
 .rb{z-index:1}.rf{z-index:3;clip-path:inset(50% 0 0 0)}
-.rings.saturn{pointer-events:auto;cursor:zoom-in}
+.rings.saturn,.rings.uranus{pointer-events:auto;cursor:zoom-in}
 .face{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .eyes{transform-origin:50px 46px;animation:blink 5s infinite}
 .extra{position:absolute;z-index:1}
@@ -48,7 +49,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .rock{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle at 30% 35%,#7b6b5c 0 10%,transparent 11%),radial-gradient(circle at 65% 62%,#7b6b5c 0 14%,transparent 15%),radial-gradient(circle at 35% 30%,#c4b19b,#8f7b67 60%,#5e4f42);animation:float 5s ease-in-out infinite;display:block}
 .rock .face{z-index:2}
 .bounce{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
-.rocket{position:absolute;left:3%;bottom:6%;width:clamp(80px,24cqmin,170px);z-index:4;transition:left .7s ease-in-out,bottom .7s ease-in-out,transform .7s ease-in-out;transform:rotate(-14deg);animation:hover 2.4s ease-in-out infinite}
+.rocket{position:absolute;left:3%;bottom:6%;width:clamp(80px,24cqmin,170px);z-index:4;pointer-events:none;transition:left .7s ease-in-out,bottom .7s ease-in-out,transform .7s ease-in-out;transform:rotate(-14deg);animation:hover 2.4s ease-in-out infinite}
 .rocket svg{display:block;width:100%;transition:transform .3s}
 .rocket .flame{transition:opacity .4s}.rocket.landed .flame{opacity:0}
 .flame{transform-origin:26px 30px;animation:flick .12s infinite alternate}
@@ -137,7 +138,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .sb.cur{box-shadow:0 0 0 3px var(--sun)}
 .sb.cur .sl{color:var(--sun);font-weight:700}
 @media(max-width:600px){.sb .sl{display:none}.sb.cur .sl,.sb.sun .sl{display:block}}
-.mark{position:absolute;left:0;top:0;width:46px;pointer-events:none;z-index:2}
+.mark{position:absolute;left:0;top:0;width:46px;pointer-events:none;z-index:20}
+.mark .flame{transition:opacity .3s}.mark.landed .flame{opacity:0}
 .sysbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;z-index:3}
 .sysbar h2{font-size:clamp(24px,4vw,34px);margin:0;line-height:1.05}
 #sys .hint{bottom:16px;position:absolute}
@@ -303,7 +305,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
   <header>
-    <h1><b data-t="h1a">Rocket trip through </b><span data-t="h1b">space</span></h1>
+    <h1><b data-t="h1a">Rocket Trip Through </b><span data-t="h1b">Space</span></h1>
     <div class="hb">
       <button class="pill zoom ico" id="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="zoom">Zoom out</span></button>
       <button class="round lang-btn" id="lang">あ</button>
@@ -340,7 +342,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 <div id="sys" hidden>
   <div id="world"><canvas id="orbits"></canvas><div class="mark" id="mark"></div></div>
   <div class="sysbar" id="sysbar">
-    <h2 data-t="sys">Our solar system</h2>
+    <h2 data-t="sys">Our Solar System</h2>
     <div class="hb">
       <label class="kcheck" id="kanjiBox" hidden><input type="checkbox" id="kanjiOnly"><span>漢字だけ</span></label>
       <button class="pill zoom ico" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toMW">Zoom out more</span></button>
@@ -355,7 +357,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 <div id="scl" hidden>
   <canvas id="sclc"></canvas>
   <div class="sysbar" id="sclbar">
-    <h2 data-t="cmpTitle">Compare the planets</h2>
+    <h2 data-t="cmpTitle">Compare the Planets</h2>
     <div class="hb">
       <div class="seg ctabs"><button class="tab ctab" data-c="size" data-t="tSize">Size</button><button class="tab ctab" data-c="day" data-t="tDay">Day</button><button class="tab ctab" data-c="year" data-t="tYear">Year</button><button class="tab ctab" data-c="grav" data-t="tGrav">Gravity</button><button class="tab ctab" data-c="temp" data-t="tTemp">Temperature</button></div>
       <div class="seg" id="sclTabs"><button class="tab on" data-m="size" data-t="tabSize">Side by side</button><button class="tab" data-m="dist" data-t="tabDist">Distances</button><button class="tab" data-m="both" data-t="tabBoth">Both</button></div>
@@ -370,7 +372,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 </div>
 <div id="cmp" hidden>
   <div class="sysbar" id="cmpbar">
-    <h2 data-t="cmpTitle">Compare the planets</h2>
+    <h2 data-t="cmpTitle">Compare the Planets</h2>
     <div class="hb">
       <div class="seg ctabs" id="cmpTabs"><button class="tab ctab" data-c="size" data-t="tSize">Size</button><button class="tab ctab" data-c="day" data-t="tDay">Day</button><button class="tab ctab" data-c="year" data-t="tYear">Year</button><button class="tab ctab" data-c="grav" data-t="tGrav">Gravity</button><button class="tab ctab" data-c="temp" data-t="tTemp">Temperature</button></div>
       <button class="pill home" id="cmpBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
@@ -464,7 +466,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 <script>
 {
 const $=id=>document.getElementById(id);
-const K={star:['Star','a star','#ffd23f'],planet:['Planet','a planet','#3ee0c5'],moon:['Moon','a moon','#c9c4ff'],belt:['Asteroid belt','a belt of space rocks','#f0a868'],comet:['Comet','a comet','#9fe3ff'],dwarf:['Dwarf planet','a dwarf planet','#ff8fc8']};
+const K={star:['Star','a star','#ffd23f'],planet:['Planet','a planet','#3ee0c5'],moon:['Moon','a moon','#c9c4ff'],belt:['Asteroid Belt','a belt of space rocks','#f0a868'],comet:['Comet','a comet','#9fe3ff'],dwarf:['Dwarf Planet','a dwarf planet','#ff8fc8']};
 const crater=(x,y,r,c)=>`radial-gradient(circle at ${x}% ${y}%,${c} 0 ${r}%,transparent ${r+1}%)`;
 const blob=(w,h,x,y,c)=>`radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%,${c} 96%,transparent 100%)`;
 const RG={
@@ -489,7 +491,7 @@ const B=[
  {n:'Mars',k:'planet',s:24,bg:[blob(32,10,50,4,'#fff'),crater(33,58,12,'#a8432a'),blob(20,8,66,40,'#b44b2f'),blob(14,7,58,78,'#b44b2f'),'#e2633d'].join(','),
   f:["Mars is called the Red Planet because it's covered in rusty red dust.","Robot rovers are driving around on Mars right now, taking pictures!","Mars has the biggest volcano in the whole solar system. It's called Olympus Mons."],
   x:"Mars has two tiny moons named Phobos and Deimos. They're shaped like potatoes!"},
- {n:'Asteroid belt',k:'belt',mini:'radial-gradient(circle at 30% 35%,#c4b19b 0 22%,transparent 24%),radial-gradient(circle at 70% 62%,#a8937c 0 18%,transparent 20%),radial-gradient(circle at 40% 76%,#8f7b67 0 12%,transparent 14%),#3b2f55',
+ {n:'Asteroid Belt',k:'belt',mini:'radial-gradient(circle at 30% 35%,#c4b19b 0 22%,transparent 24%),radial-gradient(circle at 70% 62%,#a8937c 0 18%,transparent 20%),radial-gradient(circle at 40% 76%,#8f7b67 0 12%,transparent 14%),#3b2f55',
   f:["The asteroid belt is a giant ring of space rocks between Mars and Jupiter.","Some asteroids are tiny like pebbles, and some are bigger than mountains!","The rocks are very far apart, so spaceships can fly right through."],
   x:"A big asteroid called Vesta has a mountain more than twice as tall as Mount Everest!"},
  {n:'Ceres',k:'dwarf',s:16,bg:[crater(56,46,4,'#fff'),crater(62,52,2.5,'#fff'),crater(30,35,9,'#7f7871'),crater(40,74,8,'#7f7871'),'#a19a92'].join(','),
@@ -637,18 +639,18 @@ Object.assign(SRC,{mro:['the Mars Reconnaissance Orbiter spaceship','うちゅ�
 B[12].moons=[];B[13].moons=[];B[14].moons=[];   // Haumea, Makemake, Eris: moons shown only as dots
 B[3].moons=['moon'];B[4].moons=['phobos','deimos'];B[7].moons=['io','europa','ganymede','callisto'];B[8].moons=['enceladus','titan'];B[9].moons=['miranda','titania','oberon'];B[10].moons=['triton'];B[11].moons=['charon'];
 const T={
- en:{h1a:'Rocket trip through ',h1b:'space',zoom:'Zoom out',tap:'Tap me!',hear:'Hear it again',back:'Back',go:'Go!',sys:'Our solar system',fast:'Faster!',slow:'Slower',sysBack:'Back to rocket',sysHint:'Tap a planet to fly there!',startH:'Ready, astronaut?',startP:"Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!",blast:'Blast<br>off!',endH:'You did it!',endP:'You flew through the whole solar system and visited all <b>{n}</b> stops. Super astronaut!',home:'Fly home to Earth',again:'Start over',close:'Close',flying:'Flying to...',stop:'Stop {a} of {b}',secret:'Secret!',photo:'Real photo',spin:'Spinning',art:'Drawing',anim:'Drawing',cd:['3','2','1'],blastW:'Blast off!',endTalk:'You did it! You flew through the whole solar system. You are a super astronaut!',sysTalk:'Wow! This is our whole solar system. All the planets go around and around the Sun. Tap one to fly there!',hello:"Let's go on a rocket trip!",langBtn:'あ',langLabel:'日本語にする',
+ en:{h1a:'Rocket Trip Through ',h1b:'Space',zoom:'Zoom out',tap:'Tap me!',hear:'Hear it again',back:'Back',go:'Go!',sys:'Our Solar System',fast:'Faster!',slow:'Slower',sysBack:'Back to rocket',sysHint:'Tap a planet to fly there!',startH:'Ready, astronaut?',startP:"Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!",blast:'Blast<br>off!',endH:'You did it!',endP:'You flew through the whole solar system and visited all <b>{n}</b> stops. Super astronaut!',home:'Fly home to Earth',again:'Start over',close:'Close',flying:'Flying to...',stop:'Stop {a} of {b}',secret:'Secret!',photo:'Real photo',spin:'Spinning',art:'Drawing',anim:'Drawing',cd:['3','2','1'],blastW:'Blast off!',endTalk:'You did it! You flew through the whole solar system. You are a super astronaut!',sysTalk:'Wow! This is our whole solar system. All the planets go around and around the Sun. Tap one to fly there!',hello:"Let's go on a rocket trip!",langBtn:'あ',langLabel:'日本語にする',
   capPhoto:(n,s)=>`A real photo of ${n}, taken by ${s}!`,fuzzy:" It's so far away that it looks fuzzy!",capArt:n=>`This is a drawing of ${n}. It's so far away that no spaceship has visited it yet!`,capSpin:n=>`This is ${n} spinning around. It's made from real maps of ${n}.`},
  ja:{h1a:'ロケットで ',h1b:'うちゅう たんけん',zoom:'ズームアウト',tap:'さわってね!',hear:'もういちど きく',back:'もどる',go:'いこう!',sys:'たいようけい',fast:'はやく!',slow:'ゆっくり',sysBack:'ロケットに もどる',sysHint:'わくせいを さわると とんでいけるよ!',startH:'じゅんびは いい?',startP:'ロケットで たいよう、ぜんぶの わくせい、しょうわくせいたい、わいわくせいへ いこう!',blast:'はっしゃ!',endH:'やったね!',endP:'たいようけいを ぜんぶ まわって、<b>{n}</b>かしょ ぜんぶに いったよ! すごい うちゅうひこうし!',home:'ちきゅうに かえろう',again:'さいしょから',close:'とじる',flying:'とんでいるよ…',stop:'{a} / {b}',secret:'ひみつ!',photo:'ほんもの',spin:'くるくる',art:'え',anim:'え',cd:['さん','に','いち'],blastW:'はっしゃ!',endTalk:'やったね! たいようけいを ぜんぶ まわったよ。きみは すごい うちゅうひこうし だよ!',sysTalk:'わあ! これが たいようけい だよ。わくせいは みんな、たいようの まわりを ぐるぐる まわって いるよ。わくせいを さわって とんでいこう!',hello:'ロケットで うちゅう たんけんに いこう!',langBtn:'A',langLabel:'Switch to English',
   capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
 };
 let lang='en',kanjiOnly=false;
 Object.assign(T.en,{toUni:'Zoom out more',toGal:'Back to the Milky Way',again2:'Again',
- uMW:'Our Milky Way',uAnd:'Andromeda galaxy',uLG:'The Local Group',uLan:'Laniakea supercluster',uObs:'The observable universe',uHere:'We are here',uEdge:'Edge of what we can see',
+ uMW:'Our Milky Way',uAnd:'Andromeda galaxy',uLG:'The Local Group',uLan:'Laniakea Supercluster',uObs:'The observable universe',uHere:'We are here',uEdge:'Edge of what we can see',
  uSay1:"Our whole Milky Way is shrinking to a tiny speck. There's our neighbor, the Andromeda galaxy!",
  uSay2:"This is the whole observable universe! Every tiny dot is a galaxy, and each galaxy has billions of stars. Galaxies line up in long threads, like a giant spider web. Our Milky Way is one tiny speck in the middle.",
  uCap:{mw:'Our Milky Way galaxy: about 100,000 light years across.',lg:'The Local Group: our galaxy, Andromeda and about 80 small galaxies.',lan:'Laniakea: our supercluster, with about 100,000 galaxies.',obs:'The observable universe: about 2 trillion galaxies, as far as light has had time to reach us.'},
-cmpBtn:'Compare',cmpTitle:'Compare the planets',tTemp:'Temperature',tSize:'Size',tDay:'Day',tYear:'Year',tGrav:'Gravity',fPlanets:'Planets',fDwarfs:'Dwarf planets',fMoons:'Moons',water:'Water freezes',
+cmpBtn:'Compare',cmpTitle:'Compare the Planets',tTemp:'Temperature',tSize:'Size',tDay:'Day',tYear:'Year',tGrav:'Gravity',fPlanets:'Planets',fDwarfs:'Dwarf planets',fMoons:'Moons',water:'Water freezes',
  tempSay:"Which planet is the hottest? Venus! Its thick clouds trap the heat. The planets far from the Sun are freezing cold.",
  daySay:"A day is one spin. Jupiter spins the fastest, so a day there is only about 10 hours. Venus spins so slowly that one day lasts 117 Earth days!",
  yearSay:"A year is one trip around the Sun. Mercury zooms around in just 88 days. Neptune takes 165 years!",
@@ -685,20 +687,22 @@ const KJL={sunHere:'太陽系',bhHere:'ブラックホール',acName:'ケンタ�
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
       ja:{kind:'ぎんが',n:'あまのがわ ぎんが',kj:'天の川銀河',hi:'わあ! たいようけいから とびだしたよ。これが ぼくたちの ぎんが、あまのがわ ぎんが だよ!',f:['あまのがわ ぎんがは ぼくたちの ぎんが。ほしが うずを まいて まわって いるよ。','ほしが 1000おくこ いじょう あるよ。たいようは その なかの ひとつ なんだ!','たいようけいは うずの うでの なかに あるよ。きいろい てんが ぼくたち だよ!']}},
- bh:{en:{kind:'Black hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than our Sun. But don't worry, it's very, very far away!"]},
+ bh:{en:{kind:'Black Hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than our Sun. But don't worry, it's very, very far away!"]},
      ja:{kind:'ブラックホール',n:'いてざ エースター',kj:'いて座A*',hi:'あまのがわ ぎんがの まんなかに きたよ。おおきな ブラックホールだ!',f:['あまのがわ ぎんがの まんなかには、いてざ エースター という おおきな ブラックホールが あるよ。','ひっぱる ちからが とても つよくて、ひかりも でられないんだ。だから まっくろ なんだよ!','おもさは たいようの 400まんばい! でも とっても とおくに あるから だいじょうぶ!']}},
- ac:{en:{kind:'Closest star',n:'Alpha Centauri',kj:'',hi:"Let's zoom in close to our Sun. Our closest star neighbor is Alpha Centauri!",f:['Alpha Centauri is the closest star to our solar system. It is really three stars that go around each other!','It is so far away that its light takes more than 4 years to reach us. A rocket would need thousands of years to get there!','The littlest one, Proxima Centauri, is a small red star. It is the very closest star to our Sun.']},
+ ac:{en:{kind:'Closest Star',n:'Alpha Centauri',kj:'',hi:"Let's zoom in close to our Sun. Our closest star neighbor is Alpha Centauri!",f:['Alpha Centauri is the closest star to our solar system. It is really three stars that go around each other!','It is so far away that its light takes more than 4 years to reach us. A rocket would need thousands of years to get there!','The littlest one, Proxima Centauri, is a small red star. It is the very closest star to our Sun.']},
      ja:{kind:'いちばん ちかい ほし',n:'ケンタウルスざ アルファせい',kj:'ケンタウルス座α星',hi:'たいようの ちかくを みてみよう。いちばん ちかい おとなりの ほしは ケンタウルスざ アルファせい だよ!',f:['ケンタウルスざ アルファせいは、たいようけいに いちばん ちかい ほし。じつは 3つの ほしが まわりあって いるんだ!','とても とおくて、ひかりでも 4ねん いじょう かかるよ。ロケットだと なんぜんねんも かかるんだ!','いちばん ちいさい プロキシマ・ケンタウリは、あかくて ちいさな ほし。たいように いちばん ちかい ほし だよ。']}},
- lg:{en:{kind:'Galaxy group',n:'The Local Group',kj:'',hi:"We zoomed way out! This is our galaxy's neighborhood, the Local Group.",f:["The Local Group is our galaxy's neighborhood. It has more than 80 galaxies!",'The two biggest are our Milky Way and the Andromeda galaxy. The rest are little galaxies.','Two little ones, the Magellanic Clouds, go around our Milky Way. People in the south can see them at night!']},
+ lg:{en:{kind:'Galaxy Group',n:'The Local Group',kj:'',hi:"We zoomed way out! This is our galaxy's neighborhood, the Local Group.",f:["The Local Group is our galaxy's neighborhood. It has more than 80 galaxies!",'The two biggest are our Milky Way and the Andromeda galaxy. The rest are little galaxies.','Two little ones, the Magellanic Clouds, go around our Milky Way. People in the south can see them at night!']},
      ja:{kind:'ぎんがの グループ',n:'きょくしょ ぎんがぐん',kj:'局所銀河群',hi:'ずっと ズームアウト したよ! ここは あまのがわ ぎんがの ごきんじょ、きょくしょ ぎんがぐん だよ。',f:['きょくしょ ぎんがぐんは、ぼくたちの ぎんがの ごきんじょ。ぎんがが 80こ いじょう あるよ!','いちばん おおきいのは、あまのがわ ぎんがと アンドロメダ ぎんが。ほかは ちいさな ぎんが だよ。','ちいさな マゼランうんは、あまのがわ ぎんがの まわりを まわって いるよ。みなみの くにでは よるに みえるんだ!']}},
- and:{en:{kind:'Galaxy',n:'Andromeda galaxy',kj:'',hi:"Let's fly over to our big neighbor, the Andromeda galaxy!",f:['Andromeda is the closest big galaxy to us. It is a giant swirl of about a trillion stars!','On a very dark night, you can see it without a telescope. It looks like a tiny, fuzzy smudge.','Andromeda and our Milky Way are slowly coming together. In billions of years, they will join into one giant galaxy!']},
+ and:{en:{kind:'Galaxy',n:'Andromeda Galaxy',kj:'',hi:"Let's fly over to our big neighbor, the Andromeda galaxy!",f:['Andromeda is the closest big galaxy to us. It is a giant swirl of about a trillion stars!','On a very dark night, you can see it without a telescope. It looks like a tiny, fuzzy smudge.','Andromeda and our Milky Way are slowly coming together. In billions of years, they will join into one giant galaxy!']},
       ja:{kind:'ぎんが',n:'アンドロメダ ぎんが',kj:'アンドロメダ銀河',hi:'おおきな おとなり、アンドロメダ ぎんがへ とんで いこう!',f:['アンドロメダ ぎんがは、いちばん ちかい おおきな ぎんが。ほしが 1ちょうこくらい ある、おおきな うず だよ!','とても くらい よるには、ぼうえんきょう なしでも みえるよ。ちいさな ぼんやりした しみ みたいに みえるんだ。','アンドロメダ ぎんがと あまのがわ ぎんがは、すこしずつ ちかづいて いるよ。なんじゅうおくねんも たつと、ひとつの おおきな ぎんがに なるんだ!']}},
- lan:{en:{kind:'Supercluster',n:'Laniakea supercluster',kj:'',hi:'Zooming out even more! This is our supercluster, Laniakea.',f:['A supercluster is a giant family of galaxy groups. Ours is called Laniakea.','Laniakea has about 100,000 galaxies! Our Local Group is one tiny part of it.',"Laniakea means 'immense heaven' in the Hawaiian language."]},
+ lan:{en:{kind:'Supercluster',n:'Laniakea Supercluster',kj:'',hi:'Zooming out even more! This is our supercluster, Laniakea.',f:['A supercluster is a giant family of galaxy groups. Ours is called Laniakea.','Laniakea has about 100,000 galaxies! Our Local Group is one tiny part of it.',"Laniakea means 'immense heaven' in the Hawaiian language."]},
       ja:{kind:'ちょうぎんがだん',n:'ラニアケア ちょうぎんがだん',kj:'ラニアケア超銀河団',hi:'もっと もっと ズームアウト! これが ぼくたちの ちょうぎんがだん、ラニアケア だよ。',f:['ちょうぎんがだんは、ぎんがの グループが たくさん あつまった、おおきな かぞく。ぼくたちのは ラニアケア という なまえ。','ラニアケアには ぎんがが 10まんこくらい あるよ! きょくしょ ぎんがぐんは、その ちいさな いちぶ なんだ。','ラニアケアは、ハワイの ことばで 「はかりしれない てん」 という いみ だよ。']}},
- obs:{en:{kind:'Universe',n:'The observable universe',kj:'',hi:'This is the whole observable universe!',f:['Every tiny dot here is a galaxy, and each galaxy has billions of stars. There are about 2 trillion galaxies!','Galaxies line up in long threads, like a giant spider web. Our Milky Way is one tiny speck in the middle.','We can only see as far as light has had time to travel to us. That is the glowing edge!']},
+ obs:{en:{kind:'Universe',n:'The Observable Universe',kj:'',hi:'This is the whole observable universe!',f:['Every tiny dot here is a galaxy, and each galaxy has billions of stars. There are about 2 trillion galaxies!','Galaxies line up in long threads, like a giant spider web. Our Milky Way is one tiny speck in the middle.','We can only see as far as light has had time to travel to us. That is the glowing edge!']},
       ja:{kind:'うちゅう',n:'みえる うちゅう ぜんぶ',kj:'観測可能な宇宙',hi:'これが みえる うちゅう ぜんぶ だよ!',f:['ちいさな てんの ひとつ ひとつが ぎんが。ぎんがは 2ちょうこくらい あって、それぞれに ほしが なんおくこも あるよ!','ぎんがは、くもの すみたいに ながく つながって いるんだ。あまのがわ ぎんがは まんなかの ちいさな ひとつぶ。','ひかりが とどく ところまでしか みえないよ。それが ひかって いる はし だよ!']}},
- rings:{en:{kind:"Saturn's rings",n:'Rings up close',kj:'',hi:"Wow! We zoomed right into Saturn's rings!",f:["Up close, Saturn's rings are made of billions of chunks of ice and rock.",'Some pieces are as small as grains of sand, and some are as big as a house!','The rings are super wide but very thin. In most places they are thinner than a tall building!']},
+ rings:{en:{kind:"Saturn's Rings",n:'Rings Up Close',kj:'',hi:"Wow! We zoomed right into Saturn's rings!",f:["Up close, Saturn's rings are made of billions of chunks of ice and rock.",'Some pieces are as small as grains of sand, and some are as big as a house!','The rings are super wide but very thin. In most places they are thinner than a tall building!']},
       ja:{kind:'どせいの わ',n:'ちかくで みた わ',kj:'土星の環',hi:'わあ! どせいの わの なかまで ズームしたよ!',f:['ちかくで みると、どせいの わは こおりと いわの かけらが なんおくこも あつまって できて いるよ。','すなつぶ くらいの ちいさな かけらも あれば、いえくらい おおきな かけらも あるんだ!','わは とても ひろいけど とても うすくて、たかい ビルより うすい ところが おおいよ!']}},
+ urings:{en:{kind:"Uranus's Rings",n:'Rings Up Close',kj:'',hi:"Wow! We zoomed right into Uranus's rings!",f:['Uranus has 13 thin rings, and they are dark, like coal!','They are made of dark rocks and dust, from tiny specks to boulders as big as a car.','Uranus is tipped on its side, so its rings go around it up and down, like a big target!']},
+      ja:{kind:'てんのうせいの わ',n:'ちかくで みた わ',kj:'天王星の環',hi:'わあ! てんのうせいの わの なかまで ズームしたよ!',f:['てんのうせいには ほそい わが 13こ あって、すみ みたいに くろっぽいんだ!','くろい いわや ちりで できて いて、こまかい つぶから くるまくらいの いわまで あるよ。','てんのうせいは よこだおしだから、わも たてに まわって いて、まとみたいに みえるんだ!']}},
  comet:{en:{n:'Comet',f:["That's a comet! A comet is a big, dirty snowball from far, far away.",'When it comes close to the Sun, it melts a little and grows a long, glowing tail.','Its tail always points away from the Sun!']},
         ja:{n:'ほうきぼし',kj:'彗星',f:['あれは ほうきぼし! とおくから やってくる、よごれた おおきな ゆきだま なんだ。','たいようの ちかくに くると すこし とけて、ながく ひかる しっぽが のびるよ。','しっぽは いつも たいようと はんたいの ほうを むいて いるよ!']}}
 };
@@ -746,8 +750,9 @@ const fitNames=()=>{const n=()=>['name','gname','uname','rzname'].forEach(id=>fi
 addEventListener('resize',fitNames);
 function drawStage(){
   const b=B[i];
+  if(i===8||i===9)setTimeout(()=>(i===9?['dark']:['ice','rock']).forEach(rockLater),1500);
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
-  $('tap').onclick=e=>{if(e.target.closest('#ceresIn')){A();zoomFly(CERES,true)}else if(i===8&&e.target.closest('.rings')){A();openRings(e)}else secret()};
+  $('tap').onclick=e=>{if(e.target.closest('#ceresIn')){A();zoomFly(CERES,true)}else if((i===8||i===9)&&e.target.closest('.rings')){A();openRings(e)}else secret()};
   const c=$('ceresIn');if(c)c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();zoomFly(CERES,true)}};
 }
 // zoom straight into Ceres from the belt (and back out again)
@@ -756,7 +761,8 @@ function zoomFly(to,inward){
   const c=$('ceresIn'),sr=stage.getBoundingClientRect();
   let ox=50,oy=50;
   if(c){const r=c.getBoundingClientRect();ox=(r.left+r.width/2-sr.left)/sr.width*100;oy=(r.top+r.height/2-sr.top)/sr.height*100}
-  busy=true;hush();whoosh();hideMoons();bubble.hidden=true;
+  busy=true;hush();whoosh();rocketHome(true);hideMoons();bubble.hidden=true;
+  rocketEl.classList.remove('landed');{const S0={...RS};rkTo(()=>({cx:S0.cx,cy:Math.max(40,S0.cy-scene.clientHeight*.2),a:S0.a,s:S0.s}),reduce?1:700)}
   scene.classList.add('fly');starTarget=reduce?0:inward?6:-6;
   drawCard(to);drawButtons();
   stage.style.transformOrigin=`${ox}% ${oy}%`;
@@ -772,7 +778,7 @@ function zoomFly(to,inward){
   },950);
   setTimeout(()=>{
     scene.classList.remove('fly');stage.style.transformOrigin='';
-    starTarget=reduce?0:.3;busy=false;
+    starTarget=reduce?0:.3;rkTo(rkPark,reduce?1:800).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});busy=false;
     visited.add(i);drawCard();drawMap();drawButtons();chime();
     setTimeout(speakStop,450);
   },2050);
@@ -1046,7 +1052,7 @@ function stopParts(j){
   const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
   const intro=b.k==='comet'?(ja?'これは ほうきぼし だよ!':"This is a comet!"):belt?(ja?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`This is the asteroid belt! It's ${K.belt[1]}.`):(ja?`これは ${l.n} だよ! ${l.kind} だよ。`:`This is ${l.say}! It's ${K[b.k][1]}.`);
   const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${(b.moons.length||MTOT[j])>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
-  const rng8=j===8?[tr('ringTap')]:[];
+  const rng8=j===8||j===9?[tr('ringTap')]:[];
   const cer=j===BELT?[ja?'まるい ほしが みえるかな? あれは わいわくせいの ケレス。さわると とんで いけるよ!':"See the round one? That's Ceres, a dwarf planet. Tap it to fly there!"]:[];
   return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap,...cer,...rng8];
 }
@@ -1114,33 +1120,71 @@ function moonFrame(now){
 }
 let rk=null;
 const rocketEl=$('rocket');
+/* the rocket stands on the world you are visiting, tail down, and hops from world to world */
+const RS={cx:0,cy:0,a:-90,s:.5};let rkMode='park',rkShake=0;
+rocketEl.style.transition='none';rocketEl.style.animation='none';
+function rkApply(){
+  const w=rocketEl.offsetWidth,h=rocketEl.offsetHeight,H=scene.clientHeight;
+  const jx=rkShake?(Math.random()-.5)*rkShake:0,jy=rkShake?(Math.random()-.5)*rkShake:0;
+  rocketEl.style.left=(RS.cx-w/2+jx)+'px';rocketEl.style.bottom=(H-RS.cy-h/2+jy)+'px';
+  rocketEl.style.transform=`rotate(${RS.a}deg) scale(${RS.s})`;
+}
+const rkUp=()=>scene.classList.contains('backward')?90:-90;   // nose up (the picture is mirrored when flying backwards)
+function rkPark(){
+  const sr=scene.getBoundingClientRect(),w=rocketEl.offsetWidth||120;
+  const el=stage.querySelector('#tap #ceresIn,#tap .nuc,#tap .body>.ball');
+  if(!el)return{cx:sr.width*.15,cy:sr.height*.7,a:rkUp(),s:.6,hover:1};
+  const r=el.getBoundingClientRect(),d=Math.min(r.width,r.height);
+  const s=Math.max(.3,Math.min(.7,d*.5/w)),hover=B[i].glow?1:0;   // too hot to land on the Sun: hover over it
+  const cx=r.left+r.width/2-sr.left;
+  let cy=r.top-sr.top-w*s*.3;   // tail just touching the top of the world
+  if(hover)cy-=Math.max(22,d*.1)+Math.sin(performance.now()/450)*5;
+  return{cx,cy:Math.max(w*s/2+4,cy),a:rkUp(),s,hover};
+}
+function rkLoop(){
+  if(rkMode==='park'&&!rk&&!busy&&scene.clientHeight){const t=rkPark();RS.cx=t.cx;RS.cy=t.cy;RS.a=t.a;RS.s=t.s;rocketEl.classList.toggle('landed',!t.hover);rkApply()}
+  requestAnimationFrame(rkLoop);
+}
+requestAnimationFrame(rkLoop);
+function rkTo(get,dur,arc=0){
+  rkMode='anim';
+  return new Promise(res=>{const S={...RS},t0=performance.now();
+    const f=now=>{const p=reduce?1:Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2,T=get();
+      RS.cx=S.cx+(T.cx-S.cx)*e;RS.cy=S.cy+(T.cy-S.cy)*e-Math.sin(Math.PI*p)*arc;RS.a=S.a+(T.a-S.a)*e;RS.s=S.s+(T.s-S.s)*e;rkApply();
+      if(p<1)requestAnimationFrame(f);else res()};
+    requestAnimationFrame(f)});
+}
 function rocketGo(id){
-  const sr=scene.getBoundingClientRect(),rr=rocketEl.getBoundingClientRect();
-  const x=rr.left-sr.left,y=sr.bottom-rr.bottom;
-  rk={id,t0:performance.now(),x0:x,y0:y,lx:x,ly:y,w:rr.width};
-  rocketEl.style.transition='none';rocketEl.style.animation='none';
+  const w=rocketEl.offsetWidth,h=rocketEl.offsetHeight,H=scene.clientHeight;
+  const x=RS.cx-w/2,y=H-RS.cy-h/2;
+  rk={id,t0:performance.now(),x0:x,y0:y,lx:x,ly:y,w,s0:RS.s,ang:RS.a};
+  rocketEl.classList.remove('landed');
 }
 function rocketStep(now,mx,my,msz,sr,z){
-  // fly over, then turn upright and touch down tail-first on top of the moon
+  // lift off, fly over, then turn upright and touch down tail-first on top of the moon
   const w=rocketEl.offsetWidth||rk.w,h=w/2,sc=Math.min(.6,Math.max(.28,msz*1.6/w)),dur=reduce?1:1500;
   const top=my-msz/2+1,tx=mx-w/2,tb=sr.height-(top-w*sc/2+w*sc*.2)-h/2;
   const p=Math.min(1,(now-rk.t0)/dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
   const x=rk.x0+(tx-rk.x0)*e,y=rk.y0+(tb-rk.y0)*e+Math.sin(Math.PI*Math.min(1,p*1.25))*70;
   const travel=-Math.atan2(y-rk.ly,x-rk.lx)*180/Math.PI;
-  if(p<1&&Math.hypot(x-rk.lx,y-rk.ly)>.5)rk.ang=travel;
+  const lift=Math.max(0,Math.min(1,p/.25)),ll=lift*lift*(3-2*lift);
+  if(p<1&&Math.hypot(x-rk.lx,y-rk.ly)>.5)rk.tr=travel;
   const land=Math.max(0,Math.min(1,(p-.6)/.35)),ls=land*land*(3-2*land);
-  const a0=rk.ang??-14,ang=a0+(-90-a0)*ls;
+  const mid=rk.tr??-90,a1=-90+(mid+90)*ll,ang=a1+(-90-a1)*ls;
   rk.lx=x;rk.ly=y;
+  const scl=rk.s0+(sc-rk.s0)*e;
   rocketEl.style.left=x+'px';rocketEl.style.bottom=y+'px';
-  rocketEl.style.transform=`rotate(${ang}deg) scale(${1+(sc-1)*e})`;
+  rocketEl.style.transform=`rotate(${ang}deg) scale(${scl})`;
   rocketEl.style.zIndex=p>.8?z:'';
   rocketEl.classList.toggle('landed',p>=1);
+  RS.cx=x+w/2;RS.cy=sr.height-y-h/2;RS.a=ang;RS.s=scl;
   if(p>=1&&!rk.arrived){rk.arrived=1;chime();}
 }
-function rocketHome(){
-  if(!rk)return;rk=null;
-  rocketEl.classList.remove('landed');rocketEl.style.transition='';rocketEl.style.left=rocketEl.style.bottom=rocketEl.style.transform=rocketEl.style.zIndex='';
-  setTimeout(()=>{if(!rk)rocketEl.style.animation=''},750);
+function rocketHome(now){
+  if(!rk)return;rk=null;rocketEl.style.zIndex='';
+  if(now){rkMode='anim';return}
+  rocketEl.classList.remove('landed');
+  rkTo(rkPark,reduce?1:1000,60).then(()=>{if(!rk&&!busy)rkMode='park'});
 }
 function pickMoon(id){
   if(busy)return;
@@ -1160,30 +1204,37 @@ function secret(){
   hl(-1);talk(first&&B[i].moons.length?[tr('secret')+' '+spk(i,L(i).x),tr('tapMoon')]:[tr('secret')+' '+spk(i,L(i).x)]);
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function fly(to){
+async function fly(to){
   if(busy||to===i||to<0||to>=B.length)return;
-  busy=true;hush();whoosh();hideMoons();
+  busy=true;hush();whoosh();rocketHome(true);hideMoons();
   bubble.hidden=true;
-  const dir=to>i?1:-1;
+  const dir=to>i?1:-1,svg=rocketEl.firstElementChild,H=scene.clientHeight;
+  rocketEl.classList.remove('landed');
+  const S0={...RS};
+  await rkTo(()=>({cx:S0.cx,cy:Math.max(40,S0.cy-H*.18),a:S0.a,s:S0.s}),reduce?1:600);   // lift off
+  svg.style.transition='none';
   scene.classList.add('fly');scene.classList.toggle('backward',dir<0);
-  starTarget=reduce?0:dir*26;
+  if(dir<0){RS.a=-RS.a;rkApply()}   // mirrored picture, same look
+  starTarget=reduce?0:dir*26;rkShake=reduce?0:3;
   drawCard(to);drawButtons();
+  rkTo(()=>({cx:scene.clientWidth/2,cy:scene.clientHeight*.22,a:0,s:.9}),reduce?1:750);   // tip over and head out
   stage.style.transition='transform .95s cubic-bezier(.55,0,.9,.45)';
   stage.style.transform=`translateX(${-dir*135}%)`;
-  setTimeout(()=>{
-    i=to;drawStage();drawMap();
-    stage.style.transition='none';
-    stage.style.transform=`translateX(${dir*135}%)`;
-    void stage.offsetWidth;
-    stage.style.transition='transform 1s cubic-bezier(.1,.55,.45,1)';
-    stage.style.transform='none';
-  },1000);
-  setTimeout(()=>{
-    scene.classList.remove('fly','backward');
-    starTarget=reduce?0:.3;busy=false;
-    visited.add(i);drawCard();drawMap();drawButtons();chime();
-    setTimeout(speakStop,450);
-  },2150);
+  await wait(reduce?0:1000);
+  i=to;drawStage();drawMap();
+  stage.style.transition='none';
+  stage.style.transform=`translateX(${dir*135}%)`;
+  void stage.offsetWidth;
+  stage.style.transition='transform 1s cubic-bezier(.1,.55,.45,1)';
+  stage.style.transform='none';
+  await wait(reduce?0:1000);
+  starTarget=reduce?0:.3;rkShake=0;
+  await rkTo(rkPark,reduce?1:1000);   // turn upright and touch down
+  scene.classList.remove('fly','backward');RS.a=-90;rkApply();
+  requestAnimationFrame(()=>svg.style.transition='');
+  rocketEl.classList.add('landed');rkMode='park';busy=false;
+  visited.add(i);drawCard();drawMap();drawButtons();chime();
+  setTimeout(speakStop,450);
 }
 function go(){
   if(!started||busy)return;
@@ -1392,8 +1443,8 @@ function sysFrame(now){
     el.style.zIndex=j===0?10:p.y<CY?5:15;   // behind the Sun on the far side of the orbit, in front on the near side
   });
   if(sysTrip)tripFrame(now);
-  else{const k=sysAnim&&focusJ!==i?focusJ:i,p=pos(k);
-  mark.style.transform=`translate(${p.x+SZ[k]*.4}px,${p.y-SZ[k]*.5-30}px) rotate(-25deg)`;}
+  else{const k=sysAnim&&focusJ!==i?focusJ:i,r=markRest(k);
+  mark.style.transform=`translate(${r.x-23}px,${r.y-11.5}px) rotate(-90deg) scale(${r.k})`;mark.classList.toggle('landed',!r.hover)}
   requestAnimationFrame(sysFrame);
 }
 function stagePx(j){
@@ -1429,16 +1480,29 @@ function closeSys(j){
   }
   zoomIn(j);
 }
+// where the little rocket stands on a world in the map: upright, tail on its top (it hovers over the Sun)
+function markRest(j){
+  const p=pos(j),sz=SZ[j]||20,k=Math.max(.5,Math.min(.85,sz/34)),hover=j===0;
+  return{x:p.x,y:p.y-sz/2-46*k*.32-(hover?10+Math.sin(performance.now()/450)*3:0),k,hover};
+}
+const lerpA=(a,b,t)=>{let d=((b-a)%360+540)%360-180;return a+d*t};
 function tripFrame(now){
-  const T=sysTrip,p=Math.min(1,(now-T.t0)/T.dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
-  const pt=q=>{const a=pos(i),b=pos(T.to),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,h=Math.sin(Math.PI*q)*Math.min(90,d*.25);
-    return{x:a.x+dx*q-dy/d*h,y:a.y+dy*q+dx/d*h}};
+  const T=sysTrip,q=Math.min(1,(now-T.t0)/T.dur),p=Math.min(1,q),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
+  const A=markRest(i),Bm=markRest(T.to);
+  const pt=u=>{const dx=Bm.x-A.x,dy=Bm.y-A.y,d=Math.hypot(dx,dy)||1,h=Math.sin(Math.PI*u)*Math.min(90,d*.25);
+    return{x:A.x+dx*u-dy/d*h,y:A.y+dy*u+dx/d*h-Math.sin(Math.PI*u)*30}};
   const c=pt(e),n=pt(Math.min(1,e+.02)),c0=pt(Math.max(0,e-.02));
-  const ang=Math.atan2(n.y-c0.y,n.x-c0.x)*180/Math.PI,sc=1+Math.sin(Math.PI*p)*.5;
-  T.trail.push({x:c.x,y:c.y,t:now});T.trail=T.trail.filter(d=>now-d.t<700);
+  const travel=Math.atan2(n.y-c0.y,n.x-c0.x)*180/Math.PI;
+  const up=Math.min(1,p/.18),dn=Math.max(0,(p-.72)/.28),su=up*up*(3-2*up),sd=dn*dn*(3-2*dn);
+  const ang=lerpA(lerpA(-90,travel,su),-90,sd);    // lift off upright, fly nose first, turn upright to land
+  const sc=A.k+(Bm.k-A.k)*e+Math.sin(Math.PI*p)*.45;
+  if(p<1){T.trail.push({x:c.x,y:c.y,t:now})}
+  T.trail=T.trail.filter(d=>now-d.t<700);
   for(const d of T.trail){const k=1-(now-d.t)/700;ox.fillStyle=`rgba(255,${180+60*k|0},90,${k*.8})`;ox.beginPath();ox.arc(d.x,d.y,1+3*k,0,6.283);ox.fill()}
+  mark.classList.toggle('landed',p>=1&&!Bm.hover);
   mark.style.transform=`translate(${c.x-23}px,${c.y-11.5}px) rotate(${ang}deg) scale(${sc})`;
-  if(p>=1){const j=T.to;sysTrip=null;$('sysbar').style.pointerEvents='';zoomIn(j,true)}
+  if(p>=1&&!T.landed){T.landed=now;chime()}
+  if(T.landed&&now-T.landed>(reduce?0:450)){const j=T.to;sysTrip=null;$('sysbar').style.pointerEvents='';zoomIn(j,true)}
 }
 function zoomIn(j,quiet){
   hush();if(!quiet)whoosh();focusJ=j;s0=zoomS(j);
@@ -1561,11 +1625,13 @@ function sclLayout(){
 function sizeLayout(order){
   const items=OBJ.filter(o=>o.j!==0&&oVis(o)),n=items.length,rh=sH-sTop-sBot;
   const g=Math.max(3,Math.min(12,sW*.008)),sunVis=Math.max(34,sW*.09),D=items.reduce((t,o)=>t+2*o.r,0);
-  const k=Math.max(Math.min((sW-sunVis-32-g*n)/(D+58232*1.9),rh*.36/(2*69911)),7/12742),base=sTop+rh*.4;
+  const k=Math.max(Math.min((sW-sunVis-32-g*n)/(D+58232*1.9),rh*.42/(2*69911)),7/12742),base=sTop+rh*.4;
   const list=order==='big'?[...items].sort((a,b)=>b.r-a.r):items;
   const out={b0:{x:sunVis-696000*k+sPan,y:base,r:696000*k,al:1}};let x=sunVis+g*2+sPan;
   for(const o of OBJ)if(o.j!==0&&!oVis(o)){const pp=o.moon?null:null;out[o.id]={x:-60,y:base,r:0,al:0,hid:1}}
-  for(const o of list){const r=o.r*k,h=o.ring?r*1.95:r;x+=h;out[o.id]={x,y:base,r,al:1};x+=h+g}
+  // when the height is what limits the size, spread the worlds out to use the whole width
+  const used=list.reduce((t,o)=>t+(o.ring?o.r*k*1.95:o.r*k)*2+g,0),spare=sW-16-(sunVis+g*2)-used,gg=g+(spare>0?spare/Math.max(1,list.length):0);
+  for(const o of list){const r=o.r*k,h=o.ring?r*1.95:r;x+=h;out[o.id]={x,y:base,r,al:1};x+=h+gg}
   sPanMin=Math.min(0,sW-16-(x-sPan));
   out.k=k;out.base=base;out.lab=base+69911*k+16;return out;
 }
@@ -1992,59 +2058,121 @@ function galCard(){
   fillCard('g',galMode);
   $('gcard').style.setProperty('--k',galMode==='bh'?'#ff9a4a':galMode==='ac'?'#ffd23f':'#c9c4ff');
   $('galT').textContent=lang==='ja'&&kanjiOnly&&d.kj?d.kj:d.n;
-  $('galIn').hidden=$('galUni').hidden=$('galStar').hidden=galMode!=='gal';$('galOut').hidden=galMode==='gal';
+  $('galIn').disabled=galMode!=='gal';$('galStar').hidden=galMode!=='gal';$('galOut').hidden=true;$('galUni').hidden=false;$('galUni').querySelector('span').textContent=tr(galMode==='gal'?'toUni':'toGalaxy');icoNames();
 }
 
 /* ---------- Saturn's rings up close ---------- */
 const rz=$('rz'),rzc=$('rzc'),rx=rzc.getContext('2d');
-let rzOn=false,rzP=null,rzW=0,rzH=0,rzLast=0,rzT0=0;
-function rzLayout(){const d=Math.min(devicePixelRatio||1,2);rzW=innerWidth;rzH=innerHeight;rzc.width=rzW*d;rzc.height=rzH*d;rx.setTransform(d,0,0,d,0,0)}
-function rzMake(){
-  const r=rng(88),P=[];
-  for(let k=0;k<420;k++){
+let rzOn=false,rzP=null,rzW=0,rzH=0,rzLast=0,rzT0=0,rzJ=8;const rzPs={};
+// the two ring close-ups: Saturn's bright icy rings, Uranus's narrow dark ringlets
+const RZS={
+ 8:{key:'rings',kj:'土星の環',sky:['#e9d6a6','#d7b97e','#f1e2b8','#cfae73','#ead6a4','#c9a56a'],band:'230,214,170',n:420,kinds:r=>r()<.15?'rock':'ice'},
+ 9:{key:'urings',kj:'天王星の環',sky:['#d6f6f6','#bdeef0','#c9f2f2','#a9e4ea','#c2eff1','#9fdde4'],band:'110,120,130',n:300,kinds:()=>'dark',
+    lanes:[[1.3,2.4],[4.6,5.4],[8.5,9.4],[13.5,15.5],[19,21]]}};
+/* 3D tumbling chunks: each one is a lumpy, cratered body lit by the Sun, drawn ahead of time from several sides */
+const RKF=16,RKE=1.75,RKSP={};
+const RKCOL={ice:[[232,238,246],[176,190,206]],rock:[[170,152,132],[120,104,88]],dark:[[96,96,100],[70,68,70]]};
+function rockShape(seed,kind){
+  const r=rng(seed),W=[],C=[];
+  for(let k=0;k<9;k++){const f=k<3?1.7:k<6?4.6:11,v=[r()*2-1,r()*2-1,r()*2-1];W.push([v[0]*f,v[1]*f,v[2]*f,r()*6.28,k<3?.17:k<6?.055:.02])}
+  const nc=kind==='ice'?2:4;
+  for(let k=0;k<nc;k++){const v=[r()-.5,r()-.5,r()-.5],l=Math.hypot(...v)||1;C.push([v[0]/l,v[1]/l,v[2]/l,.3+r()*.35,.09+r()*.06])}
+  const el=[1+r()*.5,.78+r()*.22,.68+r()*.2],ax=[r()-.5,r()-.5,r()-.5],al=Math.hypot(...ax)||1;
+  const R=(x,y,z)=>{   // distance from the middle to the surface in direction (x,y,z)
+    let v=0;for(const w of W)v+=w[4]*Math.sin(w[0]*x+w[1]*y+w[2]*z+w[3]);
+    for(const c of C){const t=Math.acos(Math.max(-1,Math.min(1,x*c[0]+y*c[1]+z*c[2])))/c[3];if(t<1.6)v+=c[4]*(t<1?t*t-1:0)+c[4]*.45*Math.exp(-(((t-1)/.18)**2))}
+    return (1+v)/Math.sqrt((x/el[0])**2+(y/el[1])**2+(z/el[2])**2);
+  };
+  return{R,ax:[ax[0]/al,ax[1]/al,ax[2]/al],tex:W.slice(6)};
+}
+function rockFrames(kind,seed,size){
+  const S=rockShape(seed,kind),out=[],col=RKCOL[kind],L=[-.55,-.5,.67],F=[.55,-.45,.35];
+  const Ln=Math.hypot(...L),Fn=Math.hypot(...F);L.forEach((v,k)=>L[k]=v/Ln);F.forEach((v,k)=>F[k]=v/Fn);
+  for(let f=0;f<RKF;f++){
+    const th=f/RKF*6.2832,[ux,uy,uz]=S.ax,c=Math.cos(th),sn=Math.sin(th),t=1-c;
+    const M=[[c+ux*ux*t,ux*uy*t-uz*sn,ux*uz*t+uy*sn],[uy*ux*t+uz*sn,c+uy*uy*t,uy*uz*t-ux*sn],[uz*ux*t-uy*sn,uz*uy*t+ux*sn,c+uz*uz*t]];
+    const rot=(x,y,z)=>[M[0][0]*x+M[1][0]*y+M[2][0]*z,M[0][1]*x+M[1][1]*y+M[2][1]*z,M[0][2]*x+M[1][2]*y+M[2][2]*z];   // view -> object
+    const Rv=(x,y,z)=>{const o=rot(x,y,z);return S.R(o[0],o[1],o[2])};
+    const cv=document.createElement('canvas');cv.width=cv.height=size;const g=cv.getContext('2d'),im=g.createImageData(size,size),d=im.data,px=2*RKE/size;
+    for(let j=0;j<size;j++)for(let k=0;k<size;k++){
+      const u=(k+.5)*px-RKE,v=(j+.5)*px-RKE,rho=Math.hypot(u,v)||1e-6;
+      const Re=Rv(u/rho,v/rho,0);if(rho>=Re+px)continue;
+      const z=Math.sqrt(Math.max(0,Re*Re-rho*rho)),n0=[u/Re,v/Re,z/Re];
+      // bumps: compare the surface height a little to each side
+      const e=.04,h0=Rv(n0[0],n0[1],n0[2]),t1=[1,0,-n0[0]/(n0[2]+.2)],t2=[0,1,-n0[1]/(n0[2]+.2)];
+      const hx=Rv(n0[0]+e*t1[0],n0[1],n0[2]+e*t1[2])-h0,hy=Rv(n0[0],n0[1]+e*t2[1],n0[2]+e*t2[2])-h0;
+      const bs=.9*Math.min(1,n0[2]*2.5);let nx=n0[0]-hx/e*bs,ny=n0[1]-hy/e*bs,nz=n0[2]+.15;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+      const di=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]),fi=Math.max(0,nx*F[0]+ny*F[1]+nz*F[2]);
+      const o=rot(n0[0],n0[1],n0[2]);let tx=0;for(const w of S.tex)tx+=Math.sin(w[0]*o[0]*1.7+w[1]*o[1]*1.7+w[2]*o[2]*1.7+w[3]);
+      const mix=Math.max(0,Math.min(1,.5+tx*.45)),lit=(.1+di*1.0+fi*.18)*(.85+.15*Math.sin(tx*3));
+      const sp=kind==='ice'?Math.pow(Math.max(0,2*di*nz-L[2]),12)*.18:0;
+      const q=(j*size+k)*4,a=Math.max(0,Math.min(1,(Re-rho)/px+.5));
+      for(let ch=0;ch<3;ch++)d[q+ch]=Math.min(255,(col[0][ch]*(1-mix)+col[1][ch]*mix)*lit*(ch===0?1+fi*.08:1)+sp*255);
+      d[q+3]=a*255;
+    }
+    g.putImageData(im,0,0);out.push(cv);
+  }
+  return out;
+}
+// 7 small and 3 large shapes per kind; made one at a time so nothing stutters
+function rockStep(kind){
+  const S=RKSP[kind]||(RKSP[kind]={small:[],big:[]});
+  if(S.small.length<7){S.small.push(rockFrames(kind,101+S.small.length*17+kind.length*7,48));return true}
+  if(S.big.length<3){S.big.push(rockFrames(kind,503+S.big.length*29+kind.length*11,176));return true}
+  return false;
+}
+function rockSet(kind){while(rockStep(kind));return RKSP[kind]}
+function rockLater(kind){const f=()=>{if(rockStep(kind))setTimeout(f,60)};setTimeout(f,60)}
+function rzMake(j){
+  const Z=RZS[j],r=rng(j===8?88:99),P=[];
+  for(let k=0;k<Z.n;k++){
     const big=r()<.06,s=big?.35+r()*.5:r()<.5?.03+r()*.06:.08+r()*.2;   // a few house-sized chunks, lots of little ones
-    P.push({x:r()*40-20,d:1.2+Math.pow(r(),1.4)*22,y:(r()-.5)*.5,s,rot:r()*6.28,spin:(r()-.5)*.6,sq:.7+r()*.3,t:r()<.15?'rock':'ice',bumps:[0,1,2].map(()=>[r()-.5,r()-.5,.35+r()*.3])});
+    let d=1.2+Math.pow(r(),1.4)*22;
+    if(Z.lanes){const ln=Z.lanes[Math.floor(r()*Z.lanes.length)];d=ln[0]+r()*(ln[1]-ln[0])}   // Uranus: narrow ringlets with gaps
+    P.push({x:r()*40-20,d,y:(r()-.5)*(Z.lanes?.25:.5),s:Z.lanes?s*.8:s,rot:r()*6.28,spin:(r()-.5)*1.6,t:Z.kinds(r),big,sh:Math.floor(r()*7),bh:Math.floor(r()*3)});
   }
   return P.sort((a,b)=>b.d-a.d);
 }
+function rzLayout(){const d=Math.min(devicePixelRatio||1,2);rzW=innerWidth;rzH=innerHeight;rzc.width=rzW*d;rzc.height=rzH*d;rx.setTransform(d,0,0,d,0,0)}
 function rzFrame(now){
   if(!rzOn)return;
   const dt=Math.min(.05,(now-(rzLast||now))/1000);rzLast=now;
-  const W=rzW,H=rzH,hz=H*.34,f=Math.min(W,H)*.9,cx=W*.5;
+  const Z=RZS[rzJ],W=rzW,H=rzH,hz=H*.34,f=Math.min(W,H)*.9,cx=W*.5;
   rx.clearRect(0,0,W,H);
-  // Saturn filling the sky, and the thin ring plane running off to the horizon
+  // the planet filling the sky, and the thin ring plane running off to the horizon
   const R=Math.max(W,H)*1.6,sx0=W*.78,sy0=hz-R*.94;
   const g=rx.createLinearGradient(0,sy0+R*.6,0,hz);
-  ['#e9d6a6','#d7b97e','#f1e2b8','#cfae73','#ead6a4','#c9a56a'].forEach((c,k,a)=>g.addColorStop(k/(a.length-1),c));
+  Z.sky.forEach((c,k,a)=>g.addColorStop(k/(a.length-1),c));
   rx.save();rx.beginPath();rx.arc(sx0,sy0,R,0,6.283);rx.clip();rx.fillStyle=g;rx.fillRect(0,0,W,hz);
   const sh=rx.createLinearGradient(sx0-R,0,sx0+R*.2,0);sh.addColorStop(0,'rgba(0,0,10,.85)');sh.addColorStop(.6,'rgba(0,0,10,.15)');sh.addColorStop(1,'rgba(0,0,10,0)');rx.fillStyle=sh;rx.fillRect(0,0,W,hz);rx.restore();
-  const band=rx.createLinearGradient(0,hz-6,0,hz+H*.25);band.addColorStop(0,'rgba(230,214,170,.55)');band.addColorStop(.25,'rgba(200,180,140,.18)');band.addColorStop(1,'rgba(200,180,140,0)');
-  rx.fillStyle=band;rx.fillRect(0,hz-6,W,H*.3);
+  if(Z.lanes){   // each ringlet shows as a faint stripe on the ring plane
+    for(const ln of Z.lanes){if(ln[0]<4)continue;const y0=hz+.9*f*.5/ln[1],y1=hz+.9*f*.5/ln[0];rx.fillStyle=`rgba(${Z.band},.16)`;rx.fillRect(0,y0,W,Math.max(1,y1-y0))}
+  }else{
+    const band=rx.createLinearGradient(0,hz-6,0,hz+H*.25);band.addColorStop(0,`rgba(${Z.band},.55)`);band.addColorStop(.25,`rgba(${Z.band},.18)`);band.addColorStop(1,`rgba(${Z.band},0)`);
+    rx.fillStyle=band;rx.fillRect(0,hz-6,W,H*.3);
+  }
   for(const p of rzP){
     if(!reduce){p.x-=dt*.9;p.rot+=p.spin*dt}
     let X=p.x;const span=40;if(X<-20){p.x+=span;X=p.x}
     const sxp=cx+X*f/p.d,syp=hz+(.9+p.y)*f*.5/p.d,r=p.s*f/p.d;
-    if(sxp<-r-10||sxp>W+r+10||r<.4)continue;
-    const fog=Math.min(1,1.5/p.d+.25);rx.globalAlpha=fog;
-    rx.save();rx.translate(sxp,syp);rx.rotate(p.rot);rx.scale(1,p.sq);
-    const base=p.t==='rock'?['#d9c7b0','#9b8670','#4a3c30']:['#ffffff','#cfe0ee','#6f8296'];
-    const gg=rx.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r*1.15);gg.addColorStop(0,base[0]);gg.addColorStop(.55,base[1]);gg.addColorStop(1,base[2]);
-    rx.fillStyle=gg;rx.beginPath();rx.arc(0,0,r,0,6.283);for(const b of p.bumps){rx.moveTo(b[0]*r+b[2]*r,b[1]*r);rx.arc(b[0]*r,b[1]*r,b[2]*r,0,6.283)}rx.fill();
-    if(r>14){rx.fillStyle='rgba(255,255,255,.55)';rx.beginPath();rx.arc(-r*.4,-r*.4,r*.18,0,6.283);rx.fill()}
-    rx.restore();
+    if(sxp<-r*2-10||sxp>W+r*2+10||r<.4)continue;
+    rx.globalAlpha=Math.min(1,1.5/p.d+.25);
+    if(r<1.6){rx.fillStyle=p.t==='dark'?'#5a5a60':p.t==='rock'?'#a8957f':'#e4ecf4';rx.fillRect(sxp-r,syp-r,2*r,2*r);continue}
+    const set=rockSet(p.t),fr=(r*RKE*2>44?set.big[p.bh]:set.small[p.sh]),k=((Math.floor(p.rot/6.2832*RKF)%RKF)+RKF)%RKF;
+    const e=r*RKE;rx.drawImage(fr[k],sxp-e,syp-e,2*e,2*e);
   }
   rx.globalAlpha=1;
   requestAnimationFrame(rzFrame);
 }
-function rzSpeak(){const d=GT.rings[lang];talk([d.hi,...d.f],k=>hl(k-1))}
-function rzText(){fillCard('rz','rings');$('rzT').textContent=lang==='ja'&&kanjiOnly?'土星の環':GT.rings[lang].kind;$('rzBackT').textContent=tr('toSaturn');refit()}
+function rzSpeak(){const d=GT[RZS[rzJ].key][lang];talk([d.hi,...d.f],k=>hl(k-1))}
+function rzText(){const Z=RZS[rzJ];$('rzkind').style.setProperty('--k',rzJ===9?'#9fe3ea':'#e3cf98');fillCard('rz',Z.key);$('rzT').textContent=lang==='ja'&&kanjiOnly?Z.kj:GT[Z.key][lang].kind;$('rzBackT').textContent=tr('toPlanet')(L(rzJ).n);refit()}
 function openRings(e){
   if(busy||rzOn)return;
   busy=true;hush();whoosh();bubble.hidden=true;
   const sr=stage.getBoundingClientRect(),ox=(e.clientX-sr.left)/sr.width*100,oy=(e.clientY-sr.top)/sr.height*100;
   stage.style.transformOrigin=`${ox}% ${oy}%`;stage.style.transition='transform .8s cubic-bezier(.55,0,.9,.45)';stage.style.transform='scale(7)';
   setTimeout(()=>{
-    rzOn=true;if(!rzP)rzP=rzMake();rzLayout();rzText();rz.style.opacity=0;rz.hidden=false;rzLast=0;requestAnimationFrame(rzFrame);
+    rzJ=i;rzOn=true;rockSet(rzJ===9?'dark':'ice');if(rzJ===8)rockSet('rock');rzP=rzPs[rzJ]||(rzPs[rzJ]=rzMake(rzJ));rzLayout();rzText();rz.style.opacity=0;rz.hidden=false;rzLast=0;requestAnimationFrame(rzFrame);
     requestAnimationFrame(()=>rz.style.opacity=1);
     setTimeout(()=>{busy=false;chime();rzSpeak();refit()},600);
   },reduce?0:650);
@@ -2138,7 +2266,7 @@ function uniFrame(now){
 }
 function uSpeak(){const d=GT[USTOP[uIdx].id][lang];talk([d.hi,...d.f],k=>hl(k-1))}
 function icoNames(){document.querySelectorAll('.pill.ico').forEach(b=>{const t=b.querySelector('span');if(t&&t.textContent){b.title=t.textContent;b.setAttribute('aria-label',t.textContent)}})}
-function uBtns(){$('uniOut').hidden=uIdx===UAND-1;$('uniIn').hidden=uIdx===UAND;$('uAnd').hidden=uIdx!==0;$('uniOut').querySelector('span').textContent=tr(uIdx===UAND?'toLG':'toUni');icoNames()}
+function uBtns(){$('uniOut').hidden=$('uniIn').hidden=false;$('uniOut').disabled=uIdx===UAND-1;$('uniIn').disabled=uIdx===UAND;$('uAnd').hidden=uIdx!==0;$('uniOut').querySelector('span').textContent=tr(uIdx===UAND?'toLG':'toUni');icoNames()}
 function uGo(n){
   if(!uniOn||uAnim||n<-1||n>=USTOP.length)return;
   if(n<0){closeUni();return}
@@ -2160,7 +2288,7 @@ function closeUni(){
   $('uniT').textContent=gLabel('uMW');
   uAnim={a:uZ,b:1,fa:[...uF],fb:[0,0],t0:performance.now(),dur:reduce?10:2500+600*Math.log10(uZ),done:()=>{uni.style.opacity=0;setTimeout(()=>{uniOn=false;uni.hidden=true;uIdx=-1;galSpeak()},reduce?0:500)}};
 }
-$('galUni').onclick=openUni;$('uniBack').onclick=closeUni;$('uniOut').onclick=uOut;$('uniIn').onclick=uIn;$('uAnd').onclick=()=>uGo(UAND);
+$('galUni').onclick=()=>{if(galMode!=='gal')galZoom('out');else openUni()};$('uniBack').onclick=closeUni;$('uniOut').onclick=uOut;$('uniIn').onclick=uIn;$('uAnd').onclick=()=>uGo(UAND);
 $('uhear').onclick=()=>{A();if(!uAnim&&uIdx>=0)uSpeak()};
 uc.onclick=e=>{
   if(uAnim||uIdx!==0)return;
@@ -2211,7 +2339,7 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
-  out.add(tr('tapMoon'));out.add(tr('allSay'));out.add(GT.rings.ja.hi);GMEDIA.rings.forEach(x=>out.add(capOf(0,x)));GT.rings.ja.f.forEach(t=>out.add(t));
+  out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   Object.keys(MOONS).forEach(id=>{moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
   lang=o;return[...out];
