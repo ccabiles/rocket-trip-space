@@ -2462,8 +2462,9 @@ function galFrame(now){
     if(an.kind==='oenter'){fade=Math.min(1,p/.25);sysVis=1-Math.min(1,p/.3);oz=e}
     if(an.kind==='oexit'){fade=Math.min(1,(1-p)/.25);sysVis=Math.max(0,(p-.7)/.3);oz=1-e}
     if(an.kind==='oshrink'){oz=1+e}
-    if(an.kind==='exit'){fade=Math.min(1,(1-p)/.25);sysVis=Math.max(0,(p-.75)/.25)}
-    if(p>=1){galAnim=null;an.done();if(!galOn)return}
+    if(an.kind==='exit'){fade=an.nofade?1:Math.min(1,(1-p)/.25);if(!an.nofade)sysVis=Math.max(0,(p-.75)/.25)}
+    if(an.kind==='ogrow'){oz=2-e}
+    if(p>=1){galAnim=null;an.done();if(!galOn)return;if(galAnim){galAnim.t0=now;requestAnimationFrame(galFrame);return}}
   }
   if(galMode==='oort'){gal.style.opacity=fade;drawOort(oz);requestAnimationFrame(galFrame);return}
   const fs=an&&(an.kind==='enter'||an.kind==='exit'),acv=an?an.kind==='acin'||an.kind==='acout':galMode==='ac',w=fs?Math.max(0,1-1/gs):acv?Math.min(1,Math.max(0,(gs-1)/(GSA-1))):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
@@ -2789,8 +2790,8 @@ function oortToGal(){
   if(!galOn||galAnim||galMode!=='oort')return;
   hush();whoosh();$('gcard').classList.add('hid');
   galAnim={kind:'oshrink',dur:reduce?10:1300,t0:performance.now(),done:()=>{
-    galMode='gal';galCard();gs=GS0;
-    galAnim={kind:'enter',nofade:1,s1:GS0,s2:1,dur:reduce?10:3000,t0:performance.now(),done:()=>{$('gcard').classList.remove('hid');galSpeak()}};
+    galMode='gal';galCard();gs=GS0/6;
+    galAnim={kind:'enter',nofade:1,s1:GS0/6,s2:1,dur:reduce?10:2600,t0:performance.now(),done:()=>{$('gcard').classList.remove('hid');galSpeak()}};
   }};
 }
 function closeOort(){
@@ -2802,8 +2803,15 @@ function closeGal(){
   if(!galOn||galAnim)return;
   if(galMode==='oort'){closeOort();return}
   const back=()=>{
-    hush();whoosh();sys.hidden=false;sysLayout();$('gcard').classList.add('hid');
-    galAnim={kind:'exit',s1:1,s2:GS0,dur:reduce?10:2800,t0:performance.now(),done:()=>{galOn=false;gal.hidden=true;sysVis=1;talk([tr('sysTalk')])}};
+    hush();whoosh();$('gcard').classList.add('hid');
+    // retrace the way out: Milky Way -> Oort Cloud -> solar system
+    galAnim={kind:'exit',nofade:1,s1:1,s2:GS0/6,dur:reduce?10:1800,t0:performance.now(),done:()=>{
+      galMode='oort';galCard();$('gcard').classList.add('hid');
+      galAnim={kind:'ogrow',dur:reduce?10:900,t0:performance.now(),done:()=>{
+        sys.hidden=false;sysLayout();
+        galAnim={kind:'oexit',dur:reduce?10:2000,t0:performance.now(),done:()=>{galOn=false;gal.hidden=true;galMode='gal';sysVis=1;talk([tr('sysTalk')])}};
+      }};
+    }};
   };
   if(galMode!=='gal')galZoom('out',back);else back();
 }
