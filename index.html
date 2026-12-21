@@ -423,7 +423,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #card.flying #hear{display:none}
 .moonb.craft{background:none!important;border-radius:0}.moonb.craft::after{display:none}.moonb.craft svg{width:100%;height:100%;filter:drop-shadow(0 0 4px rgba(160,220,255,.8))}
 .craftpage .ball{background:none!important;overflow:visible;border-radius:0}.craftpage .ball::after,.craftpage .ball::before{display:none}.craftpage .ball svg{width:100%;height:100%;filter:drop-shadow(0 0 2cqmin rgba(160,220,255,.7))}
-.vgr{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;background:none;border:0;z-index:3;cursor:pointer;animation:vgp 2.4s ease-in-out infinite}
+.vgr{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;background:none;border:0;z-index:3;cursor:pointer}.vgr svg{animation:vgp 2.4s ease-in-out infinite}
 .vgr svg{width:100%;height:100%;filter:drop-shadow(0 0 5px #9fd8ff)}.vgr .ml{color:#dff3ff}.vgr.sel svg{filter:drop-shadow(0 0 4px #ffd23f) drop-shadow(0 0 10px #ffd23f)}
 @keyframes vgp{50%{scale:1.1}}
 #apolloL{display:inline-flex;margin:6px auto 0}#apolloL[hidden]{display:none}
@@ -432,6 +432,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .spot[data-k="marspole"]{animation:caphint 2.4s ease-in-out infinite}
 @keyframes caphint{0%,55%,100%{box-shadow:0 0 0 0 rgba(150,225,255,0),inset 0 0 0 0 rgba(150,225,255,0)}25%{box-shadow:0 0 0 5px rgba(170,232,255,.95),0 0 24px 10px rgba(150,225,255,.75),inset 0 -8px 16px rgba(120,210,255,.9)}}
 .litem i svg{width:100%;height:100%;display:block}
+@media (orientation:landscape) and (max-height:500px){#gback{padding:5px 14px;font-size:14px;min-height:0}#gcard .facts li{margin-bottom:4px}}
+#sys .sysbar,#sys .hint{transition:opacity .35s}#sys.zm .sysbar,#sys.zm .hint,#sys.zm #sysBubble{opacity:0!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -709,7 +711,7 @@ const MEDIA=[
  [ph('pluto','nh',{of:['Pluto with its big icy heart','おおきな こおりの ハートが ある めいおうせい']})],[{t:'anim',f:'haumea.mp4',c:'orig-haumea'}],[{t:'art',f:'makemake.webp',c:'photo-makemake'}],[ph('eris','hubble',{fuzzy:1})],
  [ph('comet67p','rosetta',{of:['Comet 67P','ほうきぼし 67P']}),ph('halebopp','scope',{of:['Comet Hale-Bopp','ヘール・ボップ すいせい']})]
 ];
-const CREDITS={"photo-craft-iss": {"a": "NASA (STS-102 crew)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/STS102-357-031"}, "photo-craft-hubble": {"a": "NASA (STS-125 crew), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/s125e006948"}, "photo-craft-jwst": {"a": "NASA Goddard Space Flight Center, cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000357"}, "photo-craft-roman": {"a": "NASA (artist's concept), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA20060"}, "photo-craft-roman2": {"a": "NASA/John Kraus", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/NHQ20260830_admin_0004"}, "photo-craft-nh": {"a": "NASA/JHUAPL/SwRI (artist's concept)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA19703"}, "photo-craft-voyager1": {"a": "NASA/JPL-Caltech (artist's concept), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA17049"}, "photo-craft-voyager2": {"a": "NASA/JPL-Caltech (artist's concept), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA21839"},"photo-urings": {"a": "NASA/JPL (Voyager 2), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA00142"}, "photo-gds": {"a": "NASA/JPL (Voyager 2), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA00052"}, "photo-marscap": {"a": "NASA/JPL/MSSS (Mars Global Surveyor), cropped", "l": "NASA image, released for public use", "u": "https://images.nasa.gov/details/PIA02800"}, "photo-spot1": {"a": "NASA/JAXA Hinode (cropped)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/0601385"}, "photo-spot2": {"a": "NASA/SDO", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000923"}, "photo-oort": {"a": "NASA/JPL-Caltech (artist's concept)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA22921"}, "photo-grs": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill (cropped)", "l": "Licence not stated on the file page", "u": "https://commons.wikimedia.org/wiki/File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg"}, "photo-ceres": {"a": "Justin Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"}, "photo-eris": {"a": "NASA, ESA, and M. Brown", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg"}, "photo-moon": {"a": "Gregory H. Revera", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"}, "photo-jupiter": {"a": "NASA, ESA, and A. Simon (Goddard Space Flight Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"}, "photo-makemake": {"a": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg"}, "photo-mercury": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"}, "photo-neptune": {"a": "NASA / JPL / Voyager-ISS / Aster Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"}, "photo-mars": {"a": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"}, "photo-pluto": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"}, "photo-saturn": {"a": "NASA / JPL / Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"}, "photo-earth": {"a": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"}, "photo-sun": {"a": "NASA/SDO (AIA)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"}, "photo-uranus": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg"}, "photo-venus": {"a": "NASA or Ricardo Nunes", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg"}, "photo-belt": {"a": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"}, "tex-earth": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg"}, "tex-jupiter": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg"}, "tex-mars": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg"}, "tex-mercury": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg"}, "tex-moon": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg"}, "tex-neptune": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg"}, "tex-saturn": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg"}, "tex-sun": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg"}, "tex-uranus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg"}, "tex-venus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg"}, "orig-haumea": {"a": "Stephanie Hoover", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif"}, "photo-callisto": {"a": "NASA/JPL/DLR(German Aerospace Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Callisto.jpg"}, "photo-comet67p": {"a": "ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"}, "photo-halebopp": {"a": "E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Austria (https://sternwarte.at)", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg"}, "photo-europa": {"a": "NASA/JPL/DLR", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg"}, "photo-ganymede": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png"}, "photo-io": {"a": "NASA / JPL / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"}, "photo-titan": {"a": "NASA/JPL-Caltech/Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg"}, "photo-triton": {"a": "NASA / Jet Propulsion Lab / U.S. Geological Survey", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Triton_moon_mosaic_Voyager_2_(large).jpg"}, "photo-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.jpg"}, "photo-deimos": {"a": "NASA/JPL-caltech/University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Deimos-MRO.jpg"}, "photo-miranda": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA18185_Miranda%27s_Icy_Face.jpg"}, "photo-enceladus": {"a": "National Aeronautics and Space Administration (NASA) / Jet Propulsion Laboratory (JPL)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg"}, "photo-phobos": {"a": "NASA / JPL-Caltech / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg"}, "photo-titania": {"a": "Titania_(moon)_color.jpg: NASA/JPL", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titania_(moon)_color,_cropped.jpg"}, "photo-oberon": {"a": "NASA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Voyager_2_picture_of_Oberon.jpg"}, "tex-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_map_iau1803c.jpg"}, "photo-localgroup": {"a": "Andrew Z. Colvin", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:5_Local_Galactic_Group_(ELitU).png"}, "photo-alphacen": {"a": "Skatebiker", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Alpha,_Beta_and_Proxima_Centauri_(1).jpg"}, "photo-andromeda": {"a": "Adam Evans", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg"}, "photo-sgra": {"a": "EHT Collaboration", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif"}, "photo-milkyway": {"a": "ESO/S. Brunier", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg"}, "photo-hudf": {"a": "NASA and the European Space Agency. Edited by Noodle snacks", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field_high_rez_edit1.jpg"}, "photo-proxima": {"a": "ESA/Hubble & NASA", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg"}, "photo-satrings": {"a": "NASA/JPL/Space Science Institute (cropped)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA11657"}};
+const CREDITS={"photo-golden-record":{"a":"NASA/JPL","l":"Public domain (NASA)","u":"https://images.nasa.gov/details/PIA14113"},"photo-craft-iss": {"a": "NASA (STS-102 crew)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/STS102-357-031"}, "photo-craft-hubble": {"a": "NASA (STS-125 crew), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/s125e006948"}, "photo-craft-jwst": {"a": "NASA Goddard Space Flight Center, cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000357"}, "photo-craft-roman": {"a": "NASA (artist's concept), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA20060"}, "photo-craft-roman2": {"a": "NASA/John Kraus", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/NHQ20260830_admin_0004"}, "photo-craft-nh": {"a": "NASA/JHUAPL/SwRI (artist's concept)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA19703"}, "photo-craft-voyager1": {"a": "NASA/JPL-Caltech (artist's concept), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA17049"}, "photo-craft-voyager2": {"a": "NASA/JPL-Caltech (artist's concept), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA21839"},"photo-urings": {"a": "NASA/JPL (Voyager 2), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA00142"}, "photo-gds": {"a": "NASA/JPL (Voyager 2), cropped", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA00052"}, "photo-marscap": {"a": "NASA/JPL/MSSS (Mars Global Surveyor), cropped", "l": "NASA image, released for public use", "u": "https://images.nasa.gov/details/PIA02800"}, "photo-spot1": {"a": "NASA/JAXA Hinode (cropped)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/0601385"}, "photo-spot2": {"a": "NASA/SDO", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000923"}, "photo-oort": {"a": "NASA/JPL-Caltech (artist's concept)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA22921"}, "photo-grs": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill (cropped)", "l": "Licence not stated on the file page", "u": "https://commons.wikimedia.org/wiki/File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg"}, "photo-ceres": {"a": "Justin Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"}, "photo-eris": {"a": "NASA, ESA, and M. Brown", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg"}, "photo-moon": {"a": "Gregory H. Revera", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"}, "photo-jupiter": {"a": "NASA, ESA, and A. Simon (Goddard Space Flight Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"}, "photo-makemake": {"a": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg"}, "photo-mercury": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"}, "photo-neptune": {"a": "NASA / JPL / Voyager-ISS / Aster Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"}, "photo-mars": {"a": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"}, "photo-pluto": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"}, "photo-saturn": {"a": "NASA / JPL / Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"}, "photo-earth": {"a": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"}, "photo-sun": {"a": "NASA/SDO (AIA)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"}, "photo-uranus": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg"}, "photo-venus": {"a": "NASA or Ricardo Nunes", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg"}, "photo-belt": {"a": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"}, "tex-earth": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg"}, "tex-jupiter": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg"}, "tex-mars": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg"}, "tex-mercury": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg"}, "tex-moon": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg"}, "tex-neptune": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg"}, "tex-saturn": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg"}, "tex-sun": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg"}, "tex-uranus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg"}, "tex-venus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg"}, "orig-haumea": {"a": "Stephanie Hoover", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif"}, "photo-callisto": {"a": "NASA/JPL/DLR(German Aerospace Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Callisto.jpg"}, "photo-comet67p": {"a": "ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"}, "photo-halebopp": {"a": "E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Austria (https://sternwarte.at)", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg"}, "photo-europa": {"a": "NASA/JPL/DLR", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg"}, "photo-ganymede": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png"}, "photo-io": {"a": "NASA / JPL / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"}, "photo-titan": {"a": "NASA/JPL-Caltech/Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg"}, "photo-triton": {"a": "NASA / Jet Propulsion Lab / U.S. Geological Survey", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Triton_moon_mosaic_Voyager_2_(large).jpg"}, "photo-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.jpg"}, "photo-deimos": {"a": "NASA/JPL-caltech/University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Deimos-MRO.jpg"}, "photo-miranda": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA18185_Miranda%27s_Icy_Face.jpg"}, "photo-enceladus": {"a": "National Aeronautics and Space Administration (NASA) / Jet Propulsion Laboratory (JPL)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg"}, "photo-phobos": {"a": "NASA / JPL-Caltech / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg"}, "photo-titania": {"a": "Titania_(moon)_color.jpg: NASA/JPL", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titania_(moon)_color,_cropped.jpg"}, "photo-oberon": {"a": "NASA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Voyager_2_picture_of_Oberon.jpg"}, "tex-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_map_iau1803c.jpg"}, "photo-localgroup": {"a": "Andrew Z. Colvin", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:5_Local_Galactic_Group_(ELitU).png"}, "photo-alphacen": {"a": "Skatebiker", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Alpha,_Beta_and_Proxima_Centauri_(1).jpg"}, "photo-andromeda": {"a": "Adam Evans", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg"}, "photo-sgra": {"a": "EHT Collaboration", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif"}, "photo-milkyway": {"a": "ESO/S. Brunier", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg"}, "photo-hudf": {"a": "NASA and the European Space Agency. Edited by Noodle snacks", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field_high_rez_edit1.jpg"}, "photo-proxima": {"a": "ESA/Hubble & NASA", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg"}, "photo-satrings": {"a": "NASA/JPL/Space Science Institute (cropped)", "l": "Public domain (NASA)", "u": "https://images.nasa.gov/details/PIA11657"}};
 Object.assign(SRC,{mgs:['the Mars Global Surveyor spaceship','うちゅうせん マーズ・グローバル・サーベイヤー'],galileo:['the Galileo spaceship','うちゅうせん ガリレオ'],juno:['the Juno spaceship','うちゅうせん ジュノー'],hinode:['the Hinode space telescope','うちゅうぼうえんきょう ひので']});
 const mph=(k,s,n)=>({t:'photo',f:k+'.webp',c:'photo-'+k,s,of:n});
 Object.assign(SRC,{eso:['a camera at a big observatory in Chile','チリの てんもんだいの カメラ'],eht:['the Event Horizon Telescope, a team of telescopes all over the Earth','せかいじゅうの ぼうえんきょうの チーム']});
@@ -717,8 +719,8 @@ Object.assign(CREDITS,{"vid-grsv":{"a":"NASA's Goddard Space Flight Center (Juno
 Object.assign(SRC,{apollo17:['the Apollo 17 astronauts','アポロ17ごうの うちゅうひこうし'],perseverance:['the Perseverance rover','たんさしゃ パーサヴィアランス']});
 const GMEDIA={
  sunspots:[mph('spot1','hinode',['a sunspot, up close','こくてん、ちかくで']),mph('spot2','sdo',['the Sun with a giant group of sunspots','おおきな こくてんの ある たいよう'])],
- v1:[{t:'art',f:'craft-voyager1.webp',c:'photo-craft-voyager1',of:['Voyager 1','ボイジャー1ごう']}],
- v2:[{t:'art',f:'craft-voyager2.webp',c:'photo-craft-voyager2',of:['Voyager 2','ボイジャー2ごう']}],
+ v1:[{t:'art',f:'craft-voyager1.webp',c:'photo-craft-voyager1',of:['Voyager 1','ボイジャー1ごう']},{t:'photo',f:'golden-record.webp',c:'photo-golden-record',s:'nasa',of:['the golden record that rides on both Voyagers','ふたつの ボイジャーに のって いる きんいろの レコード']}],
+ v2:[{t:'art',f:'craft-voyager2.webp',c:'photo-craft-voyager2',of:['Voyager 2','ボイジャー2ごう']},{t:'photo',f:'golden-record.webp',c:'photo-golden-record',s:'nasa',of:['the golden record that rides on both Voyagers','ふたつの ボイジャーに のって いる きんいろの レコード']}],
  oort:[{t:'art',f:'oort.webp',c:'photo-oort',of:['the Oort Cloud','オールトの くも']}],
  grs:[mph('grs','juno',['the Great Red Spot, up close','だいせきはん、ちかくで']),vid('grsv','juno',['the Great Red Spot','だいせきはん'])],
  flare:[vid('flare','sdo',['a solar flare','たいようフレア'])],
@@ -802,7 +804,7 @@ Object.assign(MOONS,{
 });
 Object.assign(SRC,{mro:['the Mars Reconnaissance Orbiter spaceship','うちゅうせん マーズ・リコネッサンス・オービター']});
 B[12].moons=[];B[13].moons=[];B[14].moons=[];   // Haumea, Makemake, Eris: moons shown only as dots
-B[3].moons=['moon'];const ORBC={3:['iss','tiangong','hubble','moon','jwst','roman'],11:['charon','nh']};let satOn=false;const orbIds=j=>j===3&&!satOn?B[3].moons:(ORBC[j]||B[j].moons||[]);B[4].moons=['phobos','deimos'];B[7].moons=['io','europa','ganymede','callisto'];B[8].moons=['enceladus','titan'];B[9].moons=['miranda','titania','oberon'];B[10].moons=['triton'];B[11].moons=['charon'];
+B[3].moons=['moon'];const ORBC={3:['iss','tiangong','hubble','moon','jwst','roman'],11:['charon','nh']};let satOn=false,earthMoon=false;const orbIds=j=>j===3?ORBC[3].filter(id=>id==='moon'?earthMoon:satOn):(ORBC[j]||B[j].moons||[]);B[4].moons=['phobos','deimos'];B[7].moons=['io','europa','ganymede','callisto'];B[8].moons=['enceladus','titan'];B[9].moons=['miranda','titania','oberon'];B[10].moons=['triton'];B[11].moons=['charon'];
 const T={
  en:{h1a:'Rocket Trip Through ',h1b:'Space',zoom:'Zoom out',tap:'Tap me!',hear:'Hear it again',back:'Back',go:'Go!',sys:'Our Solar System',fast:'Faster!',slow:'Slower',sysBack:'Back to rocket',sysHint:'Tap a planet to fly there!',startH:'Ready, astronaut?',startP:"Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!",blast:'Blast<br>off!',endH:'You did it!',endP:'You flew through the whole solar system and visited all <b>{n}</b> stops. Super astronaut!',home:'Fly home to Earth',again:'Start over',close:'Close',flying:'Flying to...',stop:'Stop {a} of {b}',secret:'Secret!',photo:'Real photo',spin:'Spinning',art:'Drawing',anim:'Drawing',cd:['3','2','1'],blastW:'Blast off!',endTalk:'You did it! You flew through the whole solar system. You are a super astronaut!',sysTalk:'Wow! This is our whole solar system. All the planets go around and around the Sun. Tap one to fly there!',hello:"Let's go on a rocket trip!",langBtn:'あ',langLabel:'日本語にする',
   capPhoto:(n,s)=>`A real photo of ${n}, taken by ${s}!`,fuzzy:" It's so far away that it looks fuzzy!",capArt:n=>`This is a drawing of ${n}. It's so far away that no spaceship has visited it yet!`,capSpin:n=>`This is ${n} spinning around. It's made from real maps of ${n}. Drag it to spin it yourself!`,video:'Real video',pano:'Look around',capVideo:(n,s)=>`A real video of ${n}, made by ${s}!`,capPano:(n,s)=>`You're standing on ${n}! This is a real photo taken by ${s}. Drag to look around!`,dragHint:'Drag to look around'},
@@ -995,6 +997,7 @@ async function logGo(k){
   const id=k.slice(1),p=MOONS[id].p;
   if(i!==p){await fly(p);await new Promise(r=>setTimeout(r,400))}
   if(p===3&&MOONS[id].craft&&!satOn)satSet(true,1);
+  if(p===3&&id==='moon'&&!earthMoon){earthMoon=true;earthRedraw()}
   if(!moonOn)showMoons();
   setTimeout(()=>{if(!busy&&!moonView)pickMoon(id)},700);
 }
@@ -1461,15 +1464,22 @@ function showMoons(){
   $('morb').onclick=e=>{const m=e.target.closest('.moonb');if(m){e.stopPropagation();pickMoon(m.dataset.m)}};
   cancelAnimationFrame(moonRAF);moonRAF=requestAnimationFrame(moonFrame);
 }
-function hideMoons(){rocketHome();moonView=null;flyMoon=null;moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
-function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons');
+function hideMoons(){earthMoon=false;satOn=false;$('sat').checked=false;rocketHome();moonView=null;flyMoon=null;moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
+function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn&&(j!==3||earthMoon)?'hideMoons':'showMoons');
   $('allMoonsL').hidden=!moonOn||!MTOT[j]||!B[j].moons.length||!!flying;$('satL').hidden=j!==3||!!flying;$('sat').checked=satOn;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j]);refit()}
-function satSet(on,quiet){satOn=on;$('sat').checked=on;
-  if(moonOn){rocketHome();moonSel=null;const o=$('morb');if(o)o.remove();moonOn=false;showMoons()}else if(on)showMoons();
+// rebuild Earth's orbit view after the Moon or the spacecraft are switched on or off
+function earthRedraw(){
+  if(!earthMoon&&!satOn){if(moonOn){hideMoons();drawCard()}return}
+  rocketHome();moonSel=null;const o=$('morb');if(o)o.remove();moonOn=false;showMoons();
+}
+function satSet(on,quiet){satOn=on;$('sat').checked=on;earthRedraw();
   if(!quiet){hush();if(on)talk([tr('satSay')])}}
 $('sat').onchange=e=>{A();if(busy||moonView){e.target.checked=satOn;return}satSet(e.target.checked)};
 $('allMoons').onchange=e=>{A();allOn=e.target.checked;if(!allOn){['allmB','allmF'].forEach(id=>{const c=$(id);if(c)c.remove()})}else{hush();talk([mCount(i),tr('allSay')])}};
-$('showMoons').onclick=()=>{A();if(busy)return;if(moonOn){hush();hideMoons();drawCard()}else secret()};
+$('showMoons').onclick=()=>{A();if(busy)return;
+  if(i===3&&moonOn&&(satOn||!earthMoon)){hush();earthMoon=!earthMoon;earthRedraw();if(earthMoon)speakMoonsOn();return}
+  if(moonOn){hush();hideMoons();drawCard()}else secret()};
+function speakMoonsOn(){talk([mCount(3),tr('tapMoon')])}
 function moonFrame(now){
   const o=$('morb'),body=stage.querySelector('.body');
   if(!o||!body||!moonOn)return;
@@ -1640,7 +1650,7 @@ function spotInfo(el){
 function secret(){
   if(busy)return;
   const first=B[i].moons&&!moonOn;
-  if(first)showMoons();
+  if(first){if(i===3)earthMoon=true;showMoons()}
   const b=B[i],el=stage.querySelector('.body,.belt,.cometart');
   boing();
   if(el){el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}
@@ -1895,9 +1905,10 @@ function sysFrame(now){
     op=sysAnim.to<sysAnim.from?Math.min(1,p/.3):Math.min(1,(1-p)/.3);
     if(p>=1){const cb=sysAnim.done;sysAnim=null;cb();if(!sysOn)return}
   }
-  sys.style.opacity=op*sysVis;
   sys.style.transformOrigin=`${CX}px ${CY}px`;
-  sys.style.transform=sysVis<1?`translate(${sysSX*(1-sysVis)}px,${sysSY*(1-sysVis)}px) scale(${.08+.92*sysVis})`:'';
+  sys.classList.toggle('zm',!!sysZ);
+  if(sysZ){sys.style.opacity=op*sysZ.vis;sys.style.transform=`translate(${sysZ.tx}px,${sysZ.ty}px) scale(${sysZ.s})`}
+  else{sys.style.opacity=op*sysVis;sys.style.transform=sysVis<1?`translate(${sysSX*(1-sysVis)}px,${sysSY*(1-sysVis)}px) scale(${.08+.92*sysVis})`:''}
   const s=Math.exp(Math.log(s0)*camK),w=(s-1)/(s0-1),f=pos(focusJ);
   const fx=CX+(f.x-CX)*w,fy=CY+(f.y-CY)*w;
   world.style.transform=`translate(${CX-fx*s}px,${CY-fy*s}px) scale(${s})`;
@@ -2441,7 +2452,7 @@ const GSTARS=[];
 }
 const GS0=60,GSB=90,GSA=14,BHK=.0035;
 const gom=st=>st.core?1.1:st.p?GPAT:.05/(st.r+.15);
-let sysSX=0,sysSY=0,galOn=false,galMode='gal',galT=0,galLast=0,galAnim=null,gs=1,GW=0,GH=0,GCX=0,GCY=0,GR=0,sysVis=1;
+let sysZ=null,sysSX=0,sysSY=0,galOn=false,galMode='gal',galT=0,galLast=0,galAnim=null,gs=1,GW=0,GH=0,GCX=0,GCY=0,GR=0,sysVis=1;
 function galLayout(){
   GW=innerWidth;GH=innerHeight;
   const land=LAND.matches,top=$('galbar').offsetHeight,narrow=GW<760&&!land,cardH=narrow?$('gcard').offsetHeight+24:0,d=Math.min(devicePixelRatio||1,2),avail=Math.max(60,GH-top-cardH);
@@ -2481,17 +2492,24 @@ function drawBH(cx,cy,rb,al){
   gx.restore();
 }
 let OORT=null;
+// where the Oort view puts the solar system at zoom oz (0 = the real solar system view, 1 = the whole Oort Cloud)
+function oortGeo(oz){
+  const R0=GR*1.02,rn0=.77*RX;let out;
+  if(oz<=1)out=R0*Math.pow(40*rn0/R0,1-oz);else out=R0*Math.exp(-Math.log(40)*(oz-1));
+  const w=oz>=1?1:oz*oz*(3-2*oz);
+  return {out,s:out/40/rn0,cx:CX+(GCX-CX)*w,cy:CY+(GCY-CY)*w};
+}
 const isOort=()=>galMode==='oort'||galMode==='v1'||galMode==='v2';
 const VOY=[['vg1','v1',-145,.38],['vg2','v2',-15,.4]];
 function vgHide(){VOY.forEach(([id])=>{const e=$(id);if(e&&!e.hidden)e.hidden=true})}
-function drawOort(oz){
+function drawOort(oz,keep,ocx,ocy){
   if(!OORT){const R=rng(11),P=[];
     for(let n=0;n<900;n++){const r=.1+.25*Math.pow(R(),.7),a=R()*6.283;P.push([Math.cos(a)*r,(R()-.5)*.12*r,Math.sin(a)*r,R()])}
     for(let n=0;n<2600;n++){const u=R()*2-1,a=R()*6.283,q=Math.sqrt(1-u*u),r=.42+.58*Math.pow(R(),.6);P.push([q*Math.cos(a)*r,u*r,q*Math.sin(a)*r,R()])}
     OORT=P}
-  const W=GW,H=GH,cx=GCX,cy=GCY,R0=GR*1.02;
-  gx.clearRect(0,0,W,H);gx.fillStyle='rgba(8,4,24,.6)';gx.fillRect(0,0,W,H);
-  let out,al=1;if(oz<=1)out=R0*Math.exp(Math.log(40)*(1-oz));else{out=R0*Math.exp(-Math.log(40)*(oz-1));al=Math.max(0,2-oz*1.1)}
+  const og=oortGeo(oz),W=GW,H=GH,cx=ocx??og.cx,cy=ocy??og.cy,R0=GR*1.02,sv=sysZ?sysZ.vis:0;
+  if(!keep){gx.clearRect(0,0,W,H);gx.fillStyle=`rgba(8,4,24,${.6*(1-sv)})`;gx.fillRect(0,0,W,H)}
+  let out=og.out,al=1;if(oz>1)al=Math.max(0,2-oz*1.1);
   const T=.38,ct=Math.sqrt(1-T*T),rot=galT*.04,cr=Math.cos(rot),sr=Math.sin(rot);
   const glow=gx.createRadialGradient(cx,cy,0,cx,cy,Math.max(4,out));glow.addColorStop(0,`rgba(120,170,255,${.08*al})`);glow.addColorStop(.6,`rgba(120,170,255,${.05*al})`);glow.addColorStop(1,'rgba(120,170,255,0)');
   gx.fillStyle=glow;gx.beginPath();gx.arc(cx,cy,Math.max(4,out),0,6.283);gx.fill();
@@ -2501,14 +2519,14 @@ function drawOort(oz){
   // the planets' orbits, Kuiper belt and the Sun
   const rn=out/40;
   if(rn>1.5){
-    gx.globalAlpha=al*Math.min(1,rn/30)*.9;gx.strokeStyle='rgba(200,190,255,.5)';gx.lineWidth=1;
+    const pa=1-sv;gx.globalAlpha=al*pa*Math.min(1,rn/30)*.9;gx.strokeStyle='rgba(200,190,255,.5)';gx.lineWidth=1;
     [.04,.07,.1,.15,.5,.65,.8,1].forEach(k=>{gx.beginPath();gx.ellipse(cx,cy,rn*k,rn*k*T,0,0,6.283);gx.stroke()});
-    gx.fillStyle='#b9a88f';for(let n=0;n<260;n++){const a=n*2.399+rot*3,r=rn*(1.25+.5*((n*0.618)%1));gx.globalAlpha=al*Math.min(1,rn/30)*.7;gx.fillRect(cx+Math.cos(a)*r-.8,cy+Math.sin(a)*r*T-.8,1.6,1.6)}
+    gx.fillStyle='#b9a88f';for(let n=0;n<260;n++){const a=n*2.399+rot*3,r=rn*(1.25+.5*((n*0.618)%1));gx.globalAlpha=al*pa*Math.min(1,rn/30)*.7;gx.fillRect(cx+Math.cos(a)*r-.8,cy+Math.sin(a)*r*T-.8,1.6,1.6)}
     const PC=['#9a9a9a','#e8c07a','#4f8fe0','#d0603a','#d9b38a','#e3cf98','#9fe3ea','#4b6fd8'];
-    [.04,.07,.1,.15,.5,.65,.8,1].forEach((k,n)=>{const a=galT*(.9/Math.pow(k,1.5))*.05+n*1.7;gx.globalAlpha=al*Math.min(1,rn/30);gx.fillStyle=PC[n];gx.beginPath();gx.arc(cx+Math.cos(a)*rn*k,cy+Math.sin(a)*rn*k*T,Math.max(1.5,Math.min(6,rn/60)),0,6.283);gx.fill()});
+    [.04,.07,.1,.15,.5,.65,.8,1].forEach((k,n)=>{const a=galT*(.9/Math.pow(k,1.5))*.05+n*1.7;gx.globalAlpha=al*pa*Math.min(1,rn/30);gx.fillStyle=PC[n];gx.beginPath();gx.arc(cx+Math.cos(a)*rn*k,cy+Math.sin(a)*rn*k*T,Math.max(1.5,Math.min(6,rn/60)),0,6.283);gx.fill()});
   }
   gx.globalAlpha=al;const sg=gx.createRadialGradient(cx,cy,0,cx,cy,9);sg.addColorStop(0,'#fff6c8');sg.addColorStop(.4,'#ffd23f');sg.addColorStop(1,'rgba(255,170,40,0)');gx.fillStyle=sg;gx.beginPath();gx.arc(cx,cy,9,0,6.283);gx.fill();
-  const lab=oz<=1?Math.max(0,(oz-.7)/.3):Math.max(0,(al-.4)/.6);
+  const lab=keep?0:oz<=1?Math.max(0,(oz-.7)/.3):Math.max(0,(al-.4)/.6);
   if(lab>0){gx.globalAlpha=lab;
     pillText(gLabel('oortL'),cx,Math.max($('galbar').offsetHeight+($('galbar').getBoundingClientRect().top||0)+8,cy-out*.98-34),'#9fd8ff','#14213d');
     gx.strokeStyle='#ffd23f';gx.lineWidth=2.5;gx.beginPath();gx.arc(cx,cy,14,0,6.283);gx.stroke();
@@ -2530,16 +2548,17 @@ function galFrame(now){
     const p=Math.min(1,(now-an.t0)/an.dur),e=p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
     if(an.s1)gs=Math.exp(Math.log(an.s1)+(Math.log(an.s2)-Math.log(an.s1))*e);
     if(an.kind==='enter'){fade=an.nofade?1:Math.min(1,p/.25);if(!an.nofade)sysVis=1-Math.min(1,p/.2)}
-    if(an.kind==='oenter'){fade=Math.min(1,p/.25);sysVis=1-Math.min(1,p/.3);oz=e}
-    if(an.kind==='oexit'){fade=Math.min(1,(1-p)/.25);sysVis=Math.max(0,(p-.7)/.3);oz=1-e}
+    if(an.kind==='oenter'||an.kind==='oexit'){oz=an.kind==='oenter'?e:1-e;const g=oortGeo(oz);sysZ={s:g.s,tx:g.cx-CX,ty:g.cy-CY,vis:Math.max(0,Math.min(1,(g.s-.1)/.22))};fade=1}
     if(an.kind==='oshrink'){oz=1+e}
     if(an.kind==='exit'){fade=an.nofade?1:Math.min(1,(1-p)/.25);if(!an.nofade)sysVis=Math.max(0,(p-.75)/.25)}
     if(an.kind==='ogrow'){oz=2-e}
+    if(an.kind==='o2g'){oz=1+Math.pow(Math.min(1,p/.55),1.5);if(p>.45&&!an.cd){an.cd=1;galCard();$('gcard').classList.add('hid')}}
+    if(an.kind==='g2o'){oz=1+Math.pow(Math.min(1,(1-p)/.55),1.5)}
     if(p>=1){galAnim=null;an.done();if(!galOn)return;if(galAnim){galAnim.t0=now;requestAnimationFrame(galFrame);return}}
   }
   if(isOort()){gal.style.opacity=fade;drawOort(oz);requestAnimationFrame(galFrame);return}
   vgHide();
-  const fs=an&&(an.kind==='enter'||an.kind==='exit'),acv=an?an.kind==='acin'||an.kind==='acout':galMode==='ac',w=fs?Math.max(0,1-1/gs):acv?Math.min(1,Math.max(0,(gs-1)/(GSA-1))):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
+  const fs=an&&(an.kind==='enter'||an.kind==='exit'||an.kind==='o2g'||an.kind==='g2o'),acv=an?an.kind==='acin'||an.kind==='acout':galMode==='ac',w=fs?Math.max(0,1-1/gs):acv?Math.min(1,Math.max(0,(gs-1)/(GSA-1))):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
   gal.style.opacity=fade;
   const S=GR*gs,X=x=>GCX+(x-fx)*S,Y=y=>GCY+(y-fy)*S,cx=X(0),cy=Y(0);
   gx.clearRect(0,0,GW,GH);gx.fillStyle='rgba(8,4,24,.6)';gx.fillRect(0,0,GW,GH);
@@ -2585,6 +2604,7 @@ function galFrame(now){
       gx.globalAlpha=1;
     }
   }
+  if(an&&(an.kind==='o2g'||an.kind==='g2o')&&oz<1.85)drawOort(oz,true,X(sp.x),Y(sp.y));
   requestAnimationFrame(galFrame);
 }
 function fillCard(px,mode){
@@ -2737,7 +2757,7 @@ const uni=$('uni'),uc=$('unic'),ux=uc.getContext('2d');
 let uniOn=false,uAnim=null,uZ=1,uSnap=null,uW=0,uH=0,uPts=null,uIdx=-1,uF=[0,0];
 // each stop: where the camera looks (in Milky Way radii) and how much it shows (radius that fills the view)
 // lg -> lan -> obs is the way out; Andromeda (last) is a side trip from the Local Group
-const USTOP=[{id:'lg',f:[25,-10],R:80},{id:'lan',f:[-900,600],R:5600},{id:'obs',f:[0,0],R:930000*1.08},{id:'and',f:[50,-18],R:2.6}],UAND=3;
+const USTOP=[{id:'lg',f:[25,-10],R:80},{id:'lan',f:[-900,600],R:5600},{id:'obs',f:[0,0],R:930000*1.08},{id:'and',f:[50,-18],R:2.05}],UAND=3;
 const uOut=()=>uGo(uIdx===UAND?0:uIdx+1),uIn=()=>{if(uIdx!==UAND)uGo(uIdx-1)};
 const U_END=930000;
 function rng(seed){let x=seed>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
@@ -2757,11 +2777,53 @@ function uniLayout(){
   if(!uPts){const R=rng(5),G=()=>(R()+R()+R()-1.5)/1.5,andr=[];
     for(let n=0;n<2600;n++){const arm=n%2,r=.08+.92*Math.pow(R(),.9);andr.push([Math.max(.01,r+G()*.06),arm*Math.PI+Math.log(r/.08)*2+G()*.35,R()<.5?'#dfe4ff':'#ffffff'])}
     for(let n=0;n<900;n++)andr.push([Math.abs(G())*.18,R()*6.283,'#ffe2b0']);
-    uPts={andr};}
+    // Andromeda up close: a dusty ring of young blue stars, tightly wound arms, a smooth disc and a big golden bulge
+    const and2=[];
+    for(let n=0;n<4200;n++){const c=R();let r,a,col;
+      if(c<.34){r=.6+G()*.045;a=R()*6.283;col=R()<.12?'#ffb4d6':R()<.6?'#cfdcff':'#eef1ff'}
+      else if(c<.66){const arm=n%2;r=.16+.84*Math.pow(R(),.75);a=arm*Math.PI+Math.log(r/.16)*3.4+G()*.22;col=r>.5?(R()<.08?'#ffb4d6':'#c4d2ff'):'#fff0d8'}
+      else if(c<.86){r=Math.pow(R(),.65)*1.02;a=R()*6.283;col=r<.35?'#ffe9c4':'#dfe5ff'}
+      else{r=Math.abs(G())*.2;a=R()*6.283;col=R()<.5?'#ffd9a0':'#fff1cf'}
+      and2.push([Math.max(.005,r),a,col,.6+R()*1.1])}
+    uPts={andr,and2};}
   if(!uPts.lg)Object.assign(uPts,{lg:web(100,14,220,7,0,0),lan:web(5200,40,1400,11,-900,600),obs:web(U_END,170,5200,23,0,0)});
 }
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 function uLabel(t,x,y,c,sz){ux.font=`600 ${sz||15}px Fredoka,"M PLUS Rounded 1c",sans-serif`;ux.textAlign='center';ux.textBaseline='middle';ux.fillStyle=c||'#fff';ux.fillText(t,x,y)}
+// the Andromeda galaxy, tilted steeply like we really see it, turning slowly (the middle turns faster)
+function drawAndromeda(x,y,r,al,now){
+  const t=reduce?0:now/1000,TILT=.3,ROT=.62;
+  ux.save();ux.translate(x,y);ux.rotate(ROT);
+  // faint outer glow of the whole disc
+  ux.save();ux.scale(1,TILT);let g=ux.createRadialGradient(0,0,0,0,0,r*1.1);
+  g.addColorStop(0,`rgba(255,236,200,${.55*al})`);g.addColorStop(.25,`rgba(240,215,190,${.28*al})`);g.addColorStop(.62,`rgba(170,180,240,${.16*al})`);g.addColorStop(1,'rgba(120,130,220,0)');
+  ux.fillStyle=g;ux.beginPath();ux.arc(0,0,r*1.1,0,6.283);ux.fill();ux.restore();
+  // stars: each turns at its own speed
+  for(const [qr,qa,col,sz] of uPts.and2){
+    const a=qa+t*.05/(.22+qr),rr=qr*r,px=Math.cos(a)*rr,py=Math.sin(a)*rr*TILT;
+    ux.globalAlpha=al*(qr<.25?.9:.75);ux.fillStyle=col;ux.fillRect(px-sz/2,py-sz/2,sz,sz);
+  }
+  // dark dust lanes, clearest on the near side
+  ux.globalAlpha=al;ux.save();ux.scale(1,TILT);
+  for(const [dr,w,o] of [[.42,.025,.35],[.56,.03,.45],[.68,.022,.32],[.8,.018,.22]]){
+    ux.strokeStyle=`rgba(40,22,14,${o})`;ux.lineWidth=w*r;ux.beginPath();ux.arc(0,0,dr*r,.15,Math.PI-.15);ux.stroke();
+    ux.strokeStyle=`rgba(40,22,14,${o*.35})`;ux.beginPath();ux.arc(0,0,dr*r,Math.PI+.2,2*Math.PI-.2);ux.stroke();
+  }
+  ux.restore();
+  // the bright golden bulge in the middle
+  g=ux.createRadialGradient(0,0,0,0,0,r*.26);g.addColorStop(0,`rgba(255,250,235,${al})`);g.addColorStop(.25,`rgba(255,228,170,${.85*al})`);g.addColorStop(1,'rgba(255,200,130,0)');
+  ux.save();ux.scale(1,.62);ux.fillStyle=g;ux.beginPath();ux.arc(0,0,r*.26,0,6.283);ux.fill();ux.restore();
+  ux.restore();
+  // its two companion galaxies: little round M32 and stretched-out M110
+  const cs=Math.cos(ROT),sn=Math.sin(ROT),at=(u,v)=>[x+u*cs-v*sn,y+u*sn+v*cs];
+  for(const [u,v,rad,el,ang,nm] of [[.06,.36,.06,1,0,'M32'],[-.32,-.62,.13,.55,.5,'M110']]){
+    const [cx,cy]=at(u*r,v*r),rr=rad*r;ux.save();ux.translate(cx,cy);ux.rotate(ang);ux.scale(1,el);
+    const h=ux.createRadialGradient(0,0,0,0,0,rr);h.addColorStop(0,`rgba(255,244,220,${.95*al})`);h.addColorStop(.35,`rgba(255,226,190,${.45*al})`);h.addColorStop(1,'rgba(255,210,170,0)');
+    ux.fillStyle=h;ux.beginPath();ux.arc(0,0,rr,0,6.283);ux.fill();ux.restore();
+    if(r>160){ux.globalAlpha=al*.85;uLabel(nm,cx,cy+rr*el+12,'#e6e0ff',13);ux.globalAlpha=al}
+  }
+  ux.globalAlpha=al;
+}
 function uniFrame(now){
   if(!uniOn)return;
   if(uAnim){const an=uAnim,p=Math.min(1,(now-an.t0)/an.dur),e=ease(p);uZ=Math.exp(Math.log(an.a)+(Math.log(an.b)-Math.log(an.a))*e);
@@ -2783,9 +2845,9 @@ function uniFrame(now){
       const g=ux.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,240,210,.95)');g.addColorStop(.35,'rgba(200,190,255,.5)');g.addColorStop(1,'rgba(120,110,220,0)');
       ux.save();ux.translate(x,y);ux.rotate(ang);ux.scale(1,ar);ux.translate(-x,-y);ux.fillStyle=g;ux.beginPath();ux.arc(x,y,r,0,6.283);ux.fill();ux.restore();
     }
-    {const [x,y]=P(50,-18),r=1.5*k;if(r>30){ux.save();ux.translate(x,y);ux.rotate(.6);ux.scale(1,.32);for(const q of uPts.andr){const rr=q[0]*r,a=q[1];ux.fillStyle=q[2];ux.globalAlpha=lgA*.8;ux.fillRect(Math.cos(a)*rr,Math.sin(a)*rr,1.6,1.6/.32)}ux.restore();ux.globalAlpha=lgA}}
+    {const [x,y]=P(50,-18),r=1.5*k;if(r>30)drawAndromeda(x,y,r,lgA,now)}
     ux.fillStyle='rgba(220,215,255,.8)';for(const q of uPts.lg){const [x,y]=P(q[0],q[1]);ux.fillRect(x,y,1.3,1.3)}
-    const [ax,ay]=P(50,-18);if(k*50>70)uLabel(gLabel('uAnd'),ax,ay-Math.max(14,1.5*k*.4)-10,'#c9c4ff');
+    const [ax,ay]=P(50,-18);if(k*50>70&&1.5*k<160)uLabel(gLabel('uAnd'),ax,ay-Math.max(14,1.5*k*.4)-10,'#c9c4ff');
     const lr=100*k;if(lr>50&&lr<2.2*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(25,-10),lr*.7,0,6.283);ux.stroke();ux.setLineDash([]);if(lr<900)uLabel(gLabel('uLG'),P(25,-10)[0],P(25,-10)[1]-lr*.7-14,'#ffd23f')}
     ux.globalAlpha=1;
   }
@@ -2847,7 +2909,7 @@ function openGal(){
   if(!sysOn||sysAnim||galOn)return;
   hush();A();whoosh();$('sysBubble').hidden=true;
   galOn=true;galMode='oort';gal.style.opacity=0;gal.hidden=false;galCard();$('gcard').classList.add('hid');galLayout();galLast=0;gs=GS0;
-  galAnim={kind:'oenter',dur:reduce?10:3200,t0:performance.now(),done:()=>{sys.hidden=true;$('gcard').classList.remove('hid');galSpeak()}};
+  galAnim={kind:'oenter',dur:reduce?10:3600,t0:performance.now(),done:()=>{sysZ=null;sys.hidden=true;$('gcard').classList.remove('hid');galSpeak()}};
   requestAnimationFrame(galFrame);
 }
 function galZoom(dir,after,to){
@@ -2862,15 +2924,13 @@ function galZoom(dir,after,to){
 function oortToGal(){
   if(!galOn||galAnim||!isOort())return;
   hush();whoosh();$('gcard').classList.add('hid');
-  galAnim={kind:'oshrink',dur:reduce?10:1300,t0:performance.now(),done:()=>{
-    galMode='gal';galCard();gs=GS0/6;
-    galAnim={kind:'enter',nofade:1,s1:GS0/6,s2:1,dur:reduce?10:2600,t0:performance.now(),done:()=>{$('gcard').classList.remove('hid');galSpeak()}};
-  }};
+  galMode='gal';gs=GS0/6;
+  galAnim={kind:'o2g',s1:GS0/6,s2:1,dur:reduce?10:4200,t0:performance.now(),done:()=>{$('gcard').classList.remove('hid');galSpeak()}};
 }
 function closeOort(){
   if(!galOn||galAnim||!isOort())return;
   hush();whoosh();sys.hidden=false;sysLayout();$('gcard').classList.add('hid');
-  galAnim={kind:'oexit',dur:reduce?10:2800,t0:performance.now(),done:()=>{galOn=false;gal.hidden=true;galMode='gal';sysVis=1;talk([tr('sysTalk')])}};
+  galAnim={kind:'oexit',dur:reduce?10:3400,t0:performance.now(),done:()=>{sysZ=null;galOn=false;gal.hidden=true;galMode='gal';sysVis=1;talk([tr('sysTalk')])}};
 }
 function closeGal(){
   if(!galOn||galAnim)return;
@@ -2878,11 +2938,11 @@ function closeGal(){
   const back=()=>{
     hush();whoosh();$('gcard').classList.add('hid');
     // retrace the way out: Milky Way -> Oort Cloud -> solar system
-    galAnim={kind:'exit',nofade:1,s1:1,s2:GS0/6,dur:reduce?10:1800,t0:performance.now(),done:()=>{
+    galAnim={kind:'g2o',s1:1,s2:GS0/6,dur:reduce?10:3600,t0:performance.now(),done:()=>{
       galMode='oort';galCard();$('gcard').classList.add('hid');
-      galAnim={kind:'ogrow',dur:reduce?10:900,t0:performance.now(),done:()=>{
+      galAnim={kind:'ogrow',dur:10,t0:performance.now(),done:()=>{
         sys.hidden=false;sysLayout();
-        galAnim={kind:'oexit',dur:reduce?10:2000,t0:performance.now(),done:()=>{galOn=false;gal.hidden=true;galMode='gal';sysVis=1;talk([tr('sysTalk')])}};
+        galAnim={kind:'oexit',dur:reduce?10:3000,t0:performance.now(),done:()=>{sysZ=null;galOn=false;gal.hidden=true;galMode='gal';sysVis=1;talk([tr('sysTalk')])}};
       }};
     }};
   };

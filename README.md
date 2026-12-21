@@ -18,7 +18,7 @@ and a few long Japanese pages still need a little scrolling). Every page speaks 
 and in Japanese (recorded clips).
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
-- **Space machines**: on Earth's page, tick "Artificial satellites" (beside "Show moons") to see the International Space Station, Tiangong, Hubble, the James Webb Space Telescope and the Nancy Grace Roman Space Telescope circling Earth; on Pluto's page, New Horizons flies alongside Charon. Tap one to fly over and open its own page, with facts, photos and three secrets. In the Oort Cloud view, tap Voyager 1 or Voyager 2. Visiting all eight earns the **Space Machines** badge
+- **Space machines**: on Earth's page, tick "Artificial satellites" (beside "Show moons") to see the International Space Station, Tiangong, Hubble, the James Webb Space Telescope and the Nancy Grace Roman Space Telescope circling Earth (the box only adds or removes the machines; "Show moons" controls the Moon); on Pluto's page, New Horizons flies alongside Charon. Tap one to fly over and open its own page, with facts, photos and three secrets. In the Oort Cloud view, tap Voyager 1 or Voyager 2; their pages include a photo of the golden record they carry. Visiting all eight earns the **Space Machines** badge
 - **Apollo landing sites**: open the Moon's spinning globe and tick the checkbox to see flags at all six Apollo landing sites (11, 12, 14, 15, 16, 17)
 - Speech bubbles (spots and secrets) close with their ✕ or by tapping anywhere outside them; in the rings close-ups, tapping the open sky goes back to the planet
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
@@ -41,7 +41,7 @@ and in Japanese (recorded clips).
   middle of the galaxy to see its giant black hole, Sagittarius A*. The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
 - **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Laniakea supercluster and the
   whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,
-  "Visit Andromeda" (or tapping it) flies to the Andromeda galaxy
+  "Visit Andromeda" (or tapping it) flies to the Andromeda galaxy, drawn tilted like the real one with its dust lanes, bright core and two small companion galaxies, slowly turning
 - **Closest star** in the Milky Way view zooms in by our Sun to Alpha Centauri, with real photos
 - **Compare** button in the solar system view, with tabs for Size, Day, Year, Gravity and Temperature:
   - **Size** (opens first): everything at true size side by side (sort biggest to smallest), true distances, or
@@ -72,6 +72,7 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 
 - `orig-haumea`: Stephanie Hoover · CC0 · [File:Haumea Rotation.gif](https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif)
 - `photo-alphacen`: Skatebiker · CC BY-SA 3.0 · [File:Alpha, Beta and Proxima Centauri (1).jpg](https://commons.wikimedia.org/wiki/File:Alpha,_Beta_and_Proxima_Centauri_(1).jpg)
+- `photo-golden-record`: NASA/JPL · public domain · [PIA14113](https://photojournal.jpl.nasa.gov/catalog/PIA14113)
 - `photo-andromeda`: Adam Evans · CC BY 2.0 · [File:Andromeda Galaxy (with h-alpha).jpg](https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg)
 - `photo-belt`: NASA/JPL-Caltech/UCAL/MPS/DLR/IDA · Public domain · [File:Vesta full mosaic.jpg](https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg)
 - `photo-callisto`: NASA/JPL/DLR(German Aerospace Center) · Public domain · [File:Callisto.jpg](https://commons.wikimedia.org/wiki/File:Callisto.jpg)
@@ -148,4 +149,4 @@ using the HTS voice "NIT ATR503 M001" by the Nagoya Institute of Technology (CC 
 
 ## Zooming out
 
-From the solar system, the zoom-out (−) button goes to the Oort Cloud, the icy cloud around the whole solar system. The next − goes on to the Milky Way, then out to the universe. The + button zooms back in. Every deep-space stop is on the trip checklist.
+From the solar system, the zoom-out (−) button shrinks the solar system into the Oort Cloud in one smooth zoom, the icy cloud around the whole solar system. The next − goes on to the Milky Way, then out to the universe. The + button zooms back in. Every deep-space stop is on the trip checklist.
