@@ -8,6 +8,7 @@ Enceladus and Titan, Miranda, Titania and Oberon, Triton, and Pluto's Charon. Ta
 flies over to it.
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
+- Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
 - Tap the planet to hear a secret fact
 - Places visited light up like stickers; finish the trip for a celebration

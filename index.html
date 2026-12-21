@@ -40,6 +40,10 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .eyes{transform-origin:50px 46px;animation:blink 5s infinite}
 .extra{position:absolute;z-index:1}
 .belt{position:relative;width:96cqmin;max-width:96cqw;aspect-ratio:2}
+.ceresin{position:absolute;left:80%;top:60%;width:19%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);z-index:3;cursor:pointer;box-shadow:inset -8px -8px 18px rgba(0,0,0,.35),0 0 0 3px rgba(255,210,63,.0);animation:bob 4s ease-in-out infinite;transition:box-shadow .2s}
+.ceresin:hover,.ceresin:focus-visible{box-shadow:inset -8px -8px 18px rgba(0,0,0,.35),0 0 0 4px var(--sun);outline:none}
+.ceresin .face{position:absolute;inset:0}
+.ceresin em{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font-style:normal;font-weight:700;font-size:clamp(13px,2.4cqmin,18px);white-space:nowrap;color:#fff;text-shadow:0 1px 3px #000}
 .rock{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle at 30% 35%,#7b6b5c 0 10%,transparent 11%),radial-gradient(circle at 65% 62%,#7b6b5c 0 14%,transparent 15%),radial-gradient(circle at 35% 30%,#c4b19b,#8f7b67 60%,#5e4f42);animation:float 5s ease-in-out infinite;display:block}
 .rock .face{z-index:2}
 .bounce{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
@@ -477,7 +481,9 @@ const B=[
   f:["A comet is a big, dirty snowball made of ice, rock and dust.","When it comes close to the Sun, it melts a little and grows a long, glowing tail. The tail always points away from the Sun!","Halley's Comet comes back every 76 years. Its next visit is in 2061!"],
   x:"A spaceship called Rosetta landed a little robot on a comet!"}
 ];
-const EARTH=3,COMETJ=15;
+const EARTH=3,COMETJ=15,BELT=5,CERES=6;
+// Ceres has no stop of its own on the trip: it is visited from inside the asteroid belt
+const nextStop=j=>j===BELT||j===CERES?7:j+1,prevStop=j=>j===CERES||j===7?BELT:j-1,stopNo=j=>j<=CERES?Math.min(j,BELT)+1:j,STOPS=B.length-1;
 // how many moons each planet and dwarf planet has (known so far)
 const MCOUNT={1:["Mercury has no moons.",'すいせいには つきが ないよ。'],2:["Venus has no moons.",'きんせいには つきが ないよ。'],3:["Earth has 1 moon: our Moon.",'ちきゅうには つきが 1こ あるよ。'],4:["Mars has 2 moons.",'かせいには つきが 2こ あるよ。'],6:["Ceres has no moons.",'ケレスには つきが ないよ。'],7:["Jupiter has more than 90 moons!",'もくせいには つきが 90こいじょう あるよ!'],8:["Saturn has more than 270 moons, the most of any planet!",'どせいには つきが 270こいじょう! わくせいで いちばん おおいんだ。'],9:["Uranus has about 30 moons.",'てんのうせいには つきが やく 30こ あるよ。'],10:["Neptune has 16 moons.",'かいおうせいには つきが 16こ あるよ。'],11:["Pluto has 5 moons.",'めいおうせいには つきが 5こ あるよ。'],12:["Haumea has 2 moons.",'ハウメアには つきが 2こ あるよ。'],13:["Makemake has 1 moon.",'マケマケには つきが 1こ あるよ。'],14:["Eris has 1 moon.",'エリスには つきが 1こ あるよ。']};
 const mCount=j=>MCOUNT[j]?MCOUNT[j][lang==='ja'?1:0]:'';
@@ -668,7 +674,7 @@ const visited=new Set();
 /* ---------- drawing ---------- */
 function bodyHTML(b){
   if(b.k==='comet')return `<div class="cometart"><i class="tail t1"></i><i class="tail t2"></i><span class="nuc">${FACE}</span></div>`;
-  if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}</div>`;
+  if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}<span class="ceresin" id="ceresIn" role="button" tabindex="0" aria-label="${L(CERES).n}" style="background:${B[CERES].bg}">${FACE}<em>${L(CERES).n}</em></span></div>`;
   const R=b.ring&&RG[b.ring];
   const ring=c=>R?`<div class="rings ${c}" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></div>`:'';
   return `<div class="body${b.glow?' glow':''}" style="--s:${b.s};--r:${b.r||1}">${ring('rb')}<div class="ball" style="background:${b.bg}">${b.extra||''}${FACE}</div>${ring('rf')}</div>`;
@@ -676,7 +682,35 @@ function bodyHTML(b){
 function drawStage(){
   const b=B[i];
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
-  $('tap').onclick=secret;
+  $('tap').onclick=e=>{if(e.target.closest('#ceresIn')){A();zoomFly(CERES,true)}else secret()};
+  const c=$('ceresIn');if(c)c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();zoomFly(CERES,true)}};
+}
+// zoom straight into Ceres from the belt (and back out again)
+function zoomFly(to,inward){
+  if(busy||to===i)return;
+  const c=$('ceresIn'),sr=stage.getBoundingClientRect();
+  let ox=50,oy=50;
+  if(c){const r=c.getBoundingClientRect();ox=(r.left+r.width/2-sr.left)/sr.width*100;oy=(r.top+r.height/2-sr.top)/sr.height*100}
+  busy=true;hush();whoosh();hideMoons();bubble.hidden=true;
+  scene.classList.add('fly');starTarget=reduce?0:inward?6:-6;
+  drawCard(to);drawButtons();
+  stage.style.transformOrigin=`${ox}% ${oy}%`;
+  stage.style.transition='transform .9s cubic-bezier(.55,0,.9,.45),opacity .9s';
+  stage.style.transform=inward?'scale(5)':'scale(.3)';stage.style.opacity=0;
+  setTimeout(()=>{
+    i=to;drawStage();drawMap();
+    let nx=50,ny=50;const c2=$('ceresIn');
+    if(c2){const r=c2.getBoundingClientRect(),s2=stage.getBoundingClientRect();nx=(r.left+r.width/2-s2.left)/s2.width*100;ny=(r.top+r.height/2-s2.top)/s2.height*100}
+    stage.style.transition='none';stage.style.transformOrigin=`${nx}% ${ny}%`;
+    stage.style.transform=inward?'scale(.25)':'scale(4)';void stage.offsetWidth;
+    stage.style.transition='transform 1s cubic-bezier(.1,.55,.45,1),opacity .6s';stage.style.transform='none';stage.style.opacity=1;
+  },950);
+  setTimeout(()=>{
+    scene.classList.remove('fly');stage.style.transformOrigin='';
+    starTarget=reduce?0:.3;busy=false;
+    visited.add(i);drawCard();drawMap();drawButtons();chime();
+    setTimeout(speakStop,450);
+  },2050);
 }
 function drawCard(flyingTo){
   const j=flyingTo??i,b=B[j],l=L(j);
@@ -685,7 +719,7 @@ function drawCard(flyingTo){
     const mo=MOONS[moonSel];
     $('card').style.setProperty('--k','#c9c4ff');$('card').classList.remove('flying');
     $('kind').textContent=tr('moonOf')(l.n);
-    $('stop').textContent=tr('stop').replace('{a}',j+1).replace('{b}',B.length);
+    $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
     $('name').textContent=mName(moonSel);$('kj').textContent=lang==='ja'?mo.ja.kj:'';$('sym').textContent=moonSel==='moon'?'\u263E':'';
     $('facts').innerHTML=(lang==='ja'?mo.ja.f:mo.f).map(t=>`<li>${t}</li>`).join('');
     $('media').innerHTML=mo.media.map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
@@ -696,7 +730,7 @@ function drawCard(flyingTo){
   $('card').style.setProperty('--k',K[b.k][2]);
   $('card').classList.toggle('flying',flyingTo!=null);
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
-  $('stop').textContent=tr('stop').replace('{a}',j+1).replace('{b}',B.length);
+  $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
   $('name').textContent=l.n;
   $('mcount').hidden=!MCOUNT[j];$('mcountT').textContent=mCount(j);moonBtn(j,flyingTo!=null);
   $('kj').textContent=lang==='ja'?JA[j].kj:'';$('sym').textContent=SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
@@ -793,7 +827,11 @@ function showLB(m,cap){
 }
 function closeLB(){$('lb').hidden=true;$('lbm').innerHTML='';hush()}
 function drawMap(){
-  $('map').innerHTML=B.map((b,j)=>`<button class="dot${visited.has(j)?' seen':''}${j===i?' cur':''}" data-j="${j}" aria-label="${L(j).n}" title="${L(j).n}"><i style="background:${b.mini||b.bg}"></i></button>`).join('');
+  $('map').innerHTML=B.map((b,j)=>{
+    if(j===CERES)return '';
+    const both=j===BELT,nm=both?`${L(BELT).n} / ${L(CERES).n}`:L(j).n,cur=j===i||(both&&i===CERES),seen=visited.has(j)||(both&&visited.has(CERES));
+    return `<button class="dot${seen?' seen':''}${cur?' cur':''}" data-j="${j}" aria-label="${nm}" title="${nm}"><i style="background:${b.mini||b.bg}"></i></button>`;
+  }).join('');
   const cur=$('map').querySelector('.cur');
   if(cur)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
 }
@@ -939,7 +977,8 @@ function stopParts(j){
   const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
   const intro=b.k==='comet'?(ja?'これは ほうきぼし だよ!':"This is a comet!"):belt?(ja?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`This is the asteroid belt! It's ${K.belt[1]}.`):(ja?`これは ${l.n} だよ! ${l.kind} だよ。`:`This is ${l.say}! It's ${K[b.k][1]}.`);
   const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${(b.moons.length||MTOT[j])>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
-  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap];
+  const cer=j===BELT?[ja?'まるい ほしが みえるかな? あれは わいわくせいの ケレス。さわると とんで いけるよ!':"See the round one? That's Ceres, a dwarf planet. Tap it to fly there!"]:[];
+  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap,...cer];
 }
 const mName=id=>lang==='ja'?MOONS[id].ja.n:MOONS[id].n;
 function moonParts(id){
@@ -1079,7 +1118,7 @@ function fly(to){
 function go(){
   if(!started||busy)return;
   if(i===B.length-1)return finish();
-  fly(i+1);
+  fly(nextStop(i));
 }
 function finish(){
   hush();
@@ -1111,7 +1150,7 @@ function applyLang(){
   const t=T[lang];
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
-  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t[e.dataset.th].replace('{n}',B.length));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t[e.dataset.th].replace('{n}',STOPS));
   document.querySelectorAll('.lg').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('lang').textContent=t.langBtn;$('lang').setAttribute('aria-label',t.langLabel);$('lang').title=t.langLabel;
   $('fastT').textContent=t[fast===1?'fast':'slow'];
@@ -1128,7 +1167,8 @@ function setLang(l){
 }
 
 $('go').onclick=go;
-$('back').onclick=()=>{if(started)fly(i-1)};
+$('back').onclick=()=>{if(started)goBack()};
+function goBack(){if(i===CERES)zoomFly(BELT,false);else fly(prevStop(i))}
 $('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy){if(moonSel)speakMoon();else speakStop()}};
 $('toPlanet').onclick=()=>{moonSel=null;rocketHome();drawCard();speakStop()};
 $('mute').onclick=()=>setMute(!muted);
@@ -1141,7 +1181,7 @@ $('lbx').onclick=closeLB;
 $('vnx').onclick=()=>{vnClosed=true;voiceNote()};
 $('lb').onclick=e=>{if(e.target.id==='lb')closeLB()};
 addEventListener('pointerdown',()=>{if(started&&musicOn&&!MUS.timer)musicStart()});
-$('map').onclick=e=>{const d=e.target.closest('.dot');if(d&&started)fly(+d.dataset.j)};
+$('map').onclick=e=>{const d=e.target.closest('.dot');if(d&&started){const j=+d.dataset.j;if(j===BELT&&i===CERES)zoomFly(BELT,false);else fly(j)}};
 /* Dock-style magnifier on the bottom row (mouse only) with a name label */
 (function(){
   const map=$('map'),tip=document.createElement('div');tip.className='dtip';tip.hidden=true;document.body.append(tip);
@@ -1180,7 +1220,7 @@ addEventListener('keydown',e=>{
   if(galOn){if(e.key==='Escape'){if(galMode!=='gal')galZoom('out');else closeGal()}return}
   if(sysOn){if(e.key==='Escape')closeSys(i);return}
   if(e.key==='ArrowRight')go();
-  else if(e.key==='ArrowLeft'&&started)fly(i-1);
+  else if(e.key==='ArrowLeft'&&started)goBack();
 });
 
 /* ---------- stars ---------- */
