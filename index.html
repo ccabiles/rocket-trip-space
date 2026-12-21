@@ -176,6 +176,15 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .globe.sun::after{background:radial-gradient(circle at 50% 50%,transparent 60%,rgba(120,30,0,.55) 100%)}
 .lbm{width:min(74vmin,480px);aspect-ratio:1;border-radius:24px;overflow:hidden;position:relative;background:#000}
 .lbm .globe{inset:7%}
+#lb .in:has(.wide){width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center}
+.lbm.wide{width:min(94vw,1100px);max-width:100%;aspect-ratio:auto;height:min(56vh,460px)}
+.pano{position:absolute;inset:0;background-size:auto 100%;background-repeat:no-repeat;cursor:grab;touch-action:none}.pano.wrap{background-repeat:repeat-x}.pano.grab,#lbm canvas.globe3d.grab{cursor:grabbing}
+#lbm canvas.globe3d{cursor:grab;touch-action:none}
+.draghint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(20,16,60,.78);color:#fff;font-weight:800;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s;animation:hintbob 1.6s ease-in-out infinite}.draghint.gone{opacity:0}
+@keyframes hintbob{50%{transform:translateX(calc(-50% + 10px))}}
+.panothumb{object-fit:cover!important;object-position:30% 50%}
+.spotpics{display:flex;gap:8px;justify-content:center}.spotpics.n2 .spotpic{width:min(150px,46%);margin:8px 0 2px}
+.spotpic video{width:100%;height:100%;object-fit:cover;display:block}
 #lbc{max-width:520px}
 #lbk{font-size:13px;opacity:.75;max-width:520px;line-height:1.4}
 #lbk a{color:var(--teal)}
@@ -323,6 +332,26 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 @keyframes flick{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06,1.1)}}
 .trip{position:absolute;left:8px;top:6px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(42,22,80,.82);border:2px solid #4b3a8f;border-radius:999px;padding:4px 12px;font-size:15px;color:#fff}.trip b{color:var(--sun)}.trip i{font-style:normal;opacity:.9}.trip b::after{content:'·';margin-left:6px;color:#9d93c9}
 .tripbox{display:grid;gap:8px;font-size:18px;text-align:left}.tripbox .pill{justify-self:center;margin-top:4px;background:#3d2e85;color:#fff}
+@media(max-width:759px){.bubble{position:fixed;top:72px;z-index:30;max-height:calc(100vh - 170px);overflow:auto}}
+.logov{place-items:start center;overflow:auto;padding:16px}
+.logbox{width:min(760px,100%);background:var(--card);border-radius:28px;padding:18px 20px 22px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.25);margin:auto 0}
+.logbox h2{margin:0 0 6px;font-size:clamp(26px,4vw,34px);text-align:center}
+.logbox h3{margin:18px 0 8px;font-size:20px;color:var(--sun)}.logbox h3 small,.logbox h4 small{opacity:.7;font-size:.8em;margin-left:6px}
+.logbox h4{margin:10px 0 6px;font-size:16px;color:#c9b8ff}
+.logstats{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:18px;font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.badge{display:grid;justify-items:center;gap:3px;padding:10px 6px;border-radius:18px;background:rgba(255,255,255,.06);color:#fff;border:2px solid transparent;text-align:center}
+.badge .bic{font-size:34px;line-height:1.1;filter:grayscale(1) opacity(.55)}.badge b{font-size:13px;line-height:1.2}.badge small{font-size:12px;opacity:.75}
+.badge.got{background:linear-gradient(160deg,#5b3fd1,#2c1d70);border-color:var(--sun);box-shadow:0 0 14px rgba(255,209,102,.35)}.badge.got .bic{filter:none}.badge.got small{color:var(--sun);opacity:1;font-weight:800}
+.litems{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.litem{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-size:15px;text-align:left;opacity:.6}
+.litem i{flex:none;width:26px;height:26px;border-radius:50%;filter:grayscale(1)}.litem span{flex:1}.litem em{font-style:normal;color:#4ee0b8;font-weight:900;font-size:18px}
+.litem.seen{opacity:1;background:rgba(78,224,184,.12)}.litem.seen i{filter:none}
+.logbox .row{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.btoast{position:fixed;left:50%;top:16px;z-index:60;display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,#ffd166,#ff9f43);color:#2a1350;padding:10px 20px 10px 12px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translate(-50%,-150%);transition:transform .5s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.btoast.show{transform:translate(-50%,0)}.btoast .bic{font-size:36px;animation:spinb 1.2s ease-out}.btoast small{display:block;font-weight:800;font-size:13px}.btoast b{font-size:19px}
+@keyframes spinb{from{transform:rotate(-360deg) scale(.2)}to{transform:none}}
+.minislot{flex-basis:100%;height:42px;margin-top:-2px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -485,6 +514,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   </div>
 </div>
 
+<div class="ov logov" id="log" hidden><div class="logbox" id="logbox"></div></div>
 <div class="ov" id="lb" hidden>
   <div class="in">
     <div class="lbm" id="lbm"></div>
@@ -586,9 +616,11 @@ const JA=[
 const SRC={sdo:['the SDO space telescope','たいようを みはる うちゅうぼうえんきょう'],messenger:['the MESSENGER spaceship','うちゅうせん メッセンジャー'],mariner:['the Mariner 10 spaceship','うちゅうせん マリナー10ごう'],apollo:['the Apollo 17 astronauts','アポロ17ごうの うちゅうひこうし'],scope:['a telescope here on Earth','ちきゅうの ぼうえんきょう'],rosetta:['the Rosetta spaceship','うちゅうせん ロゼッタ'],dawn:['the Dawn spaceship','うちゅうせん ドーン'],hubble:['the Hubble Space Telescope','ハッブル うちゅうぼうえんきょう'],cassini:['the Cassini spaceship','うちゅうせん カッシーニ'],voyager:['the Voyager 2 spaceship','うちゅうせん ボイジャー2ごう'],nh:['the New Horizons spaceship','うちゅうせん ニューホライズンズ']};
 const ph=(k,s,x)=>Object.assign({t:'photo',f:k+'.webp',c:'photo-'+k,s},x);
 const sp=k=>({t:'spin',f:'tex-'+k+'.jpg',c:'tex-'+k});
+const vid=(k,s,n)=>({t:'video',f:k+'.mp4',p:k+'-poster.jpg',c:'vid-'+k,s,of:n});
+const pano=(k,s,n,wrap)=>({t:'pano',f:'pano-'+k+'.webp',c:'pano-'+k,s,of:n,wrap});
 const MEDIA=[
  [ph('sun','sdo'),sp('sun')],[ph('mercury','messenger'),sp('mercury')],[ph('venus','mariner'),sp('venus')],[ph('earth','apollo'),sp('earth')],
- [ph('mars','rosetta'),sp('mars')],[ph('belt','dawn',{of:['Vesta, a big asteroid','おおきな しょうわくせい ベスタ']})],[ph('ceres','dawn')],
+ [ph('mars','rosetta'),sp('mars'),pano('mars','perseverance',['Mars','かせい'],1)],[ph('belt','dawn',{of:['Vesta, a big asteroid','おおきな しょうわくせい ベスタ']})],[ph('ceres','dawn')],
  [ph('jupiter','hubble'),sp('jupiter')],[ph('saturn','cassini'),sp('saturn')],[ph('uranus','voyager'),sp('uranus')],[ph('neptune','voyager'),sp('neptune')],
  [ph('pluto','nh')],[{t:'anim',f:'haumea.mp4',c:'orig-haumea'}],[{t:'art',f:'makemake.webp',c:'photo-makemake'}],[ph('eris','hubble',{fuzzy:1})],
  [ph('comet67p','rosetta',{of:['Comet 67P','ほうきぼし 67P']}),ph('halebopp','scope',{of:['Comet Hale-Bopp','ヘール・ボップ すいせい']})]
@@ -597,8 +629,11 @@ const CREDITS={"photo-urings": {"a": "NASA/JPL (Voyager 2), cropped", "l": "Publ
 Object.assign(SRC,{mgs:['the Mars Global Surveyor spaceship','うちゅうせん マーズ・グローバル・サーベイヤー'],galileo:['the Galileo spaceship','うちゅうせん ガリレオ'],juno:['the Juno spaceship','うちゅうせん ジュノー']});
 const mph=(k,s,n)=>({t:'photo',f:k+'.webp',c:'photo-'+k,s,of:n});
 Object.assign(SRC,{eso:['a camera at a big observatory in Chile','チリの てんもんだいの カメラ'],eht:['the Event Horizon Telescope, a team of telescopes all over the Earth','せかいじゅうの ぼうえんきょうの チーム']});
+Object.assign(CREDITS,{"vid-grsv":{"a":"NASA's Goddard Space Flight Center (Juno images), clip","l":"Public domain (NASA)","u":"https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot"},"vid-flare":{"a":"NASA/SDO, clip","l":"Public domain (NASA)","u":"https://images.nasa.gov/details/GSFC_20140709_SDO_m11605_Firework_Flare"},"pano-mars":{"a":"NASA/JPL-Caltech (Perseverance Navcams), cropped","l":"Public domain (NASA)","u":"https://images.nasa.gov/details/PIA24422"},"pano-moon":{"a":"NASA (Apollo 17, frames AS17-136-20745 to 20759)","l":"Public domain (NASA)","u":"https://images.nasa.gov/details/jsc2004e52776"}});
+Object.assign(SRC,{apollo17:['the Apollo 17 astronauts','アポロ17ごうの うちゅうひこうし'],perseverance:['the Perseverance rover','たんさしゃ パーサヴィアランス']});
 const GMEDIA={
- grs:[mph('grs','juno',['the Great Red Spot, up close','だいせきはん、ちかくで'])],
+ grs:[mph('grs','juno',['the Great Red Spot, up close','だいせきはん、ちかくで']),vid('grsv','juno',['the Great Red Spot','だいせきはん'])],
+ flare:[vid('flare','sdo',['a solar flare','たいようフレア'])],
  gal:[mph('milkyway','eso',['the Milky Way, seen from Earth','ちきゅうから みた あまのがわ'])],
  bh:[mph('sgra','eht',['the black hole in the middle of the Milky Way','あまのがわ ぎんがの まんなかの ブラックホール'])],
  ac:[mph('alphacen','scope',['Alpha Centauri and its neighbors in the sky','ケンタウルスざ アルファせいと まわりの ほし']),mph('proxima','hubble',['Proxima Centauri','プロキシマ・ケンタウリ'])],
@@ -614,7 +649,7 @@ const MOONS={
  moon:{p:3,n:'Moon',sz:.3,dot:'#dcd8cf',bg:[crater(32,30,10,'#b5b0a7'),crater(62,58,13,'#b5b0a7'),crater(40,74,7,'#bcb7ae'),crater(72,30,6,'#bcb7ae'),'#dedad2'].join(','),
   f:["The Moon is Earth's best buddy. It goes around and around our planet.","Astronauts have walked on the Moon and bounced around in their space suits!","There's no wind on the Moon, so their footprints are still there."],
   ja:{n:'つき',kj:'月',f:['つきは ちきゅうの なかよし。ちきゅうの まわりを ぐるぐる まわって いるよ。','うちゅうひこうしは つきを あるいて、ぴょんぴょん はねたんだ!','つきには かぜが ないから、あしあとが いまも のこって いるよ。']},
-  media:[mph('moon','scope',['the Moon','つき']),{t:'spin',f:'tex-moon.jpg',c:'tex-moon',of:['the Moon','つき']}]},
+  media:[pano('moon','apollo17',['the Moon','つき']),mph('moon','scope',['the Moon','つき']),{t:'spin',f:'tex-moon.jpg',c:'tex-moon',of:['the Moon','つき']}]},
  io:{p:7,n:'Io',sz:.16,dot:'#f1d25a',bg:[crater(30,35,8,'#c96a2b'),crater(62,55,10,'#f3eeb0'),crater(45,72,6,'#b85020'),crater(70,30,5,'#7a3d1a'),'radial-gradient(circle at 40% 35%,#fff7a8,#f1d25a 55%,#d99a3a)'].join(','),
   f:["Io has more volcanoes than anywhere else in the solar system!","Its volcanoes shoot fountains of lava high up toward space.","It's yellow and orange with spots, a bit like a pizza!"],
   ja:{n:'イオ',kj:'',f:['イオは たいようけいで いちばん かざんが おおい ところ なんだ!','かざんから ようがんが うちゅうに むかって ふきだすよ。','きいろと オレンジいろの もようで、ピザみたい だね!']},
@@ -675,9 +710,9 @@ B[12].moons=[];B[13].moons=[];B[14].moons=[];   // Haumea, Makemake, Eris: moons
 B[3].moons=['moon'];B[4].moons=['phobos','deimos'];B[7].moons=['io','europa','ganymede','callisto'];B[8].moons=['enceladus','titan'];B[9].moons=['miranda','titania','oberon'];B[10].moons=['triton'];B[11].moons=['charon'];
 const T={
  en:{h1a:'Rocket Trip Through ',h1b:'Space',zoom:'Zoom out',tap:'Tap me!',hear:'Hear it again',back:'Back',go:'Go!',sys:'Our Solar System',fast:'Faster!',slow:'Slower',sysBack:'Back to rocket',sysHint:'Tap a planet to fly there!',startH:'Ready, astronaut?',startP:"Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!",blast:'Blast<br>off!',endH:'You did it!',endP:'You flew through the whole solar system and visited all <b>{n}</b> stops. Super astronaut!',home:'Fly home to Earth',again:'Start over',close:'Close',flying:'Flying to...',stop:'Stop {a} of {b}',secret:'Secret!',photo:'Real photo',spin:'Spinning',art:'Drawing',anim:'Drawing',cd:['3','2','1'],blastW:'Blast off!',endTalk:'You did it! You flew through the whole solar system. You are a super astronaut!',sysTalk:'Wow! This is our whole solar system. All the planets go around and around the Sun. Tap one to fly there!',hello:"Let's go on a rocket trip!",langBtn:'あ',langLabel:'日本語にする',
-  capPhoto:(n,s)=>`A real photo of ${n}, taken by ${s}!`,fuzzy:" It's so far away that it looks fuzzy!",capArt:n=>`This is a drawing of ${n}. It's so far away that no spaceship has visited it yet!`,capSpin:n=>`This is ${n} spinning around. It's made from real maps of ${n}.`},
+  capPhoto:(n,s)=>`A real photo of ${n}, taken by ${s}!`,fuzzy:" It's so far away that it looks fuzzy!",capArt:n=>`This is a drawing of ${n}. It's so far away that no spaceship has visited it yet!`,capSpin:n=>`This is ${n} spinning around. It's made from real maps of ${n}. Drag it to spin it yourself!`,video:'Real video',pano:'Look around',capVideo:(n,s)=>`A real video of ${n}, made by ${s}!`,capPano:(n,s)=>`You're standing on ${n}! This is a real photo taken by ${s}. Drag to look around!`,dragHint:'Drag to look around'},
  ja:{h1a:'ロケットで ',h1b:'うちゅう たんけん',zoom:'ズームアウト',tap:'さわってね!',hear:'もういちど きく',back:'もどる',go:'いこう!',sys:'たいようけい',fast:'はやく!',slow:'ゆっくり',sysBack:'ロケットに もどる',sysHint:'わくせいを さわると とんでいけるよ!',startH:'じゅんびは いい?',startP:'ロケットで たいよう、ぜんぶの わくせい、しょうわくせいたい、わいわくせいへ いこう!',blast:'はっしゃ!',endH:'やったね!',endP:'たいようけいを ぜんぶ まわって、<b>{n}</b>かしょ ぜんぶに いったよ! すごい うちゅうひこうし!',home:'ちきゅうに かえろう',again:'さいしょから',close:'とじる',flying:'とんでいるよ…',stop:'{a} / {b}',secret:'ひみつ!',photo:'ほんもの',spin:'くるくる',art:'え',anim:'え',cd:['さん','に','いち'],blastW:'はっしゃ!',endTalk:'やったね! たいようけいを ぜんぶ まわったよ。きみは すごい うちゅうひこうし だよ!',sysTalk:'わあ! これが たいようけい だよ。わくせいは みんな、たいようの まわりを ぐるぐる まわって いるよ。わくせいを さわって とんでいこう!',hello:'ロケットで うちゅう たんけんに いこう!',langBtn:'A',langLabel:'Switch to English',
-  capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。`}
+  capPhoto:(n,s)=>`${s}が とった、${n}の ほんものの しゃしん だよ!`,fuzzy:' とおすぎて ぼやけて みえるね!',capArt:n=>`${n}の え だよ。とても とおくて、まだ うちゅうせんが いったことが ないんだ!`,capSpin:n=>`ほんものの ちずで つくった、くるくる まわる ${n} だよ。ゆびで うごかして まわしてみてね!`,video:'ほんものの どうが',pano:'みまわす',capVideo:(n,s)=>`${s}が とった、${n}の ほんものの どうが だよ!`,capPano:(n,s)=>`${n}に たっているよ! ${s}が とった ほんものの しゃしん だよ。ゆびで うごかして みまわしてね!`,dragHint:'ゆびで うごかしてね'}
 };
 let lang='en',kanjiOnly=false;
 Object.assign(T.en,{toUni:'Zoom out more',toGal:'Back to the Milky Way',again2:'Again',
@@ -698,7 +733,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{tripT:'Your trip',tripPlaces:(a,b)=>`Places visited: ${a} of ${b}`,tripKm:k=>`Distance flown: ${k}`,tripNew:'Start a new trip',tripAll:"Wow! You've visited every single place on the trip. You're a super space explorer!",tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{tripT:'Your trip',tripPlaces:(a,b)=>`Places visited: ${a} of ${b}`,tripKm:k=>`Distance flown: ${k}`,tripNew:'Start a new trip',tripAll:"Wow! You've visited every single place on the trip. You're a super space explorer!",newBadge:'New badge!',badgeGot:n=>`You earned a new badge: ${n}!`,badgeHave:'You have this badge. Great job!',badgesH:'Badges',placesH:'Places',gStar:'Star',gRocky:'Rocky planets',gGiant:'Giant planets',gDwarf:'Dwarf planets',gMoons:'Moons',gOther:'Asteroid belt and comet',tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -717,7 +752,7 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{tripT:'たびの きろく',tripPlaces:(a,b)=>`いった ところ: ${b}かしょの うち ${a}かしょ`,tripKm:k=>`とんだ きょり: ${k}`,tripNew:'あたらしい たびを はじめる',tripAll:'すごい! ぜんぶの ところに いったよ。きみは うちゅうたんけんの ヒーロー だ!',tripSay:'これまでの たびの きろく だよ!',tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
+Object.assign(T.ja,{tripT:'たびの きろく',tripPlaces:(a,b)=>`いった ところ: ${b}かしょの うち ${a}かしょ`,tripKm:k=>`とんだ きょり: ${k}`,tripNew:'あたらしい たびを はじめる',tripAll:'すごい! ぜんぶの ところに いったよ。きみは うちゅうたんけんの ヒーロー だ!',newBadge:'あたらしい バッジ!',badgeGot:n=>`あたらしい バッジを もらったよ: ${n}!`,badgeHave:'この バッジは もう もっているよ。すごいね!',badgesH:'バッジ',placesH:'いった ところ',gStar:'こうせい',gRocky:'いわの わくせい',gGiant:'おおきな わくせい',gDwarf:'わいわくせい',gMoons:'つき',gOther:'しょうわくせいたいと ほうきぼし',tripSay:'これまでの たびの きろく だよ!',tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
 const KJL={sunHere:'太陽系',armPer:'ペルセウス腕',armSC:'たて・ケンタウルス腕',armOri:'オリオン腕',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It has a long bar of stars in the middle, and two giant swirly arms.','It has more than 100 billion stars. The Sun is just one of them!','We live in a small arm called the Orion Arm, about halfway out from the middle. That yellow dot is us!']},
@@ -768,11 +803,12 @@ const visited=new Set();
 // average distance from the Sun in AU (comet: Halley's Comet's average distance); moons: distance from their planet in km
 const TRIP_AU=[0,.39,.72,1,1.52,2.7,2.77,5.2,9.58,19.2,30.05,39.5,43.1,45.8,67.7,17.8];
 const MOON_KM={moon:384400,phobos:9376,deimos:23463,io:421700,europa:671000,ganymede:1070400,callisto:1882700,titan:1221870,enceladus:238020,miranda:129900,titania:436300,oberon:583500,triton:354760,charon:19591};
-let TRIP={seen:[],km:0,at:3,moon:null,done:0};
+let TRIP={seen:[],km:0,at:3,moon:null,done:0,bd:[]};
 try{const t=JSON.parse(localStorage.getItem('rts-trip')||'null');if(t&&Array.isArray(t.seen))TRIP=Object.assign(TRIP,t)}catch(e){}
+if(!Array.isArray(TRIP.bd))TRIP.bd=[];
 const tripTotal=()=>B.length+Object.keys(MOON_KM).length;
-function tripSave(){try{localStorage.setItem('rts-trip',JSON.stringify(TRIP))}catch(e){}drawTrip()}
-function tripSee(key){if(!TRIP.seen.includes(key)){TRIP.seen.push(key);if(TRIP.seen.length===tripTotal()&&!TRIP.done){TRIP.done=1;setTimeout(()=>{if(!busy)talk([tr('tripAll')])},4200)}}}
+function tripSave(){badgeCheck();try{localStorage.setItem('rts-trip',JSON.stringify(TRIP))}catch(e){}drawTrip()}
+function tripSee(key){if(!TRIP.seen.includes(key))TRIP.seen.push(key)}
 function tripArrive(j){
   if(TRIP.moon){TRIP.km+=MOON_KM[TRIP.moon];TRIP.moon=null}
   TRIP.km+=Math.abs(TRIP_AU[j]-TRIP_AU[TRIP.at])*149.6e6;TRIP.at=j;tripSee('s'+j);tripSave();
@@ -784,12 +820,64 @@ function fmtKm(km){
   if(km>=1e9)return (km/1e9).toFixed(1).replace(/\.0$/,'')+' billion km';if(km>=1e6)return (km/1e6).toFixed(1).replace(/\.0$/,'')+' million km';return km.toLocaleString('en-US')+' km';
 }
 function drawTrip(){const b=$('trip');if(!b)return;b.querySelector('b').textContent=`${TRIP.seen.length}/${tripTotal()}`;b.querySelector('i').textContent=fmtKm(TRIP.km);b.title=tr('tripT')}
+/* achievement badges */
+const MOON_IDS=Object.keys(MOON_KM);
+const BADGES=[
+ {id:'sun',ic:'☀️',need:['s0']},
+ {id:'rocky',ic:'🪨',need:['s1','s2','s3','s4']},
+ {id:'giants',ic:'🪐',need:['s7','s8','s9','s10']},
+ {id:'dwarfs',ic:'🌑',need:['s6','s11','s12','s13','s14']},
+ {id:'big4',ic:'🌕',need:['mio','meuropa','mganymede','mcallisto']},
+ {id:'moons',ic:'🌙',need:MOON_IDS.map(m=>'m'+m)},
+ {id:'comet',ic:'☄️',need:['s15']},
+ {id:'billion',ic:'🚀',km:1e9},
+ {id:'all',ic:'🏆',all:1}
+];
+const BT={
+ en:{sun:['Sun Visitor','Visit the Sun'],rocky:['Rocky Planets','Visit Mercury, Venus, Earth and Mars'],giants:['Giant Planets','Visit Jupiter, Saturn, Uranus and Neptune'],dwarfs:['Dwarf Planets','Visit Ceres, Pluto, Haumea, Makemake and Eris'],big4:["Jupiter's Big Four",'Visit Io, Europa, Ganymede and Callisto'],moons:['Moon Hopper','Visit all 14 moons'],comet:['Comet Chaser','Visit the comet'],billion:['Billion-km Flyer','Fly 1 billion kilometers'],all:['Grand Tour','Visit every single place']},
+ ja:{sun:['たいようの おきゃくさん','たいようへ いこう'],rocky:['いわの わくせい','すいせい・きんせい・ちきゅう・かせいへ いこう'],giants:['おおきな わくせい','もくせい・どせい・てんのうせい・かいおうせいへ いこう'],dwarfs:['わいわくせい','ケレス・めいおうせい・ハウメア・マケマケ・エリスへ いこう'],big4:['もくせいの 4つの つき','イオ・エウロパ・ガニメデ・カリストへ いこう'],moons:['つき めぐり','14こ ぜんぶの つきへ いこう'],comet:['ほうきぼしを おいかけろ','ほうきぼしへ いこう'],billion:['10おく キロ ひこう','10おく キロ とぼう'],all:['ぜんぶ まわった!','ぜんぶの ところへ いこう']}
+};
+const bName=id=>BT[lang==='ja'?'ja':'en'][id][0],bDesc=id=>BT[lang==='ja'?'ja':'en'][id][1];
+function badgeProg(b){if(b.all)return [TRIP.seen.length,tripTotal()];if(b.km)return [Math.min(b.km,TRIP.km),b.km];return [b.need.filter(k=>TRIP.seen.includes(k)).length,b.need.length]}
+let badgeQ=[];
+function badgeCheck(){BADGES.forEach(b=>{const [a,n]=badgeProg(b);if(a>=n&&!TRIP.bd.includes(b.id)){TRIP.bd.push(b.id);badgeQ.push(b.id);badgeToast(b)}})}
+function badgeLines(){const q=badgeQ.splice(0);return q.map(id=>id==='all'?tr('tripAll'):tr('badgeGot')(bName(id)))}
+function badgeToast(b){
+  let t=$('btoast');if(!t){t=document.createElement('div');t.id='btoast';t.className='btoast';document.body.append(t)}
+  t.innerHTML=`<span class="bic">${b.ic}</span><span><small>${tr('newBadge')}</small><b>${bName(b.id)}</b></span>`;
+  t.classList.remove('show');void t.offsetWidth;t.classList.add('show');
+  setTimeout(()=>{tone(523,523,.18,'triangle',.12);tone(659,659,.18,'triangle',.12,.15);tone(784,784,.18,'triangle',.12,.3);tone(1047,1047,.5,'triangle',.14,.45)},900);
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),5200);
+}
+const LOG_GROUPS=[['gStar',['s0']],['gRocky',['s1','s2','s3','s4']],['gGiant',['s7','s8','s9','s10']],['gDwarf',['s6','s11','s12','s13','s14']],['gMoons',MOON_IDS.map(m=>'m'+m)],['gOther',['s5','s15']]];
+function logItem(k){
+  const seen=TRIP.seen.includes(k);let nm,bg;
+  if(k[0]==='s'){const j=+k.slice(1);nm=L(j).n;bg=B[j].mini||B[j].bg}else{const id=k.slice(1);nm=mName(id);bg=MOONS[id].dot}
+  return `<button class="litem${seen?' seen':''}" data-k="${k}"><i style="background:${bg}"></i><span>${nm}</span><em>${seen?'✓':''}</em></button>`;
+}
+function drawLog(){
+  const box=$('logbox');
+  box.innerHTML=`<h2>${tr('tripT')}</h2>
+  <div class="logstats"><span>🪐 ${tr('tripPlaces')(TRIP.seen.length,tripTotal())}</span><span>🚀 ${tr('tripKm')(fmtKm(TRIP.km))}</span></div>
+  <h3>${tr('badgesH')} <small>${TRIP.bd.length}/${BADGES.length}</small></h3>
+  <div class="badges">${BADGES.map(b=>{const got=TRIP.bd.includes(b.id),[a,n]=badgeProg(b);return `<button class="badge${got?' got':''}" data-b="${b.id}"><span class="bic">${got?b.ic:'🔒'}</span><b>${bName(b.id)}</b><small>${got?'✓':b.km?fmtKm(a)+' / '+fmtKm(n):a+' / '+n}</small></button>`}).join('')}</div>
+  <h3>${tr('placesH')}</h3>
+  ${LOG_GROUPS.map(([g,ks])=>`<div class="lgroup"><h4>${tr(g)} <small>${ks.filter(k=>TRIP.seen.includes(k)).length}/${ks.length}</small></h4><div class="litems">${ks.map(logItem).join('')}</div></div>`).join('')}
+  <div class="row"><button class="big back" id="logNew">${tr('tripNew')}</button><button class="big go" id="logX">${tr('close')}</button></div>`;
+}
 function showTrip(){
-  A();if(busy)return;
-  bubble.innerHTML=`<b>${tr('tripT')}</b><div class="tripbox"><div>🪐 ${tr('tripPlaces')(TRIP.seen.length,tripTotal())}</div><div>🚀 ${tr('tripKm')(fmtKm(TRIP.km))}</div><button class="pill" id="tripNew">${tr('tripNew')}</button></div>`;
-  bubble.hidden=false;clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,12000);hl(-1);
-  talk(lang==='ja'?[tr('tripSay')]:[`You've visited ${TRIP.seen.length} of ${tripTotal()} places, and flown ${fmtKm(TRIP.km).replace(' km',' kilometers')}!`]);
-  $('tripNew').onclick=e=>{e.stopPropagation();A();TRIP={seen:['s'+i],km:0,at:i,moon:null,done:0};tripSave();bubble.hidden=true;chime()};
+  A();if(busy)return;bubble.hidden=true;
+  drawLog();$('log').hidden=false;$('log').scrollTop=0;
+  talk(lang==='ja'?[tr('tripSay')]:[`You've visited ${TRIP.seen.length} of ${tripTotal()} places, and flown ${fmtKm(TRIP.km).replace(' km',' kilometers')}! You have ${TRIP.bd.length} ${TRIP.bd.length===1?'badge':'badges'}.`]);
+}
+function closeLog(){$('log').hidden=true;hush()}
+async function logGo(k){
+  closeLog();if(busy||moonView||k==='s'+i)return;
+  if(k[0]==='s'){fly(+k.slice(1));return}
+  const id=k.slice(1),p=MOONS[id].p;
+  if(i!==p){await fly(p);await new Promise(r=>setTimeout(r,400))}
+  if(!moonOn)showMoons();
+  setTimeout(()=>{if(!busy&&!moonView)pickMoon(id)},700);
 }
 
 /* ---------- drawing ---------- */
@@ -916,6 +1004,8 @@ function drawCardNow(flyingTo){
 function mediaHTML(m){
   if(m.t==='spin')return `<canvas class="globe3d" data-tex="${m.f}"></canvas>`;
   if(m.t==='anim')return `<video src="img/${m.f}" autoplay muted loop playsinline></video>`;
+  if(m.t==='video')return `<video src="img/${m.f}" poster="img/${m.p}" autoplay muted loop playsinline preload="metadata"></video>`;
+  if(m.t==='pano')return `<img class="panothumb" src="img/${m.f}" alt="" loading="lazy">`;
   return `<img src="img/${m.f}" alt="" loading="lazy" onerror="const t=this.closest('.tile');if(t)t.hidden=true">`;
 }
 /* real 3D spinning globes, drawn pixel by pixel from flat surface maps */
@@ -976,7 +1066,7 @@ function paintGlobe(cv,f,now,n){
   {
     const t=texData(f);if(!t)return false;
     const g=globePrep(cv,f,n),d=g.img.data,td=t.d,spd=cv.dataset.spd!=null?+cv.dataset.spd:(GLOBE[f]||[0,1])[1],rg=g.rg;
-    const off=reduce?0:(now/1000)*spd*1024/22;
+    const off=(reduce?0:(now/1000)*spd*1024/22)-(cv._drag||0);
     for(let k=0;k<g.idx.length;k++){
       const o=g.idx[k],s=g.sh[k],a=rg[k*4+3];
       let r=0,gg=0,b=0,al=0;
@@ -992,20 +1082,48 @@ requestAnimationFrame(globeFrame);
 function capOf(j,m){
   const nm=m.of?m.of[lang==='ja'?1:0]:L(j).n;
   if(m.t==='map')return tr('capMap')(nm);
+  if(m.t==='video')return tr('capVideo')(nm,SRC[m.s][lang==='ja'?1:0]);
+  if(m.t==='pano')return tr('capPano')(nm,SRC[m.s][lang==='ja'?1:0]);
   return m.t==='spin'?tr('capSpin')(nm):m.t==='photo'?tr('capPhoto')(nm,SRC[m.s][lang==='ja'?1:0])+(m.fuzzy?tr('fuzzy'):''):tr('capArt')(nm);
 }
 function openLB(j,n){
   const m=(moonSel?MOONS[moonSel].media:MEDIA[j])[n];if(!m)return;showLB(m,capOf(j,m));
 }
 function showLB(m,cap){
-  $('lbm').innerHTML=mediaHTML(m);
+  $('lbm').classList.toggle('wide',m.t==='pano');
+  $('lbm').innerHTML=m.t==='pano'?`<div class="pano${m.wrap?' wrap':''}" style="background-image:url('img/${m.f}')"></div><span class="draghint">↔ ${tr('dragHint')}</span>`:mediaHTML(m);
+  if(m.t==='pano')panoStart($('lbm').firstChild,!!m.wrap);
   $('lbc').textContent=cap;
   const c=CREDITS[m.c];
-  $('lbk').innerHTML=c?`${esc(c.a)} · ${esc(c.l)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:'';
+  $('lbk').innerHTML=c?`${esc(c.a)} · ${esc(c.l)} · <a href="${esc(c.u)}" target="_blank" rel="noopener">${/nasa\.gov/.test(c.u)?'NASA Image Library':'Wikimedia Commons'}</a>`:'';
   $('lb').hidden=false;
   talk([cap]);
 }
-function closeLB(){$('lb').hidden=true;$('lbm').innerHTML='';hush()}
+function closeLB(){$('lb').hidden=true;$('lbm').innerHTML='';$('lbm').classList.remove('wide');hush()}
+/* drag-to-look-around panoramas; they also drift slowly by themselves */
+function panoStart(el,wrap){
+  let x=0,last=performance.now(),drag=null,idle=0,iw=0;
+  const im=new Image();im.onload=()=>iw=im.width;im.src=el.style.backgroundImage.slice(5,-2);
+  const max=()=>{const w=iw*el.clientHeight/(im.height||1);return Math.max(0,w-el.clientWidth)};
+  const put=()=>{if(!wrap){x=Math.min(0,Math.max(-max(),x))}el.style.backgroundPosition=`${x}px 0`};
+  let dir=-1;
+  const tick=now=>{if(!el.isConnected)return;const dt=Math.min(60,now-last);last=now;
+    if(!drag&&now>idle&&!reduce){x+=dir*dt*.025;if(!wrap&&iw){if(x<=-max()+1)dir=1;else if(x>=-1)dir=-1}put()}
+    requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  el.addEventListener('pointerdown',e=>{drag={sx:e.clientX,x0:x};el.setPointerCapture(e.pointerId);el.classList.add('grab');e.stopPropagation()});
+  el.addEventListener('pointermove',e=>{if(!drag)return;x=drag.x0+(e.clientX-drag.sx)*1.3;put();el.parentNode.querySelector('.draghint')?.classList.add('gone')});
+  const up=()=>{if(!drag)return;drag=null;idle=performance.now()+2500;el.classList.remove('grab')};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('click',e=>e.stopPropagation());
+}
+/* drag a spinning globe to turn it by hand */
+document.addEventListener('pointerdown',e=>{
+  const cv=e.target.closest&&e.target.closest('#lbm canvas.globe3d');if(!cv)return;
+  e.stopPropagation();const sx=e.clientX,d0=cv._drag||0;cv.setPointerCapture(e.pointerId);cv.classList.add('grab');
+  const mv=ev=>{cv._drag=d0+(ev.clientX-sx)*1024/(cv.clientWidth*1.6)},up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up);cv.classList.remove('grab')};
+  cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+},true);
 function drawMap(){
   $('map').innerHTML=B.map((b,j)=>{
     if(j===CERES)return '';
@@ -1160,7 +1278,7 @@ function stopParts(j){
   const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${(b.moons.length||MTOT[j])>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
   const rng8=j===8||j===9?[tr('ringTap')]:j===0?[ja?'くろい こくてんや、ひかる フレアも さわって みてね!':'Tap the dark sunspots or the glowing flare to learn about them!']:[];
   const cer=j===BELT?[ja?'まるい ほしが みえるかな? あれは わいわくせいの ケレス。さわると とんで いけるよ!':"See the round one? That's Ceres, a dwarf planet. Tap it to fly there!"]:[];
-  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap,...cer,...rng8];
+  return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap,...cer,...rng8,...badgeLines()];
 }
 const mName=id=>lang==='ja'?MOONS[id].ja.n:MOONS[id].n;
 const MOONX={"moon": {"en": "The Moon is slowly drifting away from Earth, about as fast as your fingernails grow!", "ja": "つきは すこしずつ ちきゅうから はなれて いるよ。つめが のびる くらいの はやさ なんだ!"}, "phobos": {"en": "Phobos has a crater so big that the crash that made it almost broke Phobos apart!", "ja": "フォボスの いちばん おおきな クレーターは、フォボスが こわれそうに なるほど おおきいんだ!"}, "deimos": {"en": "Deimos is so small that if you jumped really hard, you could fly right off into space!", "ja": "ダイモスは とても ちいさいから、おもいきり ジャンプしたら うちゅうへ とんで いっちゃうよ!"}, "io": {"en": "Jupiter squeezes Io like a stress ball, and all that squeezing heats it up and makes the volcanoes!", "ja": "もくせいが イオを ぎゅっ ぎゅっと ひっぱるから、イオの なかが あつく なって かざんが ふきだすんだ!"}, "europa": {"en": "Europa's hidden ocean may hold twice as much water as all of Earth's oceans!", "ja": "エウロパの かくれた うみには、ちきゅうの うみ ぜんぶの 2ばいの みずが あるかも!"}, "ganymede": {"en": "Ganymede is the only moon with its own magnet power, and it even has glowing lights called auroras!", "ja": "ガニメデは じしゃくの ちからを もつ ただ ひとつの つき。オーロラも ひかるんだ!"}, "callisto": {"en": "Jupiter's dangerous rays are weak out at Callisto, so astronauts might visit it someday!", "ja": "カリストは もくせいの あぶない ひかりが よわいから、いつか うちゅうひこうしが いける かもしれないよ!"}, "titan": {"en": "Titan's air is so thick and you'd feel so light that you could fly by flapping wings on your arms!", "ja": "タイタンは くうきが こくて からだが かるいから、うでに つばさを つけたら そらを とべるかも!"}, "enceladus": {"en": "The ice from Enceladus's fountains makes one of Saturn's rings!", "ja": "エンケラドスが ふきだす こおりで、どせいの わが ひとつ できて いるんだ!"}, "miranda": {"en": "Miranda may have been smashed to pieces long ago and then stuck back together, like a mended toy!", "ja": "ミランダは むかし こなごなに なって、また くっついたのかも。こわれた おもちゃを なおした みたいにね!"}, "titania": {"en": "Titania was found more than 230 years ago, by the same astronomer who found Uranus!", "ja": "チタニアは 230ねん いじょう まえに、てんのうせいを みつけた ひとが みつけたんだ!"}, "oberon": {"en": "Oberon was found on the very same night as Titania!", "ja": "オベロンは チタニアと おなじ よるに みつかったんだ!"}, "triton": {"en": "Triton was probably a dwarf planet like Pluto, until Neptune caught it!", "ja": "トリトンは むかし めいおうせいみたいな わいわくせい だったのかも。かいおうせいに つかまったんだ!"}, "charon": {"en": "If you stood on Charon, Pluto would hang in the same spot in the sky and never move!", "ja": "カロンに たつと、めいおうせいは そらの おなじ ところに ずっと うかんで いて うごかないよ!"}};
@@ -1173,7 +1291,7 @@ function moonSecret(){
 function moonParts(id){
   const m=MOONS[id],P=L(m.p),ja=lang==='ja';
   const intro=id==='moon'?(ja?'これは ちきゅうの なかよし、つき だよ!':'This is our Moon!'):(ja?`これは ${P.n}の つき、${m.ja.n} だよ!`:`This is ${m.n}, a moon of ${B[m.p].n}!`);
-  return [intro,...(ja?m.ja.f:m.f),...(moonView===id?[ja?`${m.ja.n}を さわると、ひみつが きけるよ!`:`Tap ${id==='moon'?'the Moon':m.n} to hear a secret!`]:[])];
+  return [intro,...(ja?m.ja.f:m.f),...(moonView===id?[ja?`${m.ja.n}を さわると、ひみつが きけるよ!`:`Tap ${id==='moon'?'the Moon':m.n} to hear a secret!`]:[]),...badgeLines()];
 }
 function speakMoon(){talk(moonParts(moonSel),k=>hl(k-1))}
 function speakStop(){talk(stopParts(i),k=>hl(k-1))}
@@ -1352,12 +1470,12 @@ function moonZoom(id,inward){
     setTimeout(inward?speakMoon:speakStop,450);
   },reduce?0:2050);
 }
-bubble.addEventListener('click',e=>{const b=e.target.closest('.spotpic');if(b){A();const m=GMEDIA[b.dataset.k][0];showLB(m,capOf(0,m))}});
+bubble.addEventListener('click',e=>{const b=e.target.closest('.spotpic');if(b){A();const m=GMEDIA[b.dataset.k][+b.dataset.n||0];showLB(m,capOf(0,m))}});
 function spotInfo(el){
   if(busy)return;const d=GT[el.dataset.k][lang];
   boing();el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
-  const ph=(GMEDIA[el.dataset.k]||[])[0];
-  bubble.innerHTML=`<b>${d.n}${lang==='ja'&&d.kj?' · '+d.kj:''}</b>${ph?`<button class="spotpic" data-k="${el.dataset.k}"><span class="pic">${mediaHTML(ph)}</span><i>${tr(ph.t)}</i></button>`:''}<ul>${d.f.map(t=>`<li>${t}</li>`).join('')}</ul>`;bubble.hidden=false;
+  const gm=GMEDIA[el.dataset.k]||[];
+  bubble.innerHTML=`<b>${d.n}${lang==='ja'&&d.kj?' · '+d.kj:''}</b>${gm.length?`<div class="spotpics n${gm.length}">${gm.map((ph,n)=>`<button class="spotpic" data-k="${el.dataset.k}" data-n="${n}"><span class="pic">${mediaHTML(ph)}</span><i>${tr(ph.t)}</i></button>`).join('')}</div>`:''}<ul>${d.f.map(t=>`<li>${t}</li>`).join('')}</ul>`;bubble.hidden=false;
   clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,20000);
   const lis=[...bubble.querySelectorAll('li')];
   hl(-1);talk([d.n+'!',...d.f],k=>lis.forEach((li,n)=>li.style.color=n===k-1?'#c2368a':''));
@@ -1465,16 +1583,24 @@ $('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy){if(moonSel)speakMoo
 $('toPlanet').onclick=()=>{A();if(moonView)moonZoom(moonView,false);else{moonSel=null;rocketHome();drawCard();speakStop()}};
 $('mute').onclick=()=>setMute(!muted);
 $('trip').onclick=e=>{e.stopPropagation();showTrip()};
+$('log').addEventListener('click',e=>{
+  if(e.target.id==='log'||e.target.closest('#logX')){A();closeLog();return}
+  if(e.target.closest('#logNew')){A();TRIP={seen:['s'+i],km:0,at:i,moon:null,done:0,bd:[]};badgeQ=[];tripSave();badgeQ=[];drawLog();chime();return}
+  const bd=e.target.closest('.badge');if(bd){A();const id=bd.dataset.b,got=TRIP.bd.includes(id);boing();talk([bName(id)+'!',got?tr('badgeHave'):bDesc(id)]);return}
+  const it=e.target.closest('.litem');if(it){A();logGo(it.dataset.k)}
+});
 // small language / music / sound buttons that follow the orange "Back to..." button in every other view
-{const mini=document.createElement('div');mini.id='mini';mini.hidden=true;
+{document.querySelectorAll('.sysbar .pill.home,#rzbar .pill.home').forEach(h=>{const row=h.closest('.hb')||h;if(row.nextElementSibling&&row.nextElementSibling.classList.contains('minislot'))return;const sl=document.createElement('div');sl.className='minislot';row.after(sl)});
+const mini=document.createElement('div');mini.id='mini';mini.hidden=true;
   mini.innerHTML=['lang','music','mute'].map(k=>`<button class="round" data-k="${k}"></button>`).join('');document.body.append(mini);
   mini.onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.k).click()};
   const sync=()=>{
-    const home=[...document.querySelectorAll('.sysbar .pill.home,#rzbar .pill.home')].find(b=>b.offsetParent&&b.getBoundingClientRect().width);
+    const homes=[...document.querySelectorAll('.sysbar .pill.home,#rzbar .pill.home')].filter(b=>b.offsetParent&&b.getBoundingClientRect().width);
+    const home=homes.find(b=>{const r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h&&b.contains(h)})||homes[0];
     if(!home){mini.hidden=true;return}
     mini.querySelectorAll('button').forEach(b=>{const src=$(b.dataset.k);if(b.innerHTML!==src.innerHTML)b.innerHTML=src.innerHTML;b.setAttribute('aria-label',src.getAttribute('aria-label')||src.textContent);b.classList.toggle('lang-btn',b.dataset.k==='lang')});
     const r=home.getBoundingClientRect();mini.hidden=false;
-    mini.style.top=Math.round(r.bottom+10)+'px';mini.style.right=Math.round(innerWidth-r.right)+'px';
+    const sl=(home.closest('.hb')||home).nextElementSibling;mini.style.top=Math.round(sl&&sl.classList.contains('minislot')?sl.getBoundingClientRect().top:r.bottom+10)+'px';mini.style.right=Math.round(innerWidth-r.right)+'px';
   };
   setInterval(sync,250);addEventListener('resize',sync);
 }
@@ -2544,7 +2670,7 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
-  out.add(tr('tapMoon'));out.add(tr('tripAll'));out.add(tr('tripSay'));out.add(tr('allSay'));for(const key of ['sunspots','flare','marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
+  out.add(tr('tapMoon'));out.add(tr('tripAll'));out.add(tr('tripSay'));BADGES.forEach(b=>{out.add(tr('badgeGot')(bName(b.id)));out.add(bName(b.id)+'!');out.add(bDesc(b.id))});out.add(tr('badgeHave'));out.add(tr('allSay'));for(const key of ['sunspots','flare','marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
   for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   const mv=moonView;Object.keys(MOONS).forEach(id=>{moonView=id;moonParts(id).forEach(t=>out.add(t));out.add(tr('secret')+' '+moonX(id));moonView=null;moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});

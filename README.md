@@ -45,7 +45,13 @@ and in Japanese (recorded clips).
     both at once with a rocket flight from the Sun outwards; checkboxes hide planets, dwarf planets or moons
   - **Day** and **Year**: how long each planet takes to spin and to go around the Sun, with its axis tilt
   - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
-- **Trip log**: a small 🚀 badge in the corner counts the places visited (30 in all: planets, dwarf planets, moons, the asteroid belt and the comet) and the real distance flown. Tap it to see the log or start a new trip. It is saved on the device.
+- **Trip log**: a small 🚀 badge in the corner counts the places visited (30 in all: planets, dwarf planets, moons, the asteroid belt and the comet) and the real distance flown. Tap it to open the trip log page:
+  - a checklist of every place, grouped (rocky planets, giant planets, dwarf planets, moons…), with a tick on the ones visited; tap one you haven't visited to fly there
+  - 9 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
+  - everything is saved on the device; "Start a new trip" clears it
+- **Real videos**: short silent NASA clips of a solar flare (tap the Sun's flare) and of the Great Red Spot (tap Jupiter's red spot)
+- **Look around**: on the Moon and Mars pages, a "Look around" picture opens a real panorama you can drag: the Apollo 17 landing site and a full 360° circle from the Perseverance rover
+- **Spin it yourself**: the "Spinning" 3D globes can be dragged to turn them by hand
 - Each info page shows the object's astronomical symbol and how many moons it has, with a button to show them
 - On computers, the row of planets at the bottom magnifies under the mouse like a dock and shows each name
 - Japanese read-aloud plays pre-recorded clips from `audio/ja/` (named by a hash of each line, listed in
@@ -115,6 +121,10 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `tex-sun`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k sun.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg)
 - `tex-uranus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k uranus.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg)
 - `tex-venus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k venus atmosphere.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg)
+- Solar flare video: NASA/SDO, short clip of [Firework Flare](https://images.nasa.gov/details/GSFC_20140709_SDO_m11605_Firework_Flare) — public domain (NASA)
+- Great Red Spot video: NASA's Goddard Space Flight Center (Juno images), short clip of [Jupiter's Great Red Spot Shrinks and Grows](https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot) — public domain (NASA)
+- Mars panorama: NASA/JPL-Caltech, [Perseverance Navcams 360-Degree Panorama (PIA24422)](https://images.nasa.gov/details/PIA24422), cropped — public domain (NASA)
+- Moon panorama: NASA, [Apollo 17 panorama (frames AS17-136-20745 to 20759)](https://images.nasa.gov/details/jsc2004e52776) — public domain (NASA)
 
 ## Voice credits
 
