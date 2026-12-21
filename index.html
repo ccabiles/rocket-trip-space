@@ -191,6 +191,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .therm i{position:absolute;left:3px;right:3px;border-radius:10px;transition:bottom 1s cubic-bezier(.2,.8,.2,1),height 1s cubic-bezier(.2,.8,.2,1)}
 .zero{position:absolute;left:0;right:0;border-top:2px dashed rgba(160,220,255,.35)}
 .zero span{position:absolute;left:4px;top:-20px;font-size:12px;color:rgba(160,220,255,.8);white-space:nowrap}
+.axis{position:absolute;left:50%;top:50%;width:0;height:min(120px,128%);border-left:2.5px dashed rgba(255,255,255,.85);z-index:2;pointer-events:none}
+.axis em{position:absolute;left:0;top:-20px;font-style:normal;font-size:13px;font-weight:600;color:#ffd23f;white-space:nowrap}
 .cviz canvas{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%}
 .cviz .globe3d{position:absolute;inset:auto;left:50%;top:50%;width:min(80px,90%);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
 .ground{position:absolute;left:4px;right:4px;bottom:0;height:16px;border-radius:8px 8px 4px 4px}
@@ -234,6 +236,10 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .tap{position:relative;z-index:2;transition:transform .5s}
 .stage.withmoons .tap{transform:scale(.74)}
 .morb{position:absolute;inset:0;pointer-events:none}
+.morb canvas{position:absolute;left:0;top:0;pointer-events:none}
+.allm{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:600;font-size:16px;cursor:pointer;vertical-align:middle;margin:4px 0}
+.allm input{width:20px;height:20px;accent-color:#ffd23f;margin:0}
+.allm:has(input:checked){background:rgba(255,210,63,.18)}
 .moonb{position:absolute;left:0;top:0;border-radius:50%;padding:0;pointer-events:auto;transition:box-shadow .2s}
 .moonb::before{content:"";position:absolute;inset:-10px;border-radius:50%}
 .moonb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,transparent 45%,rgba(12,0,40,.55) 100%)}
@@ -283,6 +289,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
       <p class="mcount" id="mcount" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 17 7.5 7.5 0 0 1 14.5 2.5z"/></svg><span id="mcountT"></span></p>
       <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
       <button class="pill zoom" id="showMoons" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2.5A9.5 9.5 0 1 0 21.5 17 7.5 7.5 0 0 1 14.5 2.5z"/></svg><span id="showMoonsT"></span></button>
+      <label class="allm" id="allMoonsL" hidden><input type="checkbox" id="allMoons"><span id="allMoonsT"></span></label>
       <button class="pill" id="toPlanet" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span id="toPlanetT"></span></button>
     </section>
   </main>
@@ -600,7 +607,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all the moons',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -619,7 +626,7 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
+Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'つきを ぜんぶ みる',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
 const KJL={sunHere:'太陽系',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
@@ -938,7 +945,19 @@ function moonParts(id){
 function speakMoon(){talk(moonParts(moonSel),k=>hl(k-1))}
 function speakStop(){talk(stopParts(i),k=>hl(k-1))}
 /* ---------- actions ---------- */
-let moonOn=false,moonSel=null,moonRAF=0;
+let moonOn=false,moonSel=null,moonRAF=0,allOn=false;
+const MTOT={7:95,8:274,9:28,10:16};
+const ALLM={};
+function allMoons(j){
+  if(ALLM[j])return ALLM[j];
+  const r=rng(j*977+3),n=MTOT[j]-B[j].moons.length,out=[];
+  for(let k=0;k<n;k++){
+    const inner=k<(j===7?4:j===8?20:j===9?13:6);       // small moons close to the planet go the normal way
+    const d=inner?.15+r()*.25:.35+r()*.75;               // 0 = planet edge, 1 = outer edge of the view
+    out.push({d,a:r()*6.283,tilt:(r()-.5)*(inner?.15:.9),e:inner?1:.75+r()*.5,dir:inner||r()<.25?1:-1,sz:inner?3+r()*1.2:2.2+r()*1.8,c:r()<.5?'#ffd9a8':'#f2b97a'});
+  }
+  return ALLM[j]=out;
+}
 function showMoons(){
   const b=B[i];if(!b.moons||moonOn)return;
   moonOn=true;stage.classList.add('withmoons');moonBtn(i);
@@ -946,8 +965,10 @@ function showMoons(){
   $('morb').onclick=e=>{const m=e.target.closest('.moonb');if(m){e.stopPropagation();pickMoon(m.dataset.m)}};
   cancelAnimationFrame(moonRAF);moonRAF=requestAnimationFrame(moonFrame);
 }
-function hideMoons(){rocketHome();moonOn=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
-function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons')}
+function hideMoons(){rocketHome();moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
+function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons');
+  $('allMoonsL').hidden=!moonOn||!MTOT[j]||!!flying;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j])}
+$('allMoons').onchange=e=>{A();allOn=e.target.checked;if(!allOn){['allmB','allmF'].forEach(id=>{const c=$(id);if(c)c.remove()})}else{hush();talk([mCount(i),tr('allSay')])}};
 $('showMoons').onclick=()=>{A();if(busy)return;if(moonOn){hush();hideMoons();drawCard()}else secret()};
 function moonFrame(now){
   const o=$('morb'),body=stage.querySelector('.body');
@@ -956,8 +977,20 @@ function moonFrame(now){
   const cx=br.left+br.width/2-sr.left,cy=br.top+br.height/2-sr.top,bw=br.width;
   const base=B[i].ring==='saturn'?bw*1.2:bw*.62,maxRx=Math.min(cx,sr.width-cx)-28;
   const step=Math.max(14,Math.min(Math.max(30,bw*.2),(maxRx-base)/ids.length));
+  if(allOn&&MTOT[i]){
+    const d=Math.min(devicePixelRatio||1,2);let cb=$('allmB'),cf=$('allmF');
+    if(!cb){o.insertAdjacentHTML('afterbegin','<canvas id="allmB" style="z-index:1"></canvas>');o.insertAdjacentHTML('beforeend','<canvas id="allmF" style="z-index:5"></canvas>');cb=$('allmB');cf=$('allmF')}
+    for(const c of [cb,cf]){if(c.width!==Math.round(sr.width*d)){c.width=sr.width*d;c.height=sr.height*d;c.style.width=sr.width+'px';c.style.height=sr.height+'px'}c.getContext('2d').setTransform(d,0,0,d,0,0);c.getContext('2d').clearRect(0,0,sr.width,sr.height)}
+    const xb=cb.getContext('2d'),xf=cf.getContext('2d'),r0=bw*.55,r1=Math.max(r0+40,Math.min(cx,sr.width-cx)-8),t=reduce?0:now/1000;
+    for(const m of allMoons(i)){
+      const rx=r0+(r1-r0)*m.d,a=m.a+m.dir*t*.5/Math.pow(.3+m.d,1.5),ca=Math.cos(a),sa=Math.sin(a);
+      const x=cx+ca*rx,y=cy+sa*rx*.42*m.e+ca*rx*m.tilt,g=sa>0?xf:xb;
+      g.fillStyle='rgba(255,200,140,.22)';g.beginPath();g.arc(x,y,m.sz*2.2,0,6.283);g.fill();
+      g.fillStyle=m.c;g.beginPath();g.arc(x,y,m.sz,0,6.283);g.fill();
+    }
+  }
   ids.forEach((id,k)=>{
-    const el=o.children[k],rx=Math.min(maxRx,base+(k+1)*step),ry=rx*.42,a=(reduce?0:now/1000)*.45+k*6.283/ids.length+.6;
+    const el=o.children[k+(o.firstElementChild&&o.firstElementChild.tagName==='CANVAS'?1:0)],rx=Math.min(maxRx,base+(k+1)*step),ry=rx*.42,a=(reduce?0:now/1000)*.45+k*6.283/ids.length+.6;
     const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,sz=Math.max(30,bw*MOONS[id].sz);
     el.style.width=el.style.height=sz+'px';el.style.transform=`translate(${x-sz/2}px,${y-sz/2}px)`;
     el.style.zIndex=Math.sin(a)>0?5:1;el.classList.toggle('sel',moonSel===id);
@@ -1313,12 +1346,15 @@ const ASTRO='<svg viewBox="0 0 40 60" aria-hidden="true"><rect x="4" y="22" widt
 const cmp=$('cmp');let cmpOn=false,cMode='temp',cRAF=0,cT0=0;
 const TEX9={1:'mercury',2:'venus',3:'earth',4:'mars',7:'jupiter',8:'saturn',9:'uranus',10:'neptune'};
 function tempCol(t){const k=Math.max(0,Math.min(1,(t+250)/720));return `hsl(${Math.round(220-220*k)},90%,${55+10*Math.sin(k*3.14)}%)`}
+// real axis tilt (degrees) and the tilt the spinning globe is drawn with
+const TILT={1:[0,0],2:[177,3],3:[23,23.4],4:[25,25],7:[3,3],8:[27,27],9:[98,98],10:[28,28],11:[120,120]};
+const axisHTML=j=>TILT[j]?`<span class="axis" style="transform:translate(-50%,-50%) rotate(${-TILT[j][1]}deg)"><em style="transform:translateX(-50%) rotate(${TILT[j][1]}deg)">${TILT[j][0]}°</em></span>`:'';
 function cmpDraw(){
   const lo=-260,hi=480,pc=t=>(t-lo)/(hi-lo)*100;
   $('cmpGrid').innerHTML=CJ.map(j=>{
     const d=CMP[j],b=B[j];let viz='',val='';
     if(cMode==='temp'){viz=`<div class="therm"><i data-b="${pc(d[0])}" data-h="${Math.max(1.2,pc(d[1])-pc(d[0]))}" style="bottom:0;height:0;background:linear-gradient(to top,${tempCol(d[0])},${tempCol(d[1])})"></i></div>${j===1?`<div class="zero" style="bottom:${pc(0)}%;width:${CJ.length*100}%"><span>0°C · ${tr('water')}</span></div>`:''}`;val=tr('deg')(d[0],d[1])}
-    if(cMode==='day'){viz=TEX9[j]?`<canvas class="globe3d" data-tex="tex-${TEX9[j]}.jpg" data-spd="${(j===2?-1:1)*132/d[2]}"></canvas>`:`<span class="cball" style="position:absolute;left:50%;top:50%;width:60px;height:60px;margin:0;transform:translate(-50%,-50%);background:${b.mini||b.bg}"></span>`;val=tr('hrs')(d[2])}
+    if(cMode==='day'){viz=TEX9[j]?`<canvas class="globe3d" data-tex="tex-${TEX9[j]}.jpg" data-spd="${(j===2?-1:1)*132/d[2]}"></canvas>`:`<span class="cball" style="position:absolute;left:50%;top:50%;width:60px;height:60px;margin:0;transform:translate(-50%,-50%);background:${b.mini||b.bg}"></span>`;viz+=axisHTML(j);val=tr('hrs')(d[2])}
     if(cMode==='year'){viz=`<canvas class="yr" data-j="${j}"></canvas>`;val=tr('dys')(d[3])}
     if(cMode==='grav'){viz=`<div class="ground" style="background:${b.mini||b.bg}"></div><div class="astro" data-g="${d[4]}">${ASTRO}</div>`;val=tr('gx')(d[4])}
     return `<div class="ccol"><div class="cviz">${viz}</div><i class="cball" style="background:${b.mini||b.bg}"></i><b>${lang==='ja'&&kanjiOnly&&JA[j].kj?JA[j].kj:L(j).n}</b><span class="cval">${val}</span></div>`;
@@ -1909,7 +1945,7 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
-  out.add(tr('tapMoon'));
+  out.add(tr('tapMoon'));out.add(tr('allSay'));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   Object.keys(MOONS).forEach(id=>{moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
   lang=o;return[...out];
