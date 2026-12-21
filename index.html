@@ -122,6 +122,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .sb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,transparent 45%,rgba(12,0,40,.55) 100%)}
 .sb.sun::before{inset:-55%;background:radial-gradient(closest-side,rgba(255,176,46,.75),rgba(255,140,40,.25) 60%,transparent)}
 .sb.sun::after{display:none}
+.sb .disk{position:absolute;inset:0;border-radius:50%;z-index:2;box-shadow:inherit}
+.sb .sl{z-index:4}
 .sb .ring{position:absolute;left:50%;top:50%;width:var(--rw,230%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) var(--rt);background:var(--rg);pointer-events:none}
 .sb .sl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font-size:14px;font-weight:500;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000,0 0 6px #140b33}
 .sb.cur{box-shadow:0 0 0 3px var(--sun)}
@@ -1213,7 +1215,7 @@ const sys=$('sys'),world=$('world'),oc=$('orbits'),ox=oc.getContext('2d'),mark=$
 mark.innerHTML=ROCKET;
 mark.insertAdjacentHTML('beforebegin',B.map((b,j)=>{
   const R=b.ring&&RG[b.ring];
-  return `<button class="sb${j===0?' sun':''}${b.k==='comet'?' hide':''}" data-j="${j}" aria-label="${L(j).n}" style="background:${b.mini||b.bg}">${R?`<i class="ring" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}<span class="sl">${L(j).n}</span></button>`;
+  return `<button class="sb${j===0?' sun':''}${b.k==='comet'?' hide':''}" data-j="${j}" aria-label="${L(j).n}" style="background:${R?'none':b.mini||b.bg}">${R?`<i class="ring rb" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i><b class="disk" style="background:${b.mini||b.bg}"></b><i class="ring rf" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}<span class="sl">${L(j).n}</span></button>`;
 }).join(''));
 const sbs=[...world.querySelectorAll('.sb')];
 const dots=Array.from({length:190},(_,n)=>n<120
