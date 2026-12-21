@@ -316,6 +316,11 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 @media (max-width:759px){.gcard .head{flex-direction:row;align-items:flex-start}.gcard .head>div:first-child{width:auto;flex:1;min-width:0}#galbar h2,#unibar h2{display:none}}
 .card .kj,.card .sym{display:inline-block;vertical-align:middle}.card .kj:not(:empty){margin-right:14px}
 #mini{position:fixed;z-index:60;display:flex;gap:8px}#mini[hidden]{display:none}#mini .round{width:42px;height:42px;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.3)}#mini .round svg{width:22px;height:22px}
+.sunspot i{position:absolute;border-radius:50%;background:radial-gradient(circle,#4a1d05 0 38%,#a8480c 55%,rgba(200,90,20,0) 72%)}
+.sunspot i:nth-child(1){left:8%;top:18%;width:46%;height:52%}.sunspot i:nth-child(2){left:52%;top:40%;width:32%;height:36%}.sunspot i:nth-child(3){left:28%;top:66%;width:20%;height:22%}
+.spot.flare{transform:rotate(90deg);animation:none}.flare i{position:absolute;inset:0;border-radius:50% 50% 0 0/100% 100% 0 0;border:max(7px,1.9cqmin) solid #ff7a1a;border-bottom:none;filter:blur(1.5px) drop-shadow(0 0 6px #ff5a00);animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.flare i::after{content:'';position:absolute;left:4%;right:4%;top:2%;bottom:-2px;border-radius:50% 50% 0 0/100% 100% 0 0;border:max(3px,.8cqmin) solid #ffe680;border-bottom:none;filter:blur(.6px)}
+@keyframes flick{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06,1.1)}}
 </style>
 </head>
 <body>
@@ -499,7 +504,7 @@ const RG={
 };
 const HEART='<svg class="extra" viewBox="0 0 100 100" style="left:38%;top:42%;width:44%"><path d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56z" fill="#f6ead6"/></svg>';
 const B=[
- {n:'Sun',k:'star',s:66,glow:1,bg:'radial-gradient(circle at 40% 35%,#fff6b0,#ffd23f 40%,#ff9e1f 80%,#ff7a1a)',mini:'#ffc22e',
+ {n:'The Sun',say:'the Sun',k:'star',s:66,glow:1,bg:'radial-gradient(circle at 40% 35%,#fff6b0,#ffd23f 40%,#ff9e1f 80%,#ff7a1a)',mini:'#ffc22e',
   f:["The Sun is a star. It's a giant ball of super hot, glowing gas.","It gives us light and keeps Earth nice and warm.","It's so big that about one million Earths could fit inside!"],
   x:"Never look right at the Sun. It's much too bright for your eyes!"},
  {n:'Mercury',k:'planet',s:20,bg:[crater(30,35,8,'#8a8580'),crater(65,60,11,'#8a8580'),crater(45,78,6,'#8f8a84'),crater(72,28,5,'#8f8a84'),'#b9b3ac'].join(','),
@@ -709,11 +714,11 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
 Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
 const KJL={sunHere:'太陽系',armPer:'ペルセウス腕',armSC:'たて・ケンタウルス腕',armOri:'オリオン腕',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
- gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It has a long bar of stars in the middle, and two giant swirly arms.','It has more than 100 billion stars. Our Sun is just one of them!','We live in a small arm called the Orion Arm, about halfway out from the middle. That yellow dot is us!']},
+ gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It has a long bar of stars in the middle, and two giant swirly arms.','It has more than 100 billion stars. The Sun is just one of them!','We live in a small arm called the Orion Arm, about halfway out from the middle. That yellow dot is us!']},
       ja:{kind:'ぎんが',n:'あまのがわ ぎんが',kj:'天の川銀河',hi:'わあ! たいようけいから とびだしたよ。これが ぼくたちの ぎんが、あまのがわ ぎんが だよ!',f:['あまのがわ ぎんがは ぼくたちの ぎんが。まんなかに ほしの ぼうが あって、おおきな うでが 2ほん あるよ。','ほしが 1000おくこ いじょう あるよ。たいようは その なかの ひとつ なんだ!','ぼくたちは オリオンうで という ちいさな うでの なか。まんなかと はしの あいだ くらいに いるよ。きいろい てんが ぼくたち だよ!']}},
- bh:{en:{kind:'Black Hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than our Sun. But don't worry, it's very, very far away!"]},
+ bh:{en:{kind:'Black Hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than the Sun. But don't worry, it's very, very far away!"]},
      ja:{kind:'ブラックホール',n:'いてざ エースター',kj:'いて座A*',hi:'あまのがわ ぎんがの まんなかに きたよ。おおきな ブラックホールだ!',f:['あまのがわ ぎんがの まんなかには、いてざ エースター という おおきな ブラックホールが あるよ。','ひっぱる ちからが とても つよくて、ひかりも でられないんだ。だから まっくろ なんだよ!','おもさは たいようの 400まんばい! でも とっても とおくに あるから だいじょうぶ!']}},
- ac:{en:{kind:'Closest Star',n:'Alpha Centauri',kj:'',hi:"Let's zoom in close to our Sun. Our closest star neighbor is Alpha Centauri!",f:['Alpha Centauri is the closest star to our solar system. It is really three stars that go around each other!','It is so far away that its light takes more than 4 years to reach us. A rocket would need thousands of years to get there!','The littlest one, Proxima Centauri, is a small red star. It is the very closest star to our Sun.']},
+ ac:{en:{kind:'Closest Star',n:'Alpha Centauri',kj:'',hi:"Let's zoom in close to the Sun. Our closest star neighbor is Alpha Centauri!",f:['Alpha Centauri is the closest star to our solar system. It is really three stars that go around each other!','It is so far away that its light takes more than 4 years to reach us. A rocket would need thousands of years to get there!','The littlest one, Proxima Centauri, is a small red star. It is the very closest star to the Sun.']},
      ja:{kind:'いちばん ちかい ほし',n:'ケンタウルスざ アルファせい',kj:'ケンタウルス座α星',hi:'たいようの ちかくを みてみよう。いちばん ちかい おとなりの ほしは ケンタウルスざ アルファせい だよ!',f:['ケンタウルスざ アルファせいは、たいようけいに いちばん ちかい ほし。じつは 3つの ほしが まわりあって いるんだ!','とても とおくて、ひかりでも 4ねん いじょう かかるよ。ロケットだと なんぜんねんも かかるんだ!','いちばん ちいさい プロキシマ・ケンタウリは、あかくて ちいさな ほし。たいように いちばん ちかい ほし だよ。']}},
  lg:{en:{kind:'Galaxy Group',n:'The Local Group',kj:'',hi:"We zoomed way out! This is our galaxy's neighborhood, the Local Group.",f:["The Local Group is our galaxy's neighborhood. It has more than 80 galaxies!",'The two biggest are our Milky Way and the Andromeda galaxy. The rest are little galaxies.','Two little ones, the Magellanic Clouds, go around our Milky Way. People in the south can see them at night!']},
      ja:{kind:'ぎんがの グループ',n:'きょくしょ ぎんがぐん',kj:'局所銀河群',hi:'ずっと ズームアウト したよ! ここは あまのがわ ぎんがの ごきんじょ、きょくしょ ぎんがぐん だよ。',f:['きょくしょ ぎんがぐんは、ぼくたちの ぎんがの ごきんじょ。ぎんがが 80こ いじょう あるよ!','いちばん おおきいのは、あまのがわ ぎんがと アンドロメダ ぎんが。ほかは ちいさな ぎんが だよ。','ちいさな マゼランうんは、あまのがわ ぎんがの まわりを まわって いるよ。みなみの くにでは よるに みえるんだ!']}},
@@ -725,6 +730,10 @@ const GT={
       ja:{kind:'うちゅう',n:'みえる うちゅう ぜんぶ',kj:'観測可能な宇宙',hi:'これが みえる うちゅう ぜんぶ だよ!',f:['ちいさな てんの ひとつ ひとつが ぎんが。ぎんがは 2ちょうこくらい あって、それぞれに ほしが なんおくこも あるよ!','ぎんがは、くもの すみたいに ながく つながって いるんだ。あまのがわ ぎんがは まんなかの ちいさな ひとつぶ。','ひかりが とどく ところまでしか みえないよ。それが ひかって いる はし だよ!']}},
  rings:{en:{kind:"Saturn's Rings",n:'Rings Up Close',kj:'',hi:"Wow! We zoomed right into Saturn's rings!",f:["Up close, Saturn's rings are made of billions of chunks of ice and rock.",'Some pieces are as small as grains of sand, and some are as big as a house!','The rings are super wide but very thin. In most places they are thinner than a tall building!']},
       ja:{kind:'どせいの わ',n:'ちかくで みた わ',kj:'土星の環',hi:'わあ! どせいの わの なかまで ズームしたよ!',f:['ちかくで みると、どせいの わは こおりと いわの かけらが なんおくこも あつまって できて いるよ。','すなつぶ くらいの ちいさな かけらも あれば、いえくらい おおきな かけらも あるんだ!','わは とても ひろいけど とても うすくて、たかい ビルより うすい ところが おおいよ!']}},
+ sunspots:{en:{n:'Sunspots',f:["Sunspots are dark patches on the Sun. They're a little cooler than the rest of it.",'Many sunspots are bigger than the whole Earth!','They come and go, and about every 11 years there are lots of them.']},
+      ja:{n:'こくてん',kj:'黒点',f:['こくてんは たいようの くろっぽい ところ。まわりより すこし つめたいんだ。','ちきゅうより おおきい こくてんも たくさん あるよ!','こくてんは できたり きえたり。11ねんくらいごとに たくさん ふえるよ。']}},
+ flare:{en:{n:'Solar flare',f:['A solar flare is a giant flash of light and energy from the Sun.','One flare can be stronger than millions of volcanoes going off at once!','After big flares, glowing auroras can light up the sky on Earth.']},
+      ja:{n:'たいようフレア',kj:'太陽フレア',f:['たいようフレアは、たいようから でる おおきな ひかりと エネルギーの ばくはつ だよ。','ひとつの フレアで、かざん なんびゃくまんこ ぶんより つよい ちからが でるんだ!','おおきな フレアの あとには、ちきゅうの そらに オーロラが ひかる ことも あるよ。']}},
  marspole:{en:{n:"Mars's ice cap",f:["The white patch at the top of Mars is an ice cap, like at Earth's North Pole!","It's made of frozen water and frozen carbon dioxide, called dry ice.",'In summer it shrinks, and in winter it grows bigger again.']},
       ja:{n:'かせいの きょくかん',kj:'極冠',f:['かせいの うえの しろい ところは こおりの ぼうし。ちきゅうの ほっきょく みたいだね!','こおった みずと、ドライアイスで できて いるよ。','なつには ちいさく なって、ふゆには また おおきく なるんだ。']}},
  grs:{en:{n:'The Great Red Spot',f:['That red spot is a giant storm, bigger than the whole Earth!','Its winds spin around faster than a race car.','People have watched it swirl for more than 150 years!']},
@@ -751,9 +760,10 @@ let i=EARTH,started=false,busy=false,muted=false,bubbleT=0;
 const visited=new Set();
 
 /* ---------- drawing ---------- */
-const SPOTS={4:['marspole',50,4,32,10],7:['grs',64,64,14,9],10:['gds',40,58,14,8]};
-function spotHTML(b){const j=B.indexOf(b),S=SPOTS[j];if(!S)return'';const[k,x,y,w,h]=S;
-  return `<span class="spot" data-k="${k}" style="left:${x-w}%;top:${Math.max(0,y-h)}%;width:${2*w}%;height:${2*h+Math.min(0,y-h)}%"></span>`}
+const SPOTS={0:[['sunspots',30,30,9,7,'sunspot'],['flare',97,62,13,11,'flare']],4:['marspole',50,4,32,10],7:['grs',64,64,14,9],10:['gds',40,58,14,8]};
+function spotHTML(b){const j=B.indexOf(b),S=SPOTS[j];if(!S)return'';
+  return (Array.isArray(S[0])?S:[S]).map(([k,x,y,w,h,c])=>c?`<span class="spot ${c}" data-k="${k}" style="left:${x-w}%;top:${y-h}%;width:${2*w}%;height:${2*h}%">${c==='sunspot'?'<i></i><i></i><i></i>':'<i></i>'}</span>`
+    :`<span class="spot" data-k="${k}" style="left:${x-w}%;top:${Math.max(0,y-h)}%;width:${2*w}%;height:${2*h+Math.min(0,y-h)}%"></span>`).join('')}
 function bodyHTML(b){
   if(b.k==='comet')return `<div class="cometart"><i class="tail t1"></i><i class="tail t2"></i><span class="nuc">${FACE}</span></div>`;
   if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock${r[3]?' fc':''}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}<span class="ceresin" id="ceresIn" role="button" tabindex="0" aria-label="${L(CERES).n}" style="background:${B[CERES].bg}">${FACE}<em>${L(CERES).n}</em></span></div>`;
@@ -1115,7 +1125,7 @@ function stopParts(j){
   const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
   const intro=b.k==='comet'?(ja?'これは ほうきぼし だよ!':"This is a comet!"):belt?(ja?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`This is the asteroid belt! It's ${K.belt[1]}.`):(ja?`これは ${l.n} だよ! ${l.kind} だよ。`:`This is ${l.say}! It's ${K[b.k][1]}.`);
   const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${(b.moons.length||MTOT[j])>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
-  const rng8=j===8||j===9?[tr('ringTap')]:[];
+  const rng8=j===8||j===9?[tr('ringTap')]:j===0?[ja?'くろい こくてんや、ひかる フレアも さわって みてね!':'Tap the dark sunspots or the glowing flare to learn about them!']:[];
   const cer=j===BELT?[ja?'まるい ほしが みえるかな? あれは わいわくせいの ケレス。さわると とんで いけるよ!':"See the round one? That's Ceres, a dwarf planet. Tap it to fly there!"]:[];
   return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap,...cer,...rng8];
 }
@@ -2500,7 +2510,7 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
-  out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
+  out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['sunspots','flare','marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
   for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   const mv=moonView;Object.keys(MOONS).forEach(id=>{moonView=id;moonParts(id).forEach(t=>out.add(t));out.add(tr('secret')+' '+moonX(id));moonView=null;moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});

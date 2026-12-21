@@ -9,7 +9,8 @@ flies over and lands on it, then the view zooms in to the moon's own page; "Back
 
 Navigation is the same everywhere: **+** zooms in and **−** zooms out (rocket ⇄ solar system ⇄ Milky Way ⇄ universe; a
 button turns grey when there's nowhere further to go), orange buttons go back up a level, and the purple Back
-button at the bottom steps to the previous stop. Tappable spots on planets glow gently.
+button at the bottom steps to the previous stop. Tappable spots glow gently: the Sun's sunspots and solar flare, Mars's ice cap, Jupiter's Great Red Spot and
+Neptune's Great Dark Spot.
 
 Info cards keep their words at a readable size and fit without scrolling on tablets and most phones
 (on very small phones, such as iPhone SE size, the row of planets at the bottom is hidden to make room,
