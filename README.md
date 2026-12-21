@@ -45,6 +45,7 @@ and in Japanese (recorded clips).
     both at once with a rocket flight from the Sun outwards; checkboxes hide planets, dwarf planets or moons
   - **Day** and **Year**: how long each planet takes to spin and to go around the Sun, with its axis tilt
   - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
+- **Trip log**: a small 🚀 badge in the corner counts the places visited (30 in all: planets, dwarf planets, moons, the asteroid belt and the comet) and the real distance flown. Tap it to see the log or start a new trip. It is saved on the device.
 - Each info page shows the object's astronomical symbol and how many moons it has, with a button to show them
 - On computers, the row of planets at the bottom magnifies under the mouse like a dock and shows each name
 - Japanese read-aloud plays pre-recorded clips from `audio/ja/` (named by a hash of each line, listed in

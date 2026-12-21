@@ -321,6 +321,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .spot.flare{transform:rotate(90deg);animation:none}.flare i{position:absolute;inset:0;border-radius:50% 50% 0 0/100% 100% 0 0;border:max(7px,1.9cqmin) solid #ff7a1a;border-bottom:none;filter:blur(1.5px) drop-shadow(0 0 6px #ff5a00);animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
 .flare i::after{content:'';position:absolute;left:4%;right:4%;top:2%;bottom:-2px;border-radius:50% 50% 0 0/100% 100% 0 0;border:max(3px,.8cqmin) solid #ffe680;border-bottom:none;filter:blur(.6px)}
 @keyframes flick{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06,1.1)}}
+.trip{position:absolute;left:8px;top:6px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(42,22,80,.82);border:2px solid #4b3a8f;border-radius:999px;padding:4px 12px;font-size:15px;color:#fff}.trip b{color:var(--sun)}.trip i{font-style:normal;opacity:.9}.trip b::after{content:'·';margin-left:6px;color:#9d93c9}
+.tripbox{display:grid;gap:8px;font-size:18px;text-align:left}.tripbox .pill{justify-self:center;margin-top:4px;background:#3d2e85;color:#fff}
 </style>
 </head>
 <body>
@@ -338,6 +340,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   </header>
   <main>
     <div class="scene" id="scene">
+      <button class="trip" id="trip" aria-label="Trip log">🚀 <b></b><i></i></button>
       <div class="stage" id="stage"></div>
       <div class="bubble" id="bubble" hidden></div>
       <div class="hint" id="hint" data-t="tap">Tap me!</div>
@@ -695,7 +698,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{tripT:'Your trip',tripPlaces:(a,b)=>`Places visited: ${a} of ${b}`,tripKm:k=>`Distance flown: ${k}`,tripNew:'Start a new trip',tripAll:"Wow! You've visited every single place on the trip. You're a super space explorer!",tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -714,7 +717,7 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
+Object.assign(T.ja,{tripT:'たびの きろく',tripPlaces:(a,b)=>`いった ところ: ${b}かしょの うち ${a}かしょ`,tripKm:k=>`とんだ きょり: ${k}`,tripNew:'あたらしい たびを はじめる',tripAll:'すごい! ぜんぶの ところに いったよ。きみは うちゅうたんけんの ヒーロー だ!',tripSay:'これまでの たびの きろく だよ!',tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
 const KJL={sunHere:'太陽系',armPer:'ペルセウス腕',armSC:'たて・ケンタウルス腕',armOri:'オリオン腕',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It has a long bar of stars in the middle, and two giant swirly arms.','It has more than 100 billion stars. The Sun is just one of them!','We live in a small arm called the Orion Arm, about halfway out from the middle. That yellow dot is us!']},
@@ -761,6 +764,33 @@ const SPK_OFF='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 
 const scene=$('scene'),stage=$('stage'),bubble=$('bubble'),hint=$('hint');
 let i=EARTH,started=false,busy=false,muted=false,bubbleT=0;
 const visited=new Set();
+/* ---------- trip log: places visited and real distance flown (saved on this device) ---------- */
+// average distance from the Sun in AU (comet: Halley's Comet's average distance); moons: distance from their planet in km
+const TRIP_AU=[0,.39,.72,1,1.52,2.7,2.77,5.2,9.58,19.2,30.05,39.5,43.1,45.8,67.7,17.8];
+const MOON_KM={moon:384400,phobos:9376,deimos:23463,io:421700,europa:671000,ganymede:1070400,callisto:1882700,titan:1221870,enceladus:238020,miranda:129900,titania:436300,oberon:583500,triton:354760,charon:19591};
+let TRIP={seen:[],km:0,at:3,moon:null,done:0};
+try{const t=JSON.parse(localStorage.getItem('rts-trip')||'null');if(t&&Array.isArray(t.seen))TRIP=Object.assign(TRIP,t)}catch(e){}
+const tripTotal=()=>B.length+Object.keys(MOON_KM).length;
+function tripSave(){try{localStorage.setItem('rts-trip',JSON.stringify(TRIP))}catch(e){}drawTrip()}
+function tripSee(key){if(!TRIP.seen.includes(key)){TRIP.seen.push(key);if(TRIP.seen.length===tripTotal()&&!TRIP.done){TRIP.done=1;setTimeout(()=>{if(!busy)talk([tr('tripAll')])},4200)}}}
+function tripArrive(j){
+  if(TRIP.moon){TRIP.km+=MOON_KM[TRIP.moon];TRIP.moon=null}
+  TRIP.km+=Math.abs(TRIP_AU[j]-TRIP_AU[TRIP.at])*149.6e6;TRIP.at=j;tripSee('s'+j);tripSave();
+}
+function tripMoon(id,inward){TRIP.km+=MOON_KM[id];if(inward){TRIP.moon=id;tripSee('m'+id)}else TRIP.moon=null;tripSave()}
+function fmtKm(km){
+  km=Math.round(km);
+  if(lang==='ja'){if(km>=1e8)return (km/1e8).toFixed(km<1e9?1:0).replace(/\.0$/,'')+'おく キロ';if(km>=1e4)return Math.round(km/1e4)+'まん キロ';return km+' キロ'}
+  if(km>=1e9)return (km/1e9).toFixed(1).replace(/\.0$/,'')+' billion km';if(km>=1e6)return (km/1e6).toFixed(1).replace(/\.0$/,'')+' million km';return km.toLocaleString('en-US')+' km';
+}
+function drawTrip(){const b=$('trip');if(!b)return;b.querySelector('b').textContent=`${TRIP.seen.length}/${tripTotal()}`;b.querySelector('i').textContent=fmtKm(TRIP.km);b.title=tr('tripT')}
+function showTrip(){
+  A();if(busy)return;
+  bubble.innerHTML=`<b>${tr('tripT')}</b><div class="tripbox"><div>🪐 ${tr('tripPlaces')(TRIP.seen.length,tripTotal())}</div><div>🚀 ${tr('tripKm')(fmtKm(TRIP.km))}</div><button class="pill" id="tripNew">${tr('tripNew')}</button></div>`;
+  bubble.hidden=false;clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,12000);hl(-1);
+  talk(lang==='ja'?[tr('tripSay')]:[`You've visited ${TRIP.seen.length} of ${tripTotal()} places, and flown ${fmtKm(TRIP.km).replace(' km',' kilometers')}!`]);
+  $('tripNew').onclick=e=>{e.stopPropagation();A();TRIP={seen:['s'+i],km:0,at:i,moon:null,done:0};tripSave();bubble.hidden=true;chime()};
+}
 
 /* ---------- drawing ---------- */
 const SPOTS={0:[['sunspots',30,30,9,7,'sunspot'],['flare',97,62,13,11,'flare']],4:['marspole',50,4,32,10],7:['grs',64,64,14,9],10:['gds',40,58,14,8]};
@@ -844,7 +874,7 @@ function zoomFly(to,inward){
   setTimeout(()=>{
     scene.classList.remove('fly');stage.style.transformOrigin='';
     starTarget=reduce?0:.3;rkSel=null;if(!inward)rocketEl.classList.remove('landed');(inward?rkTo(rkPark,reduce?1:300,0):rkHop(rkPark,reduce?1:1300,60)).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});busy=false;
-    visited.add(i);drawCard();drawMap();drawButtons();chime();
+    visited.add(i);tripArrive(i);drawCard();drawMap();drawButtons();chime();
     setTimeout(speakStop,450);
   },2050);
 }
@@ -1304,7 +1334,7 @@ function moonZoom(id,inward){
   stage.style.transition='transform .9s cubic-bezier(.55,0,.9,.45),opacity .9s';
   stage.style.transform=inward?'scale(5)':'scale(.3)';stage.style.opacity=0;
   setTimeout(()=>{
-    flyMoon=null;
+    flyMoon=null;tripMoon(id,inward);
     if(inward){moonView=id;moonOn=false;stage.classList.remove('withmoons');drawStage();moonSel=id}
     else{moonView=null;moonSel=null;drawStage();showMoons();moonSel=id;cancelAnimationFrame(moonRAF);moonFrame(performance.now());moonSel=null}
     const [nx,ny]=inward?[50,50]:org(stage.querySelector(sel));
@@ -1373,7 +1403,7 @@ async function fly(to){
   scene.classList.remove('fly','backward');RS.a=-90;rkApply();
   requestAnimationFrame(()=>svg.style.transition='');
   rocketEl.classList.add('landed');rkMode='park';busy=false;
-  visited.add(i);drawCard();drawMap();drawButtons();chime();
+  visited.add(i);tripArrive(i);drawCard();drawMap();drawButtons();chime();
   setTimeout(speakStop,450);
 }
 function go(){
@@ -1399,7 +1429,7 @@ async function blastOff(){
   }
   c.className='word';c.textContent=tr('blastW');talk([tr('blastW')]);tone(260,900,.8,'sawtooth',.06);
   await wait(800);
-  ov.hidden=true;started=true;visited.add(i);drawButtons();drawMap();
+  ov.hidden=true;started=true;visited.add(i);TRIP.at=i;tripSee("s"+i);tripSave();drawButtons();drawMap();
   if(sysOn)talk([tr('sysTalk')]);else openSys();
 }
 function setMute(m){
@@ -1407,7 +1437,7 @@ function setMute(m){
   if(m)hush();
   musicVol();
 }
-function applyLang(){
+function applyLang(){setTimeout(drawTrip,0);
   setTimeout(icoNames,0);
   const t=T[lang];
   document.documentElement.lang=lang;
@@ -1434,6 +1464,7 @@ function goBack(){if(moonView)moonZoom(moonView,false);else if(i===CERES)zoomFly
 $('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy){if(moonSel)speakMoon();else speakStop()}};
 $('toPlanet').onclick=()=>{A();if(moonView)moonZoom(moonView,false);else{moonSel=null;rocketHome();drawCard();speakStop()}};
 $('mute').onclick=()=>setMute(!muted);
+$('trip').onclick=e=>{e.stopPropagation();showTrip()};
 // small language / music / sound buttons that follow the orange "Back to..." button in every other view
 {const mini=document.createElement('div');mini.id='mini';mini.hidden=true;
   mini.innerHTML=['lang','music','mute'].map(k=>`<button class="round" data-k="${k}"></button>`).join('');document.body.append(mini);
@@ -1664,7 +1695,7 @@ function zoomIn(j,quiet){
   sysAnim={from:0,to:1,dur:reduce?10:1500,t0:performance.now(),done:()=>{
     sysOn=false;sys.hidden=true;app.classList.remove('away');
     if(j!==i){hideMoons();i=j;drawStage()}
-    visited.add(i);drawCard();drawMap();drawButtons();chime();
+    visited.add(i);tripArrive(i);drawCard();drawMap();drawButtons();chime();
     setTimeout(speakStop,450);
   }};
 }
@@ -2513,7 +2544,7 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
-  out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['sunspots','flare','marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
+  out.add(tr('tapMoon'));out.add(tr('tripAll'));out.add(tr('tripSay'));out.add(tr('allSay'));for(const key of ['sunspots','flare','marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
   for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   const mv=moonView;Object.keys(MOONS).forEach(id=>{moonView=id;moonParts(id).forEach(t=>out.add(t));out.add(tr('secret')+' '+moonX(id));moonView=null;moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
