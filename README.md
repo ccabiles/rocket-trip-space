@@ -47,7 +47,7 @@ and in Japanese (recorded clips).
   - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
 - **Trip log**: a small 🚀 badge in the corner counts the places visited (30 in all: planets, dwarf planets, moons, the asteroid belt and the comet) and the real distance flown. Tap it to open the trip log page:
   - a checklist of every place, grouped (rocky planets, giant planets, dwarf planets, moons…), with a tick on the ones visited; tap one you haven't visited to fly there
-  - 9 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
+  - 9 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Secret Keeper (hear all 90 secrets), Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
   - everything is saved on the device; "Start a new trip" clears it
 - **Real videos**: short silent NASA clips of a solar flare (tap the Sun's flare) and of the Great Red Spot (tap Jupiter's red spot)
 - **Look around**: on the Moon and Mars pages, a "Look around" picture opens a real panorama you can drag: the Apollo 17 landing site and a full 360° circle from the Perseverance rover
@@ -103,7 +103,7 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `photo-spot1`: NASA/JAXA Hinode, cropped · public domain · [images.nasa.gov 0601385](https://images.nasa.gov/details/0601385)
 - `photo-spot2`: NASA/SDO · public domain · [images.nasa.gov GSFC_20171208_Archive_e000923](https://images.nasa.gov/details/GSFC_20171208_Archive_e000923)
 - `photo-grs`: NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, cropped · licence not stated on its Commons page · [File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg](https://commons.wikimedia.org/wiki/File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg)
-- `photo-satrings`: NASA/JPL/Space Science Institute · Public domain · [File:Saturn's rings dark side mosaic.jpg](https://commons.wikimedia.org/wiki/File:Saturn%27s_rings_dark_side_mosaic.jpg)
+- `photo-satrings`: NASA/JPL/Space Science Institute, cropped · public domain · [images.nasa.gov PIA11657](https://images.nasa.gov/details/PIA11657)
 - `photo-saturn`: NASA / JPL / Space Science Institute · Public domain · [File:Saturn during Equinox.jpg](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg)
 - `photo-sgra`: EHT Collaboration · CC BY 4.0 · [File:EHT Sagittarius A black hole.tif](https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif)
 - `photo-sun`: NASA/SDO (AIA) · Public domain · [File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg](https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg)
