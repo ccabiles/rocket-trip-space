@@ -32,6 +32,10 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .tap{display:grid;place-items:center;padding:0;border-radius:50%}
 .body{position:relative;width:max(calc(var(--s)*1.1cqmin),76px);aspect-ratio:var(--r,1);animation:bob 4s ease-in-out infinite}
 .ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:2}
+.spot{position:absolute;z-index:3;border-radius:50%;cursor:zoom-in}
+.spot.on{animation:spotring 1.2s ease-out 3}
+@keyframes spotring{0%{box-shadow:0 0 0 0 rgba(255,210,63,.9)}100%{box-shadow:0 0 0 18px rgba(255,210,63,0)}}
+.bubble ul{margin:6px 0 0;padding:0 0 0 18px;text-align:left;font-size:.9em}.bubble li{margin:3px 0}
 .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.4),transparent 30%),radial-gradient(circle at 38% 32%,transparent 48%,rgba(12,0,40,.5) 100%)}
 .glow .ball{overflow:visible;box-shadow:0 0 6cqmin #ffb02e,0 0 16cqmin rgba(255,150,40,.5)}
 .glow::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:repeating-conic-gradient(rgba(255,210,63,.45) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(closest-side,transparent 70%,#000 72%,transparent 100%);mask:radial-gradient(closest-side,transparent 70%,#000 72%,transparent 100%);animation:spin 30s linear infinite}
@@ -85,7 +89,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .go.ready{animation:pulse 1.4s ease-in-out infinite}
 .back{background:#3d2e85;box-shadow:0 7px 0 #221756}
 .big:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
-.map{position:relative;display:flex;gap:8px;overflow-x:auto;padding:22px 6px 6px;scrollbar-width:thin;align-items:center}
+.map{position:relative;display:flex;gap:8px;justify-content:space-between;overflow-x:auto;padding:22px 24px 6px;scrollbar-width:thin;align-items:center}
 .dot{flex:none;width:44px;height:44px;border-radius:50%;position:relative;padding:0}
 .dot i{position:absolute;inset:5px;border-radius:50%}
 .dot.seen i{filter:none}
@@ -236,6 +240,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .gcard{position:absolute;left:16px;bottom:16px;width:min(440px,calc(100% - 32px));max-height:46%;z-index:3;transition:opacity .4s}
 .gcard.hid{opacity:0;pointer-events:none}
 .gcard{overflow:auto}
+#rzcard{max-height:min(70%,640px);width:min(520px,calc(100% - 32px))}
 .gcard .head{flex-direction:column;gap:6px}.gcard .head>div:first-child{width:100%}.gcard .tile{width:clamp(70px,7vw,92px)}
 #unic{cursor:pointer}
 .gcard h2{font-size:clamp(32px,4.5vw,46px)}
@@ -701,6 +706,12 @@ const GT={
       ja:{kind:'うちゅう',n:'みえる うちゅう ぜんぶ',kj:'観測可能な宇宙',hi:'これが みえる うちゅう ぜんぶ だよ!',f:['ちいさな てんの ひとつ ひとつが ぎんが。ぎんがは 2ちょうこくらい あって、それぞれに ほしが なんおくこも あるよ!','ぎんがは、くもの すみたいに ながく つながって いるんだ。あまのがわ ぎんがは まんなかの ちいさな ひとつぶ。','ひかりが とどく ところまでしか みえないよ。それが ひかって いる はし だよ!']}},
  rings:{en:{kind:"Saturn's Rings",n:'Rings Up Close',kj:'',hi:"Wow! We zoomed right into Saturn's rings!",f:["Up close, Saturn's rings are made of billions of chunks of ice and rock.",'Some pieces are as small as grains of sand, and some are as big as a house!','The rings are super wide but very thin. In most places they are thinner than a tall building!']},
       ja:{kind:'どせいの わ',n:'ちかくで みた わ',kj:'土星の環',hi:'わあ! どせいの わの なかまで ズームしたよ!',f:['ちかくで みると、どせいの わは こおりと いわの かけらが なんおくこも あつまって できて いるよ。','すなつぶ くらいの ちいさな かけらも あれば、いえくらい おおきな かけらも あるんだ!','わは とても ひろいけど とても うすくて、たかい ビルより うすい ところが おおいよ!']}},
+ marspole:{en:{n:"Mars's ice cap",f:["The white patch at the top of Mars is an ice cap, like at Earth's North Pole!","It's made of frozen water and frozen carbon dioxide, called dry ice.",'In summer it shrinks, and in winter it grows bigger again.']},
+      ja:{n:'かせいの きょくかん',kj:'極冠',f:['かせいの うえの しろい ところは こおりの ぼうし。ちきゅうの ほっきょく みたいだね!','こおった みずと、ドライアイスで できて いるよ。','なつには ちいさく なって、ふゆには また おおきく なるんだ。']}},
+ grs:{en:{n:'The Great Red Spot',f:['That red spot is a giant storm, bigger than the whole Earth!','Its winds spin around faster than a race car.','People have watched it swirl for more than 150 years!']},
+      ja:{n:'だいせきはん',kj:'大赤斑',f:['あの あかい もようは、ちきゅうより おおきな あらし なんだ!','かぜは レースカーより はやく ぐるぐる まわって いるよ。','150ねん いじょうも まえから、ずっと うずまいて いるんだ!']}},
+ gds:{en:{n:'The Great Dark Spot',f:['That dark spot is a huge storm, about as big as the Earth!','Neptune has the fastest winds of any planet, faster than a jet plane!','Storms on Neptune come and go. This one was gone a few years after Voyager 2 saw it.']},
+      ja:{n:'だいあんぱん',kj:'大暗斑',f:['あの くろい もようは、ちきゅうくらい おおきな あらし なんだ!','かいおうせいの かぜは、ジェットきより はやいんだよ!','あらしは できたり きえたり するよ。これは ボイジャー2ごうが みた すこし あとに きえちゃったんだ。']}},
  urings:{en:{kind:"Uranus's Rings",n:'Rings Up Close',kj:'',hi:"Wow! We zoomed right into Uranus's rings!",f:['Uranus has 13 thin rings, and they are dark, like coal!','They are made of dark rocks and dust, from tiny specks to boulders as big as a car.','Uranus is tipped on its side, so its rings go around it up and down, like a big target!']},
       ja:{kind:'てんのうせいの わ',n:'ちかくで みた わ',kj:'天王星の環',hi:'わあ! てんのうせいの わの なかまで ズームしたよ!',f:['てんのうせいには ほそい わが 13こ あって、すみ みたいに くろっぽいんだ!','くろい いわや ちりで できて いて、こまかい つぶから くるまくらいの いわまで あるよ。','てんのうせいは よこだおしだから、わも たてに まわって いて、まとみたいに みえるんだ!']}},
  comet:{en:{n:'Comet',f:["That's a comet! A comet is a big, dirty snowball from far, far away.",'When it comes close to the Sun, it melts a little and grows a long, glowing tail.','Its tail always points away from the Sun!']},
@@ -721,12 +732,15 @@ let i=EARTH,started=false,busy=false,muted=false,bubbleT=0;
 const visited=new Set();
 
 /* ---------- drawing ---------- */
+const SPOTS={4:['marspole',50,4,32,10],7:['grs',64,64,14,9],10:['gds',40,58,14,8]};
+function spotHTML(b){const j=B.indexOf(b),S=SPOTS[j];if(!S)return'';const[k,x,y,w,h]=S;
+  return `<span class="spot" data-k="${k}" style="left:${x-w}%;top:${Math.max(0,y-h)}%;width:${2*w}%;height:${2*h+Math.min(0,y-h)}%"></span>`}
 function bodyHTML(b){
   if(b.k==='comet')return `<div class="cometart"><i class="tail t1"></i><i class="tail t2"></i><span class="nuc">${FACE}</span></div>`;
   if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock${r[3]?' fc':''}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}<span class="ceresin" id="ceresIn" role="button" tabindex="0" aria-label="${L(CERES).n}" style="background:${B[CERES].bg}">${FACE}<em>${L(CERES).n}</em></span></div>`;
   const R=b.ring&&RG[b.ring];
   const ring=c=>R?`<div class="rings ${c} ${b.ring}" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></div>`:'';
-  return `<div class="body${b.glow?' glow':''}" style="--s:${b.s};--r:${b.r||1}">${ring('rb')}<div class="ball" style="background:${b.bg}">${b.extra||''}${FACE}</div>${ring('rf')}</div>`;
+  return `<div class="body${b.glow?' glow':''}" style="--s:${b.s};--r:${b.r||1}">${ring('rb')}<div class="ball" style="background:${b.bg}">${b.extra||''}${FACE}${spotHTML(b)}</div>${ring('rf')}</div>`;
 }
 // Japanese names can be long: shrink the heading until it fits on one line
 function fitName(el){
@@ -752,7 +766,7 @@ function drawStage(){
   const b=B[i];
   if(i===8||i===9)setTimeout(()=>(i===9?['dark']:['ice','rock']).forEach(rockLater),1500);
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
-  $('tap').onclick=e=>{if(e.target.closest('#ceresIn')){A();ceresHop()}else if((i===8||i===9)&&e.target.closest('.rings')){A();openRings(e)}else secret()};
+  $('tap').onclick=e=>{const sp=e.target.closest('.spot');if(sp){A();spotInfo(sp);return}if(e.target.closest('#ceresIn')){A();ceresHop()}else if((i===8||i===9)&&e.target.closest('.rings')){A();openRings(e)}else secret()};
   const c=$('ceresIn');if(c)c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();ceresHop()}};
 }
 // zoom straight into Ceres from the belt (and back out again)
@@ -1199,6 +1213,14 @@ function pickMoon(id){
   if(moonSel===id){speakMoon();return}
   hush();whoosh();moonSel=id;bubble.hidden=true;drawCard();rocketGo(id);
   setTimeout(()=>{if(moonSel===id)speakMoon()},reduce?0:1100);
+}
+function spotInfo(el){
+  if(busy)return;const d=GT[el.dataset.k][lang];
+  boing();el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+  bubble.innerHTML=`<b>${d.n}${lang==='ja'&&d.kj?' · '+d.kj:''}</b><ul>${d.f.map(t=>`<li>${t}</li>`).join('')}</ul>`;bubble.hidden=false;
+  clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,20000);
+  const lis=[...bubble.querySelectorAll('li')];
+  hl(-1);talk([d.n+'!',...d.f],k=>lis.forEach((li,n)=>li.style.color=n===k-1?'#c2368a':''));
 }
 function secret(){
   if(busy)return;
@@ -2071,7 +2093,7 @@ function galCard(){
 
 /* ---------- Saturn's rings up close ---------- */
 const rz=$('rz'),rzc=$('rzc'),rx=rzc.getContext('2d');
-let rzOn=false,rzP=null,rzW=0,rzH=0,rzLast=0,rzT0=0,rzJ=8;const rzPs={};
+let rzTap=null,rzOn=false,rzP=null,rzW=0,rzH=0,rzLast=0,rzT0=0,rzJ=8;const rzPs={};
 // the two ring close-ups: Saturn's bright icy rings, Uranus's narrow dark ringlets
 const RZS={
  8:{key:'rings',kj:'土星の環',sky:['#e9d6a6','#d7b97e','#f1e2b8','#cfae73','#ead6a4','#c9a56a'],band:'230,214,170',n:420,kinds:r=>r()<.15?'rock':'ice'},
@@ -2112,7 +2134,8 @@ function rockFrames(kind,seed,size){
       const bs=.9*Math.min(1,n0[2]*2.5);let nx=n0[0]-hx/e*bs,ny=n0[1]-hy/e*bs,nz=n0[2]+.15;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
       const di=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]),fi=Math.max(0,nx*F[0]+ny*F[1]+nz*F[2]);
       const o=rot(n0[0],n0[1],n0[2]);let tx=0;for(const w of S.tex)tx+=Math.sin(w[0]*o[0]*1.7+w[1]*o[1]*1.7+w[2]*o[2]*1.7+w[3]);
-      const mix=Math.max(0,Math.min(1,.5+tx*.45)),lit=(.1+di*1.0+fi*.18)*(.85+.15*Math.sin(tx*3));
+      const gr=((Math.sin(o[0]*127.1+o[1]*311.7+o[2]*74.7)*43758.5)%1+1)%1;   // grainy speckle, like real rock
+      const mix=Math.max(0,Math.min(1,.5+tx*.16+(gr-.5)*.5)),lit=(.1+di*1.0+fi*.18)*(.9+.2*(gr-.5));
       const sp=kind==='ice'?Math.pow(Math.max(0,2*di*nz-L[2]),12)*.18:0;
       const q=(j*size+k)*4,a=Math.max(0,Math.min(1,(Re-rho)/px+.5));
       for(let ch=0;ch<3;ch++)d[q+ch]=Math.min(255,(col[0][ch]*(1-mix)+col[1][ch]*mix)*lit*(ch===0?1+fi*.08:1)+sp*255);
@@ -2179,6 +2202,8 @@ function openRings(e){
   busy=true;hush();whoosh();bubble.hidden=true;
   const sr=stage.getBoundingClientRect(),ox=(e.clientX-sr.left)/sr.width*100,oy=(e.clientY-sr.top)/sr.height*100;
   stage.style.transformOrigin=`${ox}% ${oy}%`;stage.style.transition='transform .8s cubic-bezier(.55,0,.9,.45)';stage.style.transform='scale(7)';
+  {const sc=scene.getBoundingClientRect(),tx=e.clientX-sc.left,ty=e.clientY-sc.top;rzTap={x:tx,y:ty};rocketHome(true);rocketEl.classList.remove('landed');
+   const a=Math.atan2(ty-RS.cy,tx-RS.cx)*180/Math.PI;rkTo(()=>({cx:tx,cy:ty,a,s:.05}),reduce?1:700,40)}
   setTimeout(()=>{
     rzJ=i;rzOn=true;rockSet(rzJ===9?'dark':'ice');if(rzJ===8)rockSet('rock');rzP=rzPs[rzJ]||(rzPs[rzJ]=rzMake(rzJ));rzLayout();rzText();rz.style.opacity=0;rz.hidden=false;rzLast=0;requestAnimationFrame(rzFrame);
     requestAnimationFrame(()=>rz.style.opacity=1);
@@ -2190,6 +2215,7 @@ function closeRings(){
   setTimeout(()=>{rzOn=false;rz.hidden=true;
     stage.style.transition='transform .8s cubic-bezier(.1,.55,.45,1)';stage.style.transform='none';
     setTimeout(()=>{stage.style.transformOrigin='';stage.style.transition=''},850);
+    rkTo(rkPark,reduce?1:1300,50).then(()=>{if(!rk&&!busy){rkMode='park';rocketEl.classList.add('landed')}});   // back out of the rings and land
   },reduce?0:500);
 }
 $('rzBack').onclick=closeRings;$('rzhear').onclick=()=>{A();rzSpeak()};
@@ -2347,7 +2373,8 @@ window.__jaLines=()=>{
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
   ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
-  out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
+  out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t))}
+  for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
   Object.keys(MOONS).forEach(id=>{moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
   lang=o;return[...out];

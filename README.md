@@ -10,6 +10,7 @@ flies over to it.
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
 - On Saturn's or Uranus's page, tap the rings to zoom right into them: tumbling 3D chunks of ice and rock (dark, narrow ringlets for Uranus) with the planet in the sky, and three facts
+- Tap Mars's white ice cap, Jupiter's Great Red Spot or Neptune's Great Dark Spot to hear about them
 - The rocket stands on each world, lifts off when you press Go, and lands tail-first on the next one (also in the solar system map)
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
 - Tap the planet to hear a secret fact
