@@ -224,6 +224,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #scl>:not(canvas){transition:opacity .4s}
 #scl.moving>:not(canvas){opacity:0;pointer-events:none}
 #sclc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.sclsub{flex-basis:100%}.sclsub[hidden]{display:none}
 .filt{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
 .filt label{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
 .filt input{width:18px;height:18px;accent-color:#ffd23f;margin:0}
@@ -365,12 +366,16 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <h2 data-t="cmpTitle">Compare the Planets</h2>
     <div class="hb">
       <div class="seg ctabs"><button class="tab ctab" data-c="size" data-t="tSize">Size</button><button class="tab ctab" data-c="day" data-t="tDay">Day</button><button class="tab ctab" data-c="year" data-t="tYear">Year</button><button class="tab ctab" data-c="grav" data-t="tGrav">Gravity</button><button class="tab ctab" data-c="temp" data-t="tTemp">Temperature</button></div>
+      <button class="pill home" id="sclBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
+    </div>
+    <div class="hb sclsub">
       <div class="seg" id="sclTabs"><button class="tab on" data-m="size" data-t="tabSize">Side by side</button><button class="tab" data-m="dist" data-t="tabDist">Distances</button><button class="tab" data-m="both" data-t="tabBoth">Both</button></div>
-      <div class="filt" id="sclFilt"><label><input type="checkbox" data-f="planet" checked><span data-t="fPlanets">Planets</span></label><label><input type="checkbox" data-f="dwarf" checked><span data-t="fDwarfs">Dwarf planets</span></label><label><input type="checkbox" data-f="moon" checked><span data-t="fMoons">Moons</span></label></div>
       <button class="pill zoom" id="sclSort"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="4"/><circle cx="13" cy="12" r="2.8"/><circle cx="19.5" cy="12" r="1.7"/></svg><span id="sclSortT"></span></button>
       <button class="pill" id="sclPrev" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="sclPrev">Back</span></button>
       <button class="pill zoom" id="sclNext" hidden><span data-t="sclNext">Next</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4 17 12l-8.5 8-2-2 6.4-6-6.4-6z"/></svg></button>
-      <button class="pill home" id="sclBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
+    </div>
+    <div class="hb sclsub" id="sclFiltRow">
+      <div class="filt" id="sclFilt"><label><input type="checkbox" data-f="planet" checked><span data-t="fPlanets">Planets</span></label><label><input type="checkbox" data-f="dwarf" checked><span data-t="fDwarfs">Dwarf planets</span></label><label><input type="checkbox" data-f="moon" checked><span data-t="fMoons">Moons</span></label></div>
     </div>
   </div>
   <div class="sclcap" id="sclCap"></div>
@@ -1830,7 +1835,7 @@ function bothHop(dir){
   hush();whoosh();camFly={a,b,t0:performance.now(),dur:reduce?10:Math.min(6500,1700+900*Math.log2(1+d/.25)),v:0};sclButtons();
 }
 function sclButtons(){
-  $('sclSort').hidden=sMode!=='size';$('sclSortT').textContent=tr(sOrder==='big'?'sortOrder':'sortBig');
+  $('sclSort').hidden=$('sclFiltRow').hidden=sMode!=='size';$('sclSortT').textContent=tr(sOrder==='big'?'sortOrder':'sortBig');
   $('sclPrev').hidden=$('sclNext').hidden=sMode!=='both';
   $('sclPrev').disabled=hop===0||!!camFly;$('sclNext').disabled=hop===HOPS.length-1||!!camFly;
   document.querySelectorAll('#sclTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.m===sMode));document.querySelectorAll('#scl .ctab').forEach(b=>b.classList.toggle('on',b.dataset.c==='size'));
