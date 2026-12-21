@@ -241,6 +241,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .morb{position:absolute;inset:0;pointer-events:none}
 .morb canvas{position:absolute;left:0;top:0;pointer-events:none}
 .allm{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:600;font-size:16px;cursor:pointer;vertical-align:middle;margin:4px 0}
+.allm[hidden]{display:none}
 .allm input{width:20px;height:20px;accent-color:#ffd23f;margin:0}
 .allm:has(input:checked){background:rgba(255,210,63,.18)}
 .moonb{position:absolute;left:0;top:0;border-radius:50%;padding:0;pointer-events:auto;transition:box-shadow .2s}
@@ -584,6 +585,7 @@ Object.assign(MOONS,{
   media:[mph('charon','nh',['Charon','カロン']),{t:'spin',f:'tex-charon.jpg',c:'tex-charon',of:['Charon','カロン']}]}
 });
 Object.assign(SRC,{mro:['the Mars Reconnaissance Orbiter spaceship','うちゅうせん マーズ・リコネッサンス・オービター']});
+B[12].moons=[];B[13].moons=[];B[14].moons=[];   // Haumea, Makemake, Eris: moons shown only as dots
 B[3].moons=['moon'];B[4].moons=['phobos','deimos'];B[7].moons=['io','europa','ganymede','callisto'];B[8].moons=['enceladus','titan'];B[9].moons=['miranda','titania','oberon'];B[10].moons=['triton'];B[11].moons=['charon'];
 const T={
  en:{h1a:'Rocket trip through ',h1b:'space',zoom:'Zoom out',tap:'Tap me!',hear:'Hear it again',back:'Back',go:'Go!',sys:'Our solar system',fast:'Faster!',slow:'Slower',sysBack:'Back to rocket',sysHint:'Tap a planet to fly there!',startH:'Ready, astronaut?',startP:"Let's fly a rocket to the Sun, every planet, the asteroid belt and the dwarf planets!",blast:'Blast<br>off!',endH:'You did it!',endP:'You flew through the whole solar system and visited all <b>{n}</b> stops. Super astronaut!',home:'Fly home to Earth',again:'Start over',close:'Close',flying:'Flying to...',stop:'Stop {a} of {b}',secret:'Secret!',photo:'Real photo',spin:'Spinning',art:'Drawing',anim:'Drawing',cd:['3','2','1'],blastW:'Blast off!',endTalk:'You did it! You flew through the whole solar system. You are a super astronaut!',sysTalk:'Wow! This is our whole solar system. All the planets go around and around the Sun. Tap one to fly there!',hello:"Let's go on a rocket trip!",langBtn:'あ',langLabel:'日本語にする',
@@ -936,7 +938,7 @@ const spk=(j,t)=>lang==='en'&&B[j].say?t.split(B[j].n).join(B[j].say):t;
 function stopParts(j){
   const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
   const intro=b.k==='comet'?(ja?'これは ほうきぼし だよ!':"This is a comet!"):belt?(ja?'これは しょうわくせいたい だよ! うちゅうの いわが いっぱい あつまって いるよ。':`This is the asteroid belt! It's ${K.belt[1]}.`):(ja?`これは ${l.n} だよ! ${l.kind} だよ。`:`This is ${l.say}! It's ${K[b.k][1]}.`);
-  const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${b.moons.length>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
+  const tap=b.moons?(ja?`${l.n}を さわると、つきが みられるよ!`:`Tap ${l.say} to see its ${(b.moons.length||MTOT[j])>1?'moons':'moon'}!`):(ja?`${belt?'いわ':l.n}を さわると、ひみつが きけるよ!`:`Tap ${belt?'the rocks':l.say} for a secret!`);
   return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap];
 }
 const mName=id=>lang==='ja'?MOONS[id].ja.n:MOONS[id].n;
@@ -949,13 +951,13 @@ function speakMoon(){talk(moonParts(moonSel),k=>hl(k-1))}
 function speakStop(){talk(stopParts(i),k=>hl(k-1))}
 /* ---------- actions ---------- */
 let moonOn=false,moonSel=null,moonRAF=0,allOn=false;
-const MTOT={7:95,8:274,9:28,10:16};
+const MTOT={7:95,8:274,9:28,10:16,11:5,12:2,13:1,14:1};
 const ALLM={};
 function allMoons(j){
   if(ALLM[j])return ALLM[j];
   const r=rng(j*977+3),n=MTOT[j]-B[j].moons.length,out=[];
   for(let k=0;k<n;k++){
-    const inner=k<(j===7?4:j===8?20:j===9?13:6);       // small moons close to the planet go the normal way
+    const inner=k<(j===7?4:j===8?20:j===9?13:j===10?6:9);       // small moons close to the planet go the normal way
     const d=inner?.15+r()*.25:.35+r()*.75;               // 0 = planet edge, 1 = outer edge of the view
     out.push({d,a:r()*6.283,tilt:(r()-.5)*(inner?.15:.9),e:inner?1:.75+r()*.5,dir:inner||r()<.25?1:-1,sz:inner?3+r()*1.2:2.2+r()*1.8,c:r()<.5?'#ffd9a8':'#f2b97a'});
   }
@@ -963,14 +965,14 @@ function allMoons(j){
 }
 function showMoons(){
   const b=B[i];if(!b.moons||moonOn)return;
-  moonOn=true;stage.classList.add('withmoons');moonBtn(i);
+  moonOn=true;stage.classList.add('withmoons');if(!b.moons.length)allOn=true;moonBtn(i);
   stage.insertAdjacentHTML('beforeend',`<div class="morb" id="morb">${b.moons.map(id=>`<button class="moonb${MOONS[id].lumpy?' lumpy':''}" data-m="${id}" aria-label="${mName(id)}" style="background:${MOONS[id].bg}"><span class="ml">${mName(id)}</span></button>`).join('')}</div>`);
   $('morb').onclick=e=>{const m=e.target.closest('.moonb');if(m){e.stopPropagation();pickMoon(m.dataset.m)}};
   cancelAnimationFrame(moonRAF);moonRAF=requestAnimationFrame(moonFrame);
 }
 function hideMoons(){rocketHome();moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
 function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons');
-  $('allMoonsL').hidden=!moonOn||!MTOT[j]||!!flying;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j])}
+  $('allMoonsL').hidden=!moonOn||!MTOT[j]||!B[j].moons.length||!!flying;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j])}
 $('allMoons').onchange=e=>{A();allOn=e.target.checked;if(!allOn){['allmB','allmF'].forEach(id=>{const c=$(id);if(c)c.remove()})}else{hush();talk([mCount(i),tr('allSay')])}};
 $('showMoons').onclick=()=>{A();if(busy)return;if(moonOn){hush();hideMoons();drawCard()}else secret()};
 function moonFrame(now){
@@ -1046,7 +1048,7 @@ function secret(){
   if(el){el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}
   bubble.innerHTML=`<b>${tr('secret')}</b>`;bubble.append(L(i).x);bubble.hidden=false;
   clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,9000);
-  hl(-1);talk(first?[tr('secret')+' '+spk(i,L(i).x),tr('tapMoon')]:[tr('secret')+' '+spk(i,L(i).x)]);
+  hl(-1);talk(first&&B[i].moons.length?[tr('secret')+' '+spk(i,L(i).x),tr('tapMoon')]:[tr('secret')+' '+spk(i,L(i).x)]);
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function fly(to){
