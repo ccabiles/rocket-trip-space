@@ -5,7 +5,12 @@ stop by stop: the Sun, all eight planets, the asteroid belt, the dwarf planets C
 Haumea, Makemake and Eris, and a comet. Tap Earth, Mars, Jupiter, Saturn, Uranus, Neptune or Pluto to see their
 moons orbit around them: the Moon, Phobos and Deimos, Io, Europa, Ganymede and Callisto,
 Enceladus and Titan, Miranda, Titania and Oberon, Triton, and Pluto's Charon. Tap a moon and the rocket
-flies over to it.
+flies over and lands on it, then the view zooms in to the moon's own page; "Back to" zooms out again.
+
+Info cards keep their words at a readable size and fit without scrolling on tablets and most phones
+(on very small phones, such as iPhone SE size, the row of planets at the bottom is hidden to make room,
+and a few long Japanese pages still need a little scrolling). Every page speaks in English (device voice)
+and in Japanese (recorded clips).
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
@@ -24,8 +29,8 @@ flies over to it.
 - Gentle space music, made live in the browser (music button to turn it off)
 - A comet on a long, stretched orbit in the solar system view; it's also the last stop of the trip
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
-- **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
-  middle of the galaxy to see its giant black hole, Sagittarius A*
+- **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
+  middle of the galaxy to see its giant black hole, Sagittarius A*. The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
 - **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Laniakea supercluster and the
   whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,
   "Visit Andromeda" (or tapping it) flies to the Andromeda galaxy

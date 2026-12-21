@@ -27,7 +27,8 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 @media(min-width:880px) and (min-aspect-ratio:5/4){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center}}
 
 /* scene */
-.scene{position:relative;container-type:size;overflow:hidden;height:100%;min-height:210px}
+.scene{position:relative;container-type:size;overflow:hidden;height:100%;min-height:150px}
+@media (max-height:720px){:root{--ff:.83}}
 .stage{position:absolute;inset:0;display:grid;place-items:center}
 .tap{display:grid;place-items:center;padding:0;border-radius:50%}
 .body{position:relative;width:max(calc(var(--s)*1.1cqmin),76px);aspect-ratio:var(--r,1);animation:bob 4s ease-in-out infinite}
@@ -54,6 +55,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .rock{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle at 30% 35%,#7b6b5c 0 10%,transparent 11%),radial-gradient(circle at 65% 62%,#7b6b5c 0 14%,transparent 15%),radial-gradient(circle at 35% 30%,#c4b19b,#8f7b67 60%,#5e4f42);animation:float 5s ease-in-out infinite;display:block}
 .rock .face{z-index:2}
 .bounce{animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
+.moonpage.lumpy .ball{border-radius:58% 42% 52% 48%/44% 56% 44% 56%}
 .rocket{position:absolute;left:3%;bottom:6%;width:clamp(80px,24cqmin,170px);z-index:4;pointer-events:none;transition:left .7s ease-in-out,bottom .7s ease-in-out,transform .7s ease-in-out;transform:rotate(-14deg);animation:hover 2.4s ease-in-out infinite}
 .rocket svg{display:block;width:100%;transition:transform .3s}
 .rocket .flame{transition:opacity .4s}.rocket.landed .flame{opacity:0}
@@ -240,7 +242,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 @media (max-width:520px){.seg .tab{padding:6px 10px;font-size:14px}}
 #gal[hidden]{display:none}
 #galc{position:absolute;left:0;top:0;cursor:pointer}
-.gcard{position:absolute;left:16px;bottom:16px;width:min(440px,calc(100% - 32px));max-height:46%;z-index:3;transition:opacity .4s}
+.gcard{position:absolute;left:16px;bottom:16px;width:min(460px,calc(100% - 32px));max-height:calc(100% - 110px);z-index:3;transition:opacity .4s}
+@media (max-width:759px){.gcard{max-height:58%}}
 .gcard.hid{opacity:0;pointer-events:none}
 .gcard{overflow:auto}
 #rzcard{max-height:min(70%,640px);width:min(520px,calc(100% - 32px))}
@@ -297,16 +300,20 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .card .tile{width:calc(clamp(76px,8.5vw,108px)*var(--cz,1))}
 .gcard .tile{width:calc(clamp(70px,7vw,92px)*var(--cz,1))}
 #facts{gap:calc(8px*var(--cz,1));margin-bottom:calc(12px*var(--cz,1))}
-#facts li{font-size:calc(clamp(17px,2.1vw,22px)*var(--cz,1));padding:calc(8px*var(--cz,1)) 12px calc(8px*var(--cz,1)) 44px}
+#facts li{font-size:calc(clamp(17px,2.1vw,22px)*max(var(--cz,1),var(--ff,.9)));padding:calc(8px*var(--cz,1)) 12px calc(8px*var(--cz,1)) 44px}
 #facts li::before{top:calc(8px*var(--cz,1) + .66em - 10px)}
 .gcard .facts{gap:calc(8px*var(--cz,1));margin-bottom:calc(12px*var(--cz,1))}
-.gcard .facts li{font-size:calc(clamp(16px,1.9vw,20px)*var(--cz,1));padding:calc(6px*var(--cz,1)) 12px calc(6px*var(--cz,1)) 40px}
+.gcard .facts li{font-size:calc(clamp(16px,1.9vw,20px)*max(var(--cz,1),.94));padding:calc(6px*var(--cz,1)) 12px calc(6px*var(--cz,1)) 40px}
 .gcard .facts li::before{top:calc(6px*var(--cz,1) + .66em - 9px)}
-.card .mcount{font-size:calc(clamp(16px,1.9vw,20px)*var(--cz,1));margin-bottom:calc(12px*var(--cz,1))}
-.card .pill{height:calc(52px*max(var(--cz,1),.68));font-size:calc(19px*max(var(--cz,1),.78))}
-.card .media{gap:calc(10px*var(--cz,1))}.card .tile{font-size:calc(14px*max(var(--cz,1),.8))}
+.card .mcount{font-size:calc(clamp(16px,1.9vw,20px)*max(var(--cz,1),.94));margin-bottom:calc(12px*var(--cz,1))}
+.card .pill{height:calc(52px*max(var(--cz,1),.72));font-size:calc(19px*max(var(--cz,1),.84))}
+.card .media{gap:calc(10px*var(--cz,1))}.card .tile{font-size:calc(14px*max(var(--cz,1),.93))}
 .card{padding-top:calc(16px*var(--cz,1));padding-bottom:calc(18px*var(--cz,1))}
 @media(max-width:520px){.card h2{font-size:calc(36px*var(--cz,1))}.card .kj{font-size:calc(28px*var(--cz,1))}.card .tile{width:calc(72px*var(--cz,1))}}
+@media(max-width:640px){.big{height:60px}.map{padding-top:12px}footer{padding-bottom:10px}}
+@media(max-width:640px) and (max-height:720px){.map{display:none}.big{height:52px;font-size:20px}.round{width:46px;height:46px}header{padding-top:6px}}
+@media (max-width:759px){.gcard .head{flex-direction:row;align-items:flex-start}.gcard .head>div:first-child{width:auto;flex:1;min-width:0}#galbar h2,#unibar h2{display:none}}
+.card .kj,.card .sym{display:inline-block;vertical-align:middle}.card .kj:not(:empty){margin-right:14px}
 </style>
 </head>
 <body>
@@ -764,14 +771,26 @@ function fitName(el){
 const refit=()=>{requestAnimationFrame(fitNames);clearTimeout(refit.t);refit.t=setTimeout(fitNames,350)};
 function fitCard(el){
   if(!el||!el.offsetParent)return;
-  let z=1;el.style.setProperty('--cz',z);
-  while(el.scrollHeight>el.clientHeight+1&&z>.42){z-=.04;el.style.setProperty('--cz',z.toFixed(2))}
+  let z=1;el.style.setProperty('--cz',z);el.style.maxHeight='';
+  while(el.scrollHeight>el.clientHeight+1&&z>.62){z-=.04;el.style.setProperty('--cz',z.toFixed(2))}
+  if(el.scrollHeight>el.clientHeight+1){
+    // still too much: make the card taller (the picture above gets a little less room) rather than shrink the words
+    const mn=document.querySelector('main'),side=getComputedStyle(mn).gridTemplateColumns.split(' ').length>1;
+    const lim=el.id==='card'?(side?mn.clientHeight:mn.clientHeight-(innerHeight<=720?135:158)):innerHeight-120;let h=el.clientHeight;
+    while(el.scrollHeight>el.clientHeight+1&&h<lim){h+=12;el.style.maxHeight=h+'px'}
+  }
 }
 const fitNames=()=>{const n=()=>['name','gname','uname','rzname'].forEach(id=>fitName($(id)));n();['card','gcard','ucard','rzcard'].forEach(id=>fitCard($(id)));n()};
 addEventListener('resize',fitNames);
 function drawStage(){
   const b=B[i];
   if(i===8||i===9)setTimeout(()=>(i===9?['dark']:['ice','rock']).forEach(rockLater),1500);
+  if(moonView){
+    const mo=MOONS[moonView];
+    stage.innerHTML=`<button class="tap" id="tap" aria-label="${mName(moonView)}"><div class="body moonpage${mo.lumpy?' lumpy':''}" style="--s:24;--r:1"><div class="ball" style="background:${mo.bg}">${FACE}</div></div></button>`;
+    $('tap').onclick=()=>{A();if(busy)return;boing();const t=$('tap').querySelector('.body');t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');speakMoon()};
+    return;
+  }
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
   $('tap').onclick=e=>{const sp=e.target.closest('.spot');if(sp){A();spotInfo(sp);return}if(e.target.closest('#ceresIn')){A();ceresHop()}else if((i===8||i===9)&&e.target.closest('.rings')){A();openRings(e)}else secret()};
   const c=$('ceresIn');if(c)c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();ceresHop()}};
@@ -780,7 +799,7 @@ function drawStage(){
 async function ceresHop(){
   if(busy)return;busy=true;hush();whoosh();rocketHome(true);bubble.hidden=true;
   rocketEl.classList.remove('landed');
-  await rkTo(()=>rkPark('#tap #ceresIn'),reduce?1:1100,70);
+  await rkHop(()=>rkPark('#tap #ceresIn'),reduce?1:1300,70);
   rocketEl.classList.add('landed');chime();
   await wait(reduce?0:350);busy=false;zoomFly(CERES,true);
 }
@@ -806,14 +825,14 @@ function zoomFly(to,inward){
   },950);
   setTimeout(()=>{
     scene.classList.remove('fly');stage.style.transformOrigin='';
-    starTarget=reduce?0:.3;rkSel=null;if(!inward)rocketEl.classList.remove('landed');rkTo(rkPark,reduce?1:inward?300:1100,inward?0:60).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});busy=false;
+    starTarget=reduce?0:.3;rkSel=null;if(!inward)rocketEl.classList.remove('landed');(inward?rkTo(rkPark,reduce?1:300,0):rkHop(rkPark,reduce?1:1300,60)).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});busy=false;
     visited.add(i);drawCard();drawMap();drawButtons();chime();
     setTimeout(speakStop,450);
   },2050);
 }
 let cardKey=null,cardT=0;
 function drawCard(flyingTo){
-  const key=`${flyingTo??i}|${flyingTo!=null?'f':''}|${moonSel||''}`;
+  const key=`${flyingTo??i}|${flyingTo!=null?'f':''}|${moonSel||''}|${moonView||''}`;
   if(cardKey!==null&&key!==cardKey&&!reduce){
     cardKey=key;const c=$('card');c.classList.add('fade');clearTimeout(cardT);
     cardT=setTimeout(()=>{drawCardNow(flyingTo);c.classList.remove('fade')},230);return;
@@ -839,9 +858,10 @@ function drawCardNow(flyingTo){
   $('card').classList.toggle('flying',flyingTo!=null);
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
   $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
-  $('name').textContent=l.n;refit();
-  $('mcount').hidden=!MCOUNT[j];$('mcountT').textContent=mCount(j);moonBtn(j,flyingTo!=null);
-  $('kj').textContent=lang==='ja'?JA[j].kj:'';$('sym').textContent=SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
+  $('name').textContent=flyingTo!=null&&flyMoon?mName(flyMoon):l.n;refit();
+  $('mcount').hidden=!MCOUNT[j]||(flyingTo!=null&&!!flyMoon);$('mcountT').textContent=mCount(j);moonBtn(j,flyingTo!=null);
+  const fm=flyingTo!=null&&flyMoon;
+  $('kj').textContent=lang==='ja'?(fm?MOONS[flyMoon].ja.kj:JA[j].kj):'';$('sym').textContent=fm?(flyMoon==='moon'?'\u263E':''):SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
   $('facts').innerHTML=flyingTo!=null?'':l.f.map(t=>`<li>${t}</li>`).join('');
   $('media').innerHTML=flyingTo!=null?'':MEDIA[j].map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
 }
@@ -1070,6 +1090,7 @@ function playClips(parts,onStart){
 }
 function hush(){if(synth)synth.cancel();clipStop();hl(-1)}
 function talk(parts,onStart){
+  if(window.__onTalk)window.__onTalk(parts);
   if(muted)return;
   if(lang==='ja'&&JAC&&parts.every(t=>JAC.has(hsh(t)))){if(synth)synth.cancel();playClips(parts,onStart);return}
   clipStop();
@@ -1122,7 +1143,7 @@ function showMoons(){
   $('morb').onclick=e=>{const m=e.target.closest('.moonb');if(m){e.stopPropagation();pickMoon(m.dataset.m)}};
   cancelAnimationFrame(moonRAF);moonRAF=requestAnimationFrame(moonFrame);
 }
-function hideMoons(){rocketHome();moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
+function hideMoons(){rocketHome();moonView=null;flyMoon=null;moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
 function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons');
   $('allMoonsL').hidden=!moonOn||!MTOT[j]||!B[j].moons.length||!!flying;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j]);refit()}
 $('allMoons').onchange=e=>{A();allOn=e.target.checked;if(!allOn){['allmB','allmF'].forEach(id=>{const c=$(id);if(c)c.remove()})}else{hush();talk([mCount(i),tr('allSay')])}};
@@ -1192,6 +1213,19 @@ function rkTo(get,dur,arc=0){
       if(p<1)requestAnimationFrame(f);else res()};
     requestAnimationFrame(f)});
 }
+// a short hop like the moon trips: lift off, lean into the flight, then turn upright and land tail-first
+function rkHop(get,dur,arc=70){
+  rkMode='anim';rocketEl.classList.remove('landed');
+  return new Promise(res=>{const S={...RS},t0=performance.now();let px=S.cx,py=S.cy,tr=null;
+    const f=now=>{const p=reduce?1:Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2,T=get(),up=rkUp();
+      const x=S.cx+(T.cx-S.cx)*e,y=S.cy+(T.cy-S.cy)*e-Math.sin(Math.PI*Math.min(1,p*1.15))*arc;
+      if(Math.hypot(x-px,y-py)>.5){let a=(up>0?Math.atan2(-(y-py),-(x-px)):Math.atan2(y-py,x-px))*180/Math.PI;a=up+(((a-up)%360+540)%360-180);tr=a}
+      const lift=Math.max(0,Math.min(1,p/.25)),ll=lift*lift*(3-2*lift),land=Math.max(0,Math.min(1,(p-.6)/.35)),ls=land*land*(3-2*land);
+      const a1=up+((tr??up)-up)*ll;
+      RS.cx=x;RS.cy=y;RS.a=a1+(up-a1)*ls;RS.s=S.s+(T.s-S.s)*e;rkApply();px=x;py=y;
+      if(p<1)requestAnimationFrame(f);else{RS.a=up;rkApply();res()}};
+    requestAnimationFrame(f)});
+}
 function rocketGo(id){
   const w=rocketEl.offsetWidth,h=rocketEl.offsetHeight,H=scene.clientHeight;
   const x=RS.cx-w/2,y=H-RS.cy-h/2;
@@ -1222,13 +1256,46 @@ function rocketHome(now){
   if(!rk)return;rk=null;rocketEl.style.zIndex='';
   if(now){rkMode='anim';return}
   rocketEl.classList.remove('landed');
-  rkTo(rkPark,reduce?1:1000,60).then(()=>{if(!rk&&!busy)rkMode='park'});
+  rkHop(rkPark,reduce?1:1300,60).then(()=>{if(!rk&&!busy){rkMode='park';rocketEl.classList.add('landed')}});
 }
 function pickMoon(id){
   if(busy)return;
   if(moonSel===id){speakMoon();return}
-  hush();whoosh();moonSel=id;bubble.hidden=true;drawCard();rocketGo(id);
-  setTimeout(()=>{if(moonSel===id)speakMoon()},reduce?0:1100);
+  if(moonView)return;
+  busy=true;hush();whoosh();moonSel=id;flyMoon=id;bubble.hidden=true;drawCard(i);rocketGo(id);
+  setTimeout(()=>{busy=false;if(moonSel===id&&moonOn)moonZoom(id,true)},reduce?0:1750);
+}
+// zoom into a moon's own page (and back out to its planet), riding along on the rocket like the Ceres hop
+let moonView=null,flyMoon=null;
+function moonZoom(id,inward){
+  if(busy)return;
+  const sel=`.moonb[data-m="${id}"]`,sr=stage.getBoundingClientRect(),org=el=>{if(!el)return[50,50];const r=el.getBoundingClientRect();return[(r.left+r.width/2-sr.left)/sr.width*100,(r.top+r.height/2-sr.top)/sr.height*100]};
+  busy=true;hush();whoosh();bubble.hidden=true;
+  if(inward){cancelAnimationFrame(moonRAF);rk=null;rocketEl.style.zIndex=''}
+  const [ox,oy]=inward?org(stage.querySelector(sel)):[50,50];
+  rkSel=inward?sel:null;rkMode='follow';
+  scene.classList.add('fly');starTarget=reduce?0:inward?6:-6;
+  stage.style.transformOrigin=`${ox}% ${oy}%`;
+  stage.style.transition='transform .9s cubic-bezier(.55,0,.9,.45),opacity .9s';
+  stage.style.transform=inward?'scale(5)':'scale(.3)';stage.style.opacity=0;
+  setTimeout(()=>{
+    flyMoon=null;
+    if(inward){moonView=id;moonOn=false;stage.classList.remove('withmoons');drawStage();moonSel=id}
+    else{moonView=null;moonSel=null;drawStage();showMoons();moonSel=id;cancelAnimationFrame(moonRAF);moonFrame(performance.now());moonSel=null}
+    const [nx,ny]=inward?[50,50]:org(stage.querySelector(sel));
+    rkSel=inward?null:sel;
+    stage.style.transition='none';stage.style.transformOrigin=`${nx}% ${ny}%`;
+    stage.style.transform=inward?'scale(.25)':'scale(4)';void stage.offsetWidth;
+    stage.style.transition='transform 1s cubic-bezier(.1,.55,.45,1),opacity .6s';stage.style.transform='none';stage.style.opacity=1;
+    drawCard();drawButtons();
+  },reduce?0:950);
+  setTimeout(()=>{
+    scene.classList.remove('fly');stage.style.transformOrigin='';starTarget=reduce?0:.3;rkSel=null;
+    if(!inward){moonRAF=requestAnimationFrame(moonFrame);rocketEl.classList.remove('landed')}
+    (inward?rkTo(rkPark,reduce?1:300,0):rkHop(rkPark,reduce?1:1300,60)).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});
+    busy=false;chime();
+    setTimeout(inward?speakMoon:speakStop,450);
+  },reduce?0:2050);
 }
 bubble.addEventListener('click',e=>{const b=e.target.closest('.spotpic');if(b){A();const m=GMEDIA[b.dataset.k][0];showLB(m,capOf(0,m))}});
 function spotInfo(el){
@@ -1338,9 +1405,9 @@ function setLang(l){
 
 $('go').onclick=go;
 $('back').onclick=()=>{if(started)goBack()};
-function goBack(){if(i===CERES)zoomFly(BELT,false);else fly(prevStop(i))}
+function goBack(){if(moonView)moonZoom(moonView,false);else if(i===CERES)zoomFly(BELT,false);else fly(prevStop(i))}
 $('hear').onclick=()=>{A();if(muted)setMute(false);if(!busy){if(moonSel)speakMoon();else speakStop()}};
-$('toPlanet').onclick=()=>{moonSel=null;rocketHome();drawCard();speakStop()};
+$('toPlanet').onclick=()=>{A();if(moonView)moonZoom(moonView,false);else{moonSel=null;rocketHome();drawCard();speakStop()}};
 $('mute').onclick=()=>setMute(!muted);
 $('blast').onclick=blastOff;
 document.querySelectorAll('.lg').forEach(b=>b.onclick=()=>{A();setLang(b.dataset.l)});
@@ -1391,6 +1458,7 @@ addEventListener('keydown',e=>{
   if(uniOn){if(e.key==='Escape')closeUni();else if(e.key==='ArrowRight')uOut();else if(e.key==='ArrowLeft')uIn();return}
   if(galOn){if(e.key==='Escape'){if(galMode!=='gal')galZoom('out');else closeGal()}return}
   if(sysOn){if(e.key==='Escape')closeSys(i);return}
+  if(moonView&&e.key==='Escape'){moonZoom(moonView,false);return}
   if(e.key==='ArrowRight')go();
   else if(e.key==='ArrowLeft'&&started)goBack();
 });
@@ -2087,9 +2155,9 @@ function galFrame(now){
     gx.fillStyle='#ffd23f';gx.beginPath();gx.arc(ux,uy,4,0,6.283);gx.fill();
     pillText(gLabel('sunHere'),ux,uy+18,'#ffd23f','#2a1650');gx.globalAlpha=1;
   }
-  if(gs<2&&galMode==='gal'&&!an){gx.globalAlpha=.9;pillText(gLabel('bhHere'),cx,cy+GR*.2,'#fff8ec','#1d1033');
+  if(gs<2&&galMode==='gal'&&!an){gx.globalAlpha=.9;if(GR>=140)pillText(gLabel('bhHere'),cx,cy+GR*.2,'#fff8ec','#1d1033');
     gx.font='600 14px Fredoka,"M PLUS Rounded 1c",sans-serif';gx.textAlign='center';gx.lineJoin='round';gx.lineWidth=4;gx.strokeStyle='rgba(10,6,30,.9)';
-    const lab=(t,x,y,c)=>{gx.globalAlpha=.9;gx.strokeText(t,x,y);gx.fillStyle=c;gx.fillText(t,x,y)};
+    const lab=(t,x,y,c)=>{if(GR<140)return;gx.globalAlpha=.9;gx.strokeText(t,x,y);gx.fillStyle=c;gx.fillText(t,x,y)};
     for(const [k,r,a0] of [['armPer',.97,GBAR],['armSC',.97,GBAR+Math.PI]]){const a=a0+Math.log(r/GR0)*GK+galT*GPAT;lab(gLabel(k),X(Math.cos(a)*r*1.06),Y(Math.sin(a)*r*1.06),'#d8e4ff')}
     {const sp2=sunG();lab(gLabel('armOri'),X(sp2.x),Y(sp2.y)-20,'#ffe9a8')}
     gx.globalAlpha=1}
@@ -2400,6 +2468,7 @@ gc.onclick=e=>{
   if(Math.hypot(x-GCX,y-GCY)<GR*.2)galZoom('in');
   else if(Math.hypot(x-(GCX+sp.x*GR),y-(GCY+sp.y*GR))<40)closeGal();
 };
+window.__dbg={fly:j=>fly(j),goBack:()=>goBack(),hsh:t=>hsh(t),ceresHop:()=>ceresHop(),secret:()=>secret(),spotInfo:e=>spotInfo(e),pickMoon:m=>pickMoon(m),moonZoom:(m,a)=>moonZoom(m,a),openRings:e=>openRings(e),openSys:()=>openSys(),openCmp:()=>openCmp(),closeSys:j=>closeSys(j)};
 window.__jaLines=()=>{
   const o=lang,out=new Set();lang='ja';
   B.forEach((b,j)=>{stopParts(j).forEach(t=>out.add(t));out.add(tr('secret')+' '+L(j).x);MEDIA[j].forEach(m=>out.add(capOf(j,m)))});
