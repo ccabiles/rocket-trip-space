@@ -18,7 +18,7 @@ and a few long Japanese pages still need a little scrolling). Every page speaks 
 and in Japanese (recorded clips).
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
-- **Space machines**: on Earth's page, "Show moons" also shows the International Space Station, Tiangong, Hubble, the James Webb Space Telescope and the Nancy Grace Roman Space Telescope circling Earth; on Pluto's page, New Horizons flies alongside Charon. Tap one to fly over and open its own page, with facts, photos and three secrets. In the Oort Cloud view, tap Voyager 1 or Voyager 2. Visiting all eight earns the **Space Machines** badge
+- **Space machines**: on Earth's page, tick "Artificial satellites" (beside "Show moons") to see the International Space Station, Tiangong, Hubble, the James Webb Space Telescope and the Nancy Grace Roman Space Telescope circling Earth; on Pluto's page, New Horizons flies alongside Charon. Tap one to fly over and open its own page, with facts, photos and three secrets. In the Oort Cloud view, tap Voyager 1 or Voyager 2. Visiting all eight earns the **Space Machines** badge
 - **Apollo landing sites**: open the Moon's spinning globe and tick the checkbox to see flags at all six Apollo landing sites (11, 12, 14, 15, 16, 17)
 - Speech bubbles (spots and secrets) close with their ✕ or by tapping anywhere outside them; in the rings close-ups, tapping the open sky goes back to the planet
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
