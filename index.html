@@ -723,7 +723,7 @@ const visited=new Set();
 /* ---------- drawing ---------- */
 function bodyHTML(b){
   if(b.k==='comet')return `<div class="cometart"><i class="tail t1"></i><i class="tail t2"></i><span class="nuc">${FACE}</span></div>`;
-  if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}<span class="ceresin" id="ceresIn" role="button" tabindex="0" aria-label="${L(CERES).n}" style="background:${B[CERES].bg}">${FACE}<em>${L(CERES).n}</em></span></div>`;
+  if(b.k==='belt')return `<div class="belt">${ROCKS.map((r,j)=>`<span class="rock${r[3]?' fc':''}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;border-radius:${RAD[j%3]};animation-delay:${-j*.7}s">${r[3]?FACE:''}</span>`).join('')}<span class="ceresin" id="ceresIn" role="button" tabindex="0" aria-label="${L(CERES).n}" style="background:${B[CERES].bg}">${FACE}<em>${L(CERES).n}</em></span></div>`;
   const R=b.ring&&RG[b.ring];
   const ring=c=>R?`<div class="rings ${c} ${b.ring}" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></div>`:'';
   return `<div class="body${b.glow?' glow':''}" style="--s:${b.s};--r:${b.r||1}">${ring('rb')}<div class="ball" style="background:${b.bg}">${b.extra||''}${FACE}</div>${ring('rf')}</div>`;
@@ -752,24 +752,31 @@ function drawStage(){
   const b=B[i];
   if(i===8||i===9)setTimeout(()=>(i===9?['dark']:['ice','rock']).forEach(rockLater),1500);
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
-  $('tap').onclick=e=>{if(e.target.closest('#ceresIn')){A();zoomFly(CERES,true)}else if((i===8||i===9)&&e.target.closest('.rings')){A();openRings(e)}else secret()};
-  const c=$('ceresIn');if(c)c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();zoomFly(CERES,true)}};
+  $('tap').onclick=e=>{if(e.target.closest('#ceresIn')){A();ceresHop()}else if((i===8||i===9)&&e.target.closest('.rings')){A();openRings(e)}else secret()};
+  const c=$('ceresIn');if(c)c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();ceresHop()}};
 }
 // zoom straight into Ceres from the belt (and back out again)
+async function ceresHop(){
+  if(busy)return;busy=true;hush();whoosh();rocketHome(true);bubble.hidden=true;
+  rocketEl.classList.remove('landed');
+  await rkTo(()=>rkPark('#tap #ceresIn'),reduce?1:1100,70);
+  rocketEl.classList.add('landed');chime();
+  await wait(reduce?0:350);busy=false;zoomFly(CERES,true);
+}
 function zoomFly(to,inward){
   if(busy||to===i)return;
   const c=$('ceresIn'),sr=stage.getBoundingClientRect();
   let ox=50,oy=50;
   if(c){const r=c.getBoundingClientRect();ox=(r.left+r.width/2-sr.left)/sr.width*100;oy=(r.top+r.height/2-sr.top)/sr.height*100}
   busy=true;hush();whoosh();rocketHome(true);hideMoons();bubble.hidden=true;
-  rocketEl.classList.remove('landed');{const S0={...RS};rkTo(()=>({cx:S0.cx,cy:Math.max(40,S0.cy-scene.clientHeight*.2),a:S0.a,s:S0.s}),reduce?1:700)}
+  rkSel=inward?'#tap #ceresIn':null;rkMode='follow';
   scene.classList.add('fly');starTarget=reduce?0:inward?6:-6;
   drawCard(to);drawButtons();
   stage.style.transformOrigin=`${ox}% ${oy}%`;
   stage.style.transition='transform .9s cubic-bezier(.55,0,.9,.45),opacity .9s';
   stage.style.transform=inward?'scale(5)':'scale(.3)';stage.style.opacity=0;
   setTimeout(()=>{
-    i=to;drawStage();drawMap();
+    i=to;drawStage();drawMap();rkSel=inward?null:'#tap #ceresIn';
     let nx=50,ny=50;const c2=$('ceresIn');
     if(c2){const r=c2.getBoundingClientRect(),s2=stage.getBoundingClientRect();nx=(r.left+r.width/2-s2.left)/s2.width*100;ny=(r.top+r.height/2-s2.top)/s2.height*100}
     stage.style.transition='none';stage.style.transformOrigin=`${nx}% ${ny}%`;
@@ -778,7 +785,7 @@ function zoomFly(to,inward){
   },950);
   setTimeout(()=>{
     scene.classList.remove('fly');stage.style.transformOrigin='';
-    starTarget=reduce?0:.3;rkTo(rkPark,reduce?1:800).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});busy=false;
+    starTarget=reduce?0:.3;rkSel=null;if(!inward)rocketEl.classList.remove('landed');rkTo(rkPark,reduce?1:inward?300:1100,inward?0:60).then(()=>{if(!rk){rkMode='park';rocketEl.classList.add('landed')}});busy=false;
     visited.add(i);drawCard();drawMap();drawButtons();chime();
     setTimeout(speakStop,450);
   },2050);
@@ -1121,7 +1128,7 @@ function moonFrame(now){
 let rk=null;
 const rocketEl=$('rocket');
 /* the rocket stands on the world you are visiting, tail down, and hops from world to world */
-const RS={cx:0,cy:0,a:-90,s:.5};let rkMode='park',rkShake=0;
+const RS={cx:0,cy:0,a:-90,s:.5};let rkMode='park',rkShake=0,rkSel=null;
 rocketEl.style.transition='none';rocketEl.style.animation='none';
 function rkApply(){
   const w=rocketEl.offsetWidth,h=rocketEl.offsetHeight,H=scene.clientHeight;
@@ -1130,9 +1137,9 @@ function rkApply(){
   rocketEl.style.transform=`rotate(${RS.a}deg) scale(${RS.s})`;
 }
 const rkUp=()=>scene.classList.contains('backward')?90:-90;   // nose up (the picture is mirrored when flying backwards)
-function rkPark(){
+function rkPark(sel){
   const sr=scene.getBoundingClientRect(),w=rocketEl.offsetWidth||120;
-  const el=stage.querySelector('#tap #ceresIn,#tap .nuc,#tap .body>.ball');
+  const el=stage.querySelector(sel||rkSel||'#tap .rock.fc,#tap .nuc,#tap .body>.ball');
   if(!el)return{cx:sr.width*.15,cy:sr.height*.7,a:rkUp(),s:.6,hover:1};
   const r=el.getBoundingClientRect(),d=Math.min(r.width,r.height);
   const s=Math.max(.3,Math.min(.7,d*.5/w)),hover=B[i].glow?1:0;   // too hot to land on the Sun: hover over it
@@ -1143,6 +1150,7 @@ function rkPark(){
 }
 function rkLoop(){
   if(rkMode==='park'&&!rk&&!busy&&scene.clientHeight){const t=rkPark();RS.cx=t.cx;RS.cy=t.cy;RS.a=t.a;RS.s=t.s;rocketEl.classList.toggle('landed',!t.hover);rkApply()}
+  else if(rkMode==='follow'&&scene.clientHeight){const t=rkPark(),k=.3;RS.cx+=(t.cx-RS.cx)*k;RS.cy+=(t.cy-RS.cy)*k;RS.a=t.a;RS.s+=(t.s-RS.s)*k;rkApply()}   // riding along while the camera zooms
   requestAnimationFrame(rkLoop);
 }
 requestAnimationFrame(rkLoop);
