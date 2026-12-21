@@ -18,6 +18,9 @@ and a few long Japanese pages still need a little scrolling). Every page speaks 
 and in Japanese (recorded clips).
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
+- **Space machines**: on Earth's page, "Show moons" also shows the International Space Station, Tiangong, Hubble, the James Webb Space Telescope and the Nancy Grace Roman Space Telescope circling Earth; on Pluto's page, New Horizons flies alongside Charon. Tap one to fly over and open its own page, with facts, photos and three secrets. In the Oort Cloud view, tap Voyager 1 or Voyager 2. Visiting all eight earns the **Space Machines** badge
+- **Apollo landing sites**: open the Moon's spinning globe and tick the checkbox to see flags at all six Apollo landing sites (11, 12, 14, 15, 16, 17)
+- Speech bubbles (spots and secrets) close with their ✕ or by tapping anywhere outside them; in the rings close-ups, tapping the open sky goes back to the planet
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
 - On Saturn's or Uranus's page, tap the rings to zoom right into them: tumbling 3D chunks of ice and rock (dark, narrow ringlets for Uranus) with the planet in the sky, and three facts
 - Tap the Sun's sunspots (with two real photos) or flare, Mars's white ice cap, Jupiter's Great Red Spot or Neptune's Great Dark Spot to hear about them
@@ -45,9 +48,9 @@ and in Japanese (recorded clips).
     both at once with a rocket flight from the Sun outwards; checkboxes hide planets, dwarf planets or moons
   - **Day** and **Year**: how long each planet takes to spin and to go around the Sun, with its axis tilt
   - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
-- **Trip log**: a small 🚀 badge in the corner counts the places visited (30 in all: planets, dwarf planets, moons, the asteroid belt and the comet) and the real distance flown. Tap it to open the trip log page:
+- **Trip log**: a small 🚀 badge in the corner counts the places visited (46 in all: planets, dwarf planets, moons, the asteroid belt, the comet, the space machines and the deep-space stops) and the real distance flown. Tap it to open the trip log page:
   - a checklist of every place, grouped (rocky planets, giant planets, dwarf planets, moons…), with a tick on the ones visited; tap one you haven't visited to fly there
-  - 11 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Deep Space Explorer (every stop from the Oort Cloud out to the whole universe), Secret Keeper (hear all 90 secrets), Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
+  - 12 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Space Machines, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Deep Space Explorer (every stop from the Oort Cloud out to the whole universe), Secret Keeper (hear all 90 secrets), Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
   - everything is saved on the device; "Start a new trip" clears it
 - **Real videos**: short silent NASA clips of a solar flare (tap the Sun's flare) and of the Great Red Spot (tap Jupiter's red spot)
 - **Look around**: on the Moon and Mars pages, a "Look around" picture opens a real panorama you can drag: the Apollo 17 landing site and a full 360° circle from the Perseverance rover
@@ -122,6 +125,8 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `tex-neptune`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k neptune.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg)
 - `tex-saturn`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k saturn.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg)
 - `tex-sun`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k sun.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg)
+- Space machines (all public domain, NASA, via the [NASA Image Library](https://images.nasa.gov)): ISS ([STS102-357-031](https://images.nasa.gov/details/STS102-357-031)), Hubble ([s125e006948](https://images.nasa.gov/details/s125e006948), cropped), Webb's mirror ([GSFC_20171208_Archive_e000357](https://images.nasa.gov/details/GSFC_20171208_Archive_e000357), cropped), Roman (artist's concept [PIA20060](https://images.nasa.gov/details/PIA20060); launch photo by NASA/John Kraus, [NHQ20260830_admin_0004](https://images.nasa.gov/details/NHQ20260830_admin_0004)), New Horizons (artist's concept [PIA19703](https://images.nasa.gov/details/PIA19703)), Voyager 1 and 2 (artist's concepts [PIA17049](https://images.nasa.gov/details/PIA17049), [PIA21839](https://images.nasa.gov/details/PIA21839))
+- Tiangong: no free photo was available, so its picture is a drawing made for this site
 - `tex-uranus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k uranus.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg)
 - `tex-venus`: Solar System Scope · CC BY 4.0 · [File:Solarsystemscope texture 2k venus atmosphere.jpg](https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg)
 - Solar flare video: NASA/SDO, short clip of [Firework Flare](https://images.nasa.gov/details/GSFC_20140709_SDO_m11605_Firework_Flare) — public domain (NASA)
