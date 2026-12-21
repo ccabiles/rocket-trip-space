@@ -5,7 +5,7 @@ stop by stop: the Sun, all eight planets, the asteroid belt, the dwarf planets C
 Haumea, Makemake and Eris, and a comet. Tap Earth, Mars, Jupiter, Saturn, Uranus, Neptune or Pluto to see their
 moons orbit around them: the Moon, Phobos and Deimos, Io, Europa, Ganymede and Callisto,
 Enceladus and Titan, Miranda, Titania and Oberon, Triton, and Pluto's Charon. Tap a moon and the rocket
-flies over and lands on it, then the view zooms in to the moon's own page; "Back to" zooms out again. Tap the moon on its page to hear its secret.
+flies over and lands on it, then the view zooms in to the moon's own page; "Back to" zooms out again. Tap the moon on its page to hear one of its three secrets.
 
 Navigation is the same everywhere: **+** zooms in and **−** zooms out (rocket ⇄ solar system ⇄ Milky Way ⇄ universe; a
 button turns grey when there's nowhere further to go), orange buttons go back up a level, and the purple Back
@@ -20,10 +20,10 @@ and in Japanese (recorded clips).
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
 - On Saturn's or Uranus's page, tap the rings to zoom right into them: tumbling 3D chunks of ice and rock (dark, narrow ringlets for Uranus) with the planet in the sky, and three facts
-- Tap Mars's white ice cap, Jupiter's Great Red Spot or Neptune's Great Dark Spot to hear about them
+- Tap the Sun's sunspots (with two real photos) or flare, Mars's white ice cap, Jupiter's Great Red Spot or Neptune's Great Dark Spot to hear about them
 - The rocket stands on each world, lifts off when you press Go, and lands tail-first on the next one (also in the solar system map)
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
-- Tap the planet to hear a secret fact
+- Tap the planet to hear a secret fact (each world and moon has three, picked at random)
 - Places visited light up like stickers; finish the trip for a celebration
 - Zoom buttons are magnifying glasses: **−** zooms out, **+** zooms in, in every view
 - **Zoom out** to see the whole solar system with every planet (and the big moons) orbiting; tap one and the
@@ -100,6 +100,8 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `photo-urings`: NASA/JPL (Voyager 2), cropped · Public domain (NASA) · [PIA00142](https://images.nasa.gov/details/PIA00142)
 - `photo-gds`: NASA/JPL (Voyager 2), cropped · Public domain (NASA) · [PIA00052](https://images.nasa.gov/details/PIA00052)
 - `photo-marscap`: NASA/JPL/MSSS (Mars Global Surveyor), cropped · NASA image released for public use · [PIA02800](https://images.nasa.gov/details/PIA02800)
+- `photo-spot1`: NASA/JAXA Hinode, cropped · public domain · [images.nasa.gov 0601385](https://images.nasa.gov/details/0601385)
+- `photo-spot2`: NASA/SDO · public domain · [images.nasa.gov GSFC_20171208_Archive_e000923](https://images.nasa.gov/details/GSFC_20171208_Archive_e000923)
 - `photo-grs`: NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, cropped · licence not stated on its Commons page · [File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg](https://commons.wikimedia.org/wiki/File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg)
 - `photo-satrings`: NASA/JPL/Space Science Institute · Public domain · [File:Saturn's rings dark side mosaic.jpg](https://commons.wikimedia.org/wiki/File:Saturn%27s_rings_dark_side_mosaic.jpg)
 - `photo-saturn`: NASA / JPL / Space Science Institute · Public domain · [File:Saturn during Equinox.jpg](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg)
@@ -125,6 +127,13 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - Great Red Spot video: NASA's Goddard Space Flight Center (Juno images), short clip of [Jupiter's Great Red Spot Shrinks and Grows](https://images.nasa.gov/details/GSFC_20180313_Jupiter_m12878_GreatRedSpot) — public domain (NASA)
 - Mars panorama: NASA/JPL-Caltech, [Perseverance Navcams 360-Degree Panorama (PIA24422)](https://images.nasa.gov/details/PIA24422), cropped — public domain (NASA)
 - Moon panorama: NASA, [Apollo 17 panorama (frames AS17-136-20745 to 20759)](https://images.nasa.gov/details/jsc2004e52776) — public domain (NASA)
+
+
+## On phones
+
+- Turn the phone sideways: the site is laid out for landscape, and asks to be rotated when a phone is held upright.
+- On Android, Blast off switches to full screen. On iPhone, use Share → Add to Home Screen: it opens like an app, without Safari's bars, with the rocket icon.
+- On the very shortest phones (320px tall when sideways, such as the iPhone SE), some info cards scroll a little.
 
 ## Voice credits
 
