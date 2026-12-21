@@ -225,7 +225,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #galc{position:absolute;left:0;top:0;cursor:pointer}
 .gcard{position:absolute;left:16px;bottom:16px;width:min(440px,calc(100% - 32px));max-height:46%;z-index:3;transition:opacity .4s}
 .gcard.hid{opacity:0;pointer-events:none}
-.gcard{overflow:auto}.gcard .tile{width:clamp(70px,7vw,92px)}
+.gcard{overflow:auto}
+.gcard .head{flex-direction:column;gap:6px}.gcard .head>div:first-child{width:100%}.gcard .tile{width:clamp(70px,7vw,92px)}
 #unic{cursor:pointer}
 .gcard h2{font-size:clamp(32px,4.5vw,46px)}
 .facts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
@@ -679,6 +680,20 @@ function bodyHTML(b){
   const ring=c=>R?`<div class="rings ${c}" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></div>`:'';
   return `<div class="body${b.glow?' glow':''}" style="--s:${b.s};--r:${b.r||1}">${ring('rb')}<div class="ball" style="background:${b.bg}">${b.extra||''}${FACE}</div>${ring('rf')}</div>`;
 }
+// Japanese names can be long: shrink the heading until it fits on one line
+function fitName(el){
+  if(!el)return;el.style.fontSize='';el.style.whiteSpace='';
+  if(lang!=='ja'||!el.offsetParent)return;
+  const head=el.closest('.head'),media=head&&head.querySelector('.media');
+  const beside=media&&media.offsetWidth&&media.getBoundingClientRect().top<el.getBoundingClientRect().bottom;
+  const avail=(head?head.clientWidth:el.parentElement.clientWidth)-(beside?media.offsetWidth+12:0);
+  el.style.whiteSpace='nowrap';
+  const rg=document.createRange(),tw=()=>{rg.selectNodeContents(el);return rg.getBoundingClientRect().width};
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  while(tw()>avail&&fs>16){fs=Math.max(16,fs*.92);el.style.fontSize=fs+'px'}
+}
+const fitNames=()=>['name','gname','uname'].forEach(id=>fitName($(id)));
+addEventListener('resize',fitNames);
 function drawStage(){
   const b=B[i];
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
@@ -720,7 +735,7 @@ function drawCard(flyingTo){
     $('card').style.setProperty('--k','#c9c4ff');$('card').classList.remove('flying');
     $('kind').textContent=tr('moonOf')(l.n);
     $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
-    $('name').textContent=mName(moonSel);$('kj').textContent=lang==='ja'?mo.ja.kj:'';$('sym').textContent=moonSel==='moon'?'\u263E':'';
+    $('name').textContent=mName(moonSel);requestAnimationFrame(fitNames);$('kj').textContent=lang==='ja'?mo.ja.kj:'';$('sym').textContent=moonSel==='moon'?'\u263E':'';
     $('facts').innerHTML=(lang==='ja'?mo.ja.f:mo.f).map(t=>`<li>${t}</li>`).join('');
     $('media').innerHTML=mo.media.map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
     $('toPlanetT').textContent=tr('toPlanet')(l.n);
@@ -731,7 +746,7 @@ function drawCard(flyingTo){
   $('card').classList.toggle('flying',flyingTo!=null);
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
   $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
-  $('name').textContent=l.n;
+  $('name').textContent=l.n;requestAnimationFrame(fitNames);
   $('mcount').hidden=!MCOUNT[j];$('mcountT').textContent=mCount(j);moonBtn(j,flyingTo!=null);
   $('kj').textContent=lang==='ja'?JA[j].kj:'';$('sym').textContent=SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
   $('facts').innerHTML=flyingTo!=null?'':l.f.map(t=>`<li>${t}</li>`).join('');
@@ -1317,6 +1332,7 @@ function sysFrame(now){
     const p=pos(j),h=SZ[j],wd=j===12?h*1.5:h;
     el.style.transform=`translate(${p.x-wd/2}px,${p.y-h/2}px)`;
     el.classList.toggle('cur',j===i);
+    el.style.zIndex=j===0?10:p.y<CY?5:15;   // behind the Sun on the far side of the orbit, in front on the near side
   });
   if(sysTrip)tripFrame(now);
   else{const k=sysAnim&&focusJ!==i?focusJ:i,p=pos(k);
@@ -1829,7 +1845,7 @@ function galFrame(now){
 }
 function fillCard(px,mode){
   const d=GT[mode][lang];
-  $(px+'kind').textContent=d.kind;$(px+'name').textContent=d.n;$(px+'kj').textContent=lang==='ja'?d.kj:'';
+  $(px+'kind').textContent=d.kind;$(px+'name').textContent=d.n;requestAnimationFrame(fitNames);$(px+'kj').textContent=lang==='ja'?d.kj:'';
   $(px+'facts').innerHTML=d.f.map(t=>`<li>${t}</li>`).join('');
   $(px+'media').innerHTML=(GMEDIA[mode]||[]).map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
   $(px+'media').onclick=e=>{const t=e.target.closest('.tile');if(t){A();const m=GMEDIA[mode][+t.dataset.m];showLB(m,capOf(0,m))}};
