@@ -5,7 +5,7 @@ stop by stop: the Sun, all eight planets, the asteroid belt, the dwarf planets C
 Haumea, Makemake and Eris, and a comet. Tap Earth, Mars, Jupiter, Saturn, Uranus, Neptune or Pluto to see their
 moons orbit around them: the Moon, Phobos and Deimos, Io, Europa, Ganymede and Callisto,
 Enceladus and Titan, Miranda, Titania and Oberon, Triton, and Pluto's Charon. Tap a moon and the rocket
-flies over and lands on it, then the view zooms in to the moon's own page; "Back to" zooms out again.
+flies over and lands on it, then the view zooms in to the moon's own page; "Back to" zooms out again. Tap the moon on its page to hear its secret.
 
 Info cards keep their words at a readable size and fit without scrolling on tablets and most phones
 (on very small phones, such as iPhone SE size, the row of planets at the bottom is hidden to make room,

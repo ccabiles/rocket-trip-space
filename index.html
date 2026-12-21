@@ -789,7 +789,7 @@ function drawStage(){
   if(moonView){
     const mo=MOONS[moonView];
     stage.innerHTML=`<button class="tap" id="tap" aria-label="${mName(moonView)}"><div class="body moonpage${mo.lumpy?' lumpy':''}" style="--s:24;--r:1"><div class="ball" style="background:${mo.bg}">${FACE}</div></div></button>`;
-    $('tap').onclick=()=>{A();if(busy)return;boing();const t=$('tap').querySelector('.body');t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');speakMoon()};
+    $('tap').onclick=()=>{A();moonSecret()};
     return;
   }
   stage.innerHTML=`<button class="tap" id="tap" aria-label="${L(i).n}">${bodyHTML(b)}</button>`;
@@ -1116,10 +1116,17 @@ function stopParts(j){
   return [intro,...(ja?l.f:l.f.map(t=>spk(j,t))),...(MCOUNT[j]?[spk(j,mCount(j))]:[]),tap,...cer,...rng8];
 }
 const mName=id=>lang==='ja'?MOONS[id].ja.n:MOONS[id].n;
+const MOONX={"moon": {"en": "The Moon is slowly drifting away from Earth, about as fast as your fingernails grow!", "ja": "つきは すこしずつ ちきゅうから はなれて いるよ。つめが のびる くらいの はやさ なんだ!"}, "phobos": {"en": "Phobos has a crater so big that the crash that made it almost broke Phobos apart!", "ja": "フォボスの いちばん おおきな クレーターは、フォボスが こわれそうに なるほど おおきいんだ!"}, "deimos": {"en": "Deimos is so small that if you jumped really hard, you could fly right off into space!", "ja": "ダイモスは とても ちいさいから、おもいきり ジャンプしたら うちゅうへ とんで いっちゃうよ!"}, "io": {"en": "Jupiter squeezes Io like a stress ball, and all that squeezing heats it up and makes the volcanoes!", "ja": "もくせいが イオを ぎゅっ ぎゅっと ひっぱるから、イオの なかが あつく なって かざんが ふきだすんだ!"}, "europa": {"en": "Europa's hidden ocean may hold twice as much water as all of Earth's oceans!", "ja": "エウロパの かくれた うみには、ちきゅうの うみ ぜんぶの 2ばいの みずが あるかも!"}, "ganymede": {"en": "Ganymede is the only moon with its own magnet power, and it even has glowing lights called auroras!", "ja": "ガニメデは じしゃくの ちからを もつ ただ ひとつの つき。オーロラも ひかるんだ!"}, "callisto": {"en": "Jupiter's dangerous rays are weak out at Callisto, so astronauts might visit it someday!", "ja": "カリストは もくせいの あぶない ひかりが よわいから、いつか うちゅうひこうしが いける かもしれないよ!"}, "titan": {"en": "Titan's air is so thick and you'd feel so light that you could fly by flapping wings on your arms!", "ja": "タイタンは くうきが こくて からだが かるいから、うでに つばさを つけたら そらを とべるかも!"}, "enceladus": {"en": "The ice from Enceladus's fountains makes one of Saturn's rings!", "ja": "エンケラドスが ふきだす こおりで、どせいの わが ひとつ できて いるんだ!"}, "miranda": {"en": "Miranda may have been smashed to pieces long ago and then stuck back together, like a mended toy!", "ja": "ミランダは むかし こなごなに なって、また くっついたのかも。こわれた おもちゃを なおした みたいにね!"}, "titania": {"en": "Titania was found more than 230 years ago, by the same astronomer who found Uranus!", "ja": "チタニアは 230ねん いじょう まえに、てんのうせいを みつけた ひとが みつけたんだ!"}, "oberon": {"en": "Oberon was found on the very same night as Titania!", "ja": "オベロンは チタニアと おなじ よるに みつかったんだ!"}, "triton": {"en": "Triton was probably a dwarf planet like Pluto, until Neptune caught it!", "ja": "トリトンは むかし めいおうせいみたいな わいわくせい だったのかも。かいおうせいに つかまったんだ!"}, "charon": {"en": "If you stood on Charon, Pluto would hang in the same spot in the sky and never move!", "ja": "カロンに たつと、めいおうせいは そらの おなじ ところに ずっと うかんで いて うごかないよ!"}};
+const moonX=id=>MOONX[id][lang==='ja'?'ja':'en'];
+function moonSecret(){
+  if(busy||!moonView)return;const t=$('tap').querySelector('.body');boing();t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');
+  bubble.innerHTML=`<b>${tr('secret')}</b>`;bubble.append(moonX(moonView));bubble.hidden=false;
+  clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,9000);hl(-1);talk([tr('secret')+' '+moonX(moonView)]);
+}
 function moonParts(id){
   const m=MOONS[id],P=L(m.p),ja=lang==='ja';
   const intro=id==='moon'?(ja?'これは ちきゅうの なかよし、つき だよ!':'This is our Moon!'):(ja?`これは ${P.n}の つき、${m.ja.n} だよ!`:`This is ${m.n}, a moon of ${B[m.p].n}!`);
-  return [intro,...(ja?m.ja.f:m.f)];
+  return [intro,...(ja?m.ja.f:m.f),...(moonView===id?[ja?`${m.ja.n}を さわると、ひみつが きけるよ!`:`Tap ${id==='moon'?'the Moon':m.n} to hear a secret!`]:[])];
 }
 function speakMoon(){talk(moonParts(moonSel),k=>hl(k-1))}
 function speakStop(){talk(stopParts(i),k=>hl(k-1))}
@@ -2479,8 +2486,8 @@ window.__jaLines=()=>{
   out.add(tr('tapMoon'));out.add(tr('allSay'));for(const key of ['marspole','grs','gds']){const d=GT[key].ja;out.add(d.n+'!');d.f.forEach(t=>out.add(t));(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)))}
   for(const key of ['rings','urings']){out.add(GT[key].ja.hi);(GMEDIA[key]||[]).forEach(x=>out.add(capOf(0,x)));GT[key].ja.f.forEach(t=>out.add(t))}out.add(tr('toPlanet')(L(9).n));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));
-  Object.keys(MOONS).forEach(id=>{moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
-  lang=o;return[...out];
+  const mv=moonView;Object.keys(MOONS).forEach(id=>{moonView=id;moonParts(id).forEach(t=>out.add(t));out.add(tr('secret')+' '+moonX(id));moonView=null;moonParts(id).forEach(t=>out.add(t));MOONS[id].media.forEach(m=>out.add(capOf(MOONS[id].p,m)))});
+  moonView=mv;lang=o;return[...out];
 };
 
 /* ---------- state ---------- */
