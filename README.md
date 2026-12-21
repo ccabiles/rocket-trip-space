@@ -9,6 +9,7 @@ flies over to it.
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
 - Ceres is found inside the asteroid belt stop: tap it to zoom in to its page (one "Asteroid belt / Ceres" button in the row)
+- On Saturn's page, tap the rings to zoom right into them: a field of ice and rock chunks with Saturn in the sky, three facts and a real Cassini photo
 - Every stop shows a smiling cartoon world with three simple facts, read aloud
 - Tap the planet to hear a secret fact
 - Places visited light up like stickers; finish the trip for a celebration
@@ -76,6 +77,7 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `photo-phobos`: NASA / JPL-Caltech / University of Arizona · Public domain · [File:Phobos colour 2008.jpg](https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg)
 - `photo-pluto`: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker · Public domain · [File:Pluto in True Color - High-Res.jpg](https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg)
 - `photo-proxima`: ESA/Hubble & NASA · CC BY 4.0 · [File:New shot of Proxima Centauri, our nearest neighbour.jpg](https://commons.wikimedia.org/wiki/File:New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg)
+- `photo-satrings`: NASA/JPL/Space Science Institute · Public domain · [File:Saturn's rings dark side mosaic.jpg](https://commons.wikimedia.org/wiki/File:Saturn%27s_rings_dark_side_mosaic.jpg)
 - `photo-saturn`: NASA / JPL / Space Science Institute · Public domain · [File:Saturn during Equinox.jpg](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg)
 - `photo-sgra`: EHT Collaboration · CC BY 4.0 · [File:EHT Sagittarius A black hole.tif](https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif)
 - `photo-sun`: NASA/SDO (AIA) · Public domain · [File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg](https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg)
