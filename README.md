@@ -24,7 +24,7 @@ flies over to it.
 - Gentle space music, made live in the browser (music button to turn it off)
 - A comet on a long, stretched orbit in the solar system view; it's also the last stop of the trip
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
-- **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
+- **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
   middle of the galaxy to see its giant black hole, Sagittarius A*
 - **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Laniakea supercluster and the
   whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,

@@ -35,6 +35,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .spot{position:absolute;z-index:3;border-radius:50%;cursor:zoom-in}
 .spot.on{animation:spotring 1.2s ease-out 3}
 @keyframes spotring{0%{box-shadow:0 0 0 0 rgba(255,210,63,.9)}100%{box-shadow:0 0 0 18px rgba(255,210,63,0)}}
+.spotpic{display:block;margin:8px auto 2px;width:min(260px,70%);padding:0;border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;position:relative}.spotpic .pic{display:block;aspect-ratio:16/10}.spotpic img{width:100%;height:100%;object-fit:cover;display:block}.spotpic i{position:absolute;left:8px;bottom:6px;font-style:normal;font-size:12px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:2px 8px}
 .bubble ul{margin:6px 0 0;padding:0 0 0 18px;text-align:left;font-size:.9em}.bubble li{margin:3px 0}
 .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.4),transparent 30%),radial-gradient(circle at 38% 32%,transparent 48%,rgba(12,0,40,.5) 100%)}
 .glow .ball{overflow:visible;box-shadow:0 0 6cqmin #ffb02e,0 0 16cqmin rgba(255,150,40,.5)}
@@ -674,7 +675,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -693,11 +694,11 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
-const KJL={sunHere:'太陽系',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
+Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
+const KJL={sunHere:'太陽系',armPer:'ペルセウス腕',armSC:'たて・ケンタウルス腕',armOri:'オリオン腕',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
- gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
-      ja:{kind:'ぎんが',n:'あまのがわ ぎんが',kj:'天の川銀河',hi:'わあ! たいようけいから とびだしたよ。これが ぼくたちの ぎんが、あまのがわ ぎんが だよ!',f:['あまのがわ ぎんがは ぼくたちの ぎんが。ほしが うずを まいて まわって いるよ。','ほしが 1000おくこ いじょう あるよ。たいようは その なかの ひとつ なんだ!','たいようけいは うずの うでの なかに あるよ。きいろい てんが ぼくたち だよ!']}},
+ gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It has a long bar of stars in the middle, and two giant swirly arms.','It has more than 100 billion stars. Our Sun is just one of them!','We live in a small arm called the Orion Arm, about halfway out from the middle. That yellow dot is us!']},
+      ja:{kind:'ぎんが',n:'あまのがわ ぎんが',kj:'天の川銀河',hi:'わあ! たいようけいから とびだしたよ。これが ぼくたちの ぎんが、あまのがわ ぎんが だよ!',f:['あまのがわ ぎんがは ぼくたちの ぎんが。まんなかに ほしの ぼうが あって、おおきな うでが 2ほん あるよ。','ほしが 1000おくこ いじょう あるよ。たいようは その なかの ひとつ なんだ!','ぼくたちは オリオンうで という ちいさな うでの なか。まんなかと はしの あいだ くらいに いるよ。きいろい てんが ぼくたち だよ!']}},
  bh:{en:{kind:'Black Hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than our Sun. But don't worry, it's very, very far away!"]},
      ja:{kind:'ブラックホール',n:'いてざ エースター',kj:'いて座A*',hi:'あまのがわ ぎんがの まんなかに きたよ。おおきな ブラックホールだ!',f:['あまのがわ ぎんがの まんなかには、いてざ エースター という おおきな ブラックホールが あるよ。','ひっぱる ちからが とても つよくて、ひかりも でられないんだ。だから まっくろ なんだよ!','おもさは たいようの 400まんばい! でも とっても とおくに あるから だいじょうぶ!']}},
  ac:{en:{kind:'Closest Star',n:'Alpha Centauri',kj:'',hi:"Let's zoom in close to our Sun. Our closest star neighbor is Alpha Centauri!",f:['Alpha Centauri is the closest star to our solar system. It is really three stars that go around each other!','It is so far away that its light takes more than 4 years to reach us. A rocket would need thousands of years to get there!','The littlest one, Proxima Centauri, is a small red star. It is the very closest star to our Sun.']},
@@ -1229,10 +1230,12 @@ function pickMoon(id){
   hush();whoosh();moonSel=id;bubble.hidden=true;drawCard();rocketGo(id);
   setTimeout(()=>{if(moonSel===id)speakMoon()},reduce?0:1100);
 }
+bubble.addEventListener('click',e=>{const b=e.target.closest('.spotpic');if(b){A();const m=GMEDIA[b.dataset.k][0];showLB(m,capOf(0,m))}});
 function spotInfo(el){
   if(busy)return;const d=GT[el.dataset.k][lang];
   boing();el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
-  bubble.innerHTML=`<b>${d.n}${lang==='ja'&&d.kj?' · '+d.kj:''}</b><ul>${d.f.map(t=>`<li>${t}</li>`).join('')}</ul>`;bubble.hidden=false;
+  const ph=(GMEDIA[el.dataset.k]||[])[0];
+  bubble.innerHTML=`<b>${d.n}${lang==='ja'&&d.kj?' · '+d.kj:''}</b>${ph?`<button class="spotpic" data-k="${el.dataset.k}"><span class="pic">${mediaHTML(ph)}</span><i>${tr(ph.t)}</i></button>`:''}<ul>${d.f.map(t=>`<li>${t}</li>`).join('')}</ul>`;bubble.hidden=false;
   clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.hidden=true,20000);
   const lis=[...bubble.querySelectorAll('li')];
   hl(-1);talk([d.n+'!',...d.f],k=>lis.forEach((li,n)=>li.style.color=n===k-1?'#c2368a':''));
@@ -1988,17 +1991,26 @@ $('kanjiOnly').onchange=e=>{kanjiOnly=e.target.checked;try{localStorage.setItem(
 
 /* ---------- the Milky Way, and the black hole in its middle ---------- */
 const gal=$('gal'),gc=$('galc'),gx=gc.getContext('2d');
+// Sun: about halfway out (26,000 light years), between the Sagittarius arm (inside) and the Perseus arm (outside)
+const GBAR=.47,GK=2.6,GR0=.26,SUN_R=.52,SUN_A=GBAR+Math.log(SUN_R/GR0)*GK+Math.PI/4,GPAT=.05/(SUN_R+.15);
 const GSTARS=[];
 {
   const R=Math.random,G=()=>(R()+R()+R()+R()-2)/2;
-  for(let n=0;n<4000;n++){const arm=n%4,r=.1+.9*Math.pow(R(),.8);GSTARS.push({r:Math.max(.02,r+G()*.05),a:arm*Math.PI/2+Math.log(r/.1)*2.3+G()*.4*(1.1-r*.6),z:.6+R()*1.2,c:R()<.06?'#ff9ec8':R()<.5?'#cfe0ff':'#ffffff'})}
+  // Barred spiral like the real Milky Way: a central bar, two big arms (Perseus, Scutum-Centaurus) from the bar ends,
+  // two fainter arms (Sagittarius, Norma/Outer) between them, and the small Orion Spur where the Sun lives.
+  const BAR=GBAR,K=GK,R0=GR0,col=()=>R()<.07?'#ff9ec8':R()<.5?'#cfe0ff':'#ffffff';
+  const arm=(a0,n,rmax,wid,zs,p)=>{for(let k=0;k<n;k++){const r=R0+(rmax-R0)*Math.pow(R(),.85);GSTARS.push({r:Math.max(.02,r+G()*.035),a:a0+Math.log(r/R0)*K+G()*wid*(1.15-r*.5),z:(.6+R()*1.2)*zs,c:col(),p})}};
+  arm(BAR,2400,1,.5,1.15,1);arm(BAR+Math.PI,2400,1,.5,1.15,1);           // major arms
+  arm(BAR+Math.PI/2,700,.9,.4,.65,1);arm(BAR+Math.PI*1.5,700,.9,.4,.65,1); // minor arms
   for(let n=0;n<1500;n++)GSTARS.push({r:Math.sqrt(R()),a:R()*6.283,z:.5+R()*.6,c:'#8f9cc8'});
-  const bc=Math.cos(.45),bs=Math.sin(.45);
-  for(let n=0;n<1600;n++){const x=G()*.34,y=G()*.13,X=x*bc-y*bs,Y=x*bs+y*bc;GSTARS.push({r:Math.hypot(X,Y),a:Math.atan2(Y,X),z:.6+R()*1.2,c:R()<.5?'#ffd9a0':'#ffefc8'})}
+  const bc=Math.cos(BAR),bs=Math.sin(BAR);
+  for(let n=0;n<1700;n++){const x=G()*.36,y=G()*.11,X=x*bc-y*bs,Y=x*bs+y*bc;GSTARS.push({r:Math.hypot(X,Y),a:Math.atan2(Y,X),z:.6+R()*1.2,c:R()<.5?'#ffd9a0':'#ffefc8',p:1})}
+  // Orion Spur: a short bridge between the Sagittarius and Perseus arms, about halfway out
+  for(let n=0;n<520;n++){const u=R()*2-1,r=SUN_R*(1+u*.22);GSTARS.push({r:r+G()*.025,a:SUN_A+Math.log(r/SUN_R)*K*.45+G()*.07,z:(.6+R()*1),c:R()<.5?'#fff3c4':col(),p:1})}
   for(let n=0;n<350;n++)GSTARS.push({r:.002+Math.abs(G())*.02,a:R()*6.283,z:.6+R()*1.2,c:'#fff2d0',core:1});
 }
-const SUN_R=.55,SUN_A=Math.log(5.5)*2.3+Math.PI/4,GS0=60,GSB=90,GSA=14,BHK=.0035;
-const gom=st=>st.core?1.1:.05/(st.r+.15);
+const GS0=60,GSB=90,GSA=14,BHK=.0035;
+const gom=st=>st.core?1.1:st.p?GPAT:.05/(st.r+.15);
 let sysSX=0,sysSY=0,galOn=false,galMode='gal',galT=0,galLast=0,galAnim=null,gs=1,GW=0,GH=0,GCX=0,GCY=0,GR=0,sysVis=1;
 function galLayout(){
   GW=innerWidth;GH=innerHeight;
@@ -2006,7 +2018,7 @@ function galLayout(){
   GCX=narrow?GW/2:GW/2+Math.min(220,GW*.12);GCY=top+avail/2;GR=Math.min(narrow?GW:GW*.76,avail)/2*.92;
   gc.width=GW*d;gc.height=GH*d;gc.style.width=GW+'px';gc.style.height=GH+'px';gx.setTransform(d,0,0,d,0,0);
 }
-function sunG(){const a=SUN_A+galT*.05/(SUN_R+.15);return{x:Math.cos(a)*SUN_R,y:Math.sin(a)*SUN_R}}
+function sunG(){const a=SUN_A+galT*GPAT;return{x:Math.cos(a)*SUN_R,y:Math.sin(a)*SUN_R}}
 const gLabel=k=>lang==='ja'&&kanjiOnly?KJL[k]:tr(k);
 function pillText(txt,x,y,bg,fg){
   gx.font='600 15px Fredoka,"M PLUS Rounded 1c",sans-serif';
@@ -2075,7 +2087,12 @@ function galFrame(now){
     gx.fillStyle='#ffd23f';gx.beginPath();gx.arc(ux,uy,4,0,6.283);gx.fill();
     pillText(gLabel('sunHere'),ux,uy+18,'#ffd23f','#2a1650');gx.globalAlpha=1;
   }
-  if(gs<2&&galMode==='gal'&&!an){gx.globalAlpha=.9;pillText(gLabel('bhHere'),cx,cy+GR*.2,'#fff8ec','#1d1033');gx.globalAlpha=1}
+  if(gs<2&&galMode==='gal'&&!an){gx.globalAlpha=.9;pillText(gLabel('bhHere'),cx,cy+GR*.2,'#fff8ec','#1d1033');
+    gx.font='600 14px Fredoka,"M PLUS Rounded 1c",sans-serif';gx.textAlign='center';gx.lineJoin='round';gx.lineWidth=4;gx.strokeStyle='rgba(10,6,30,.9)';
+    const lab=(t,x,y,c)=>{gx.globalAlpha=.9;gx.strokeText(t,x,y);gx.fillStyle=c;gx.fillText(t,x,y)};
+    for(const [k,r,a0] of [['armPer',.97,GBAR],['armSC',.97,GBAR+Math.PI]]){const a=a0+Math.log(r/GR0)*GK+galT*GPAT;lab(gLabel(k),X(Math.cos(a)*r*1.06),Y(Math.sin(a)*r*1.06),'#d8e4ff')}
+    {const sp2=sunG();lab(gLabel('armOri'),X(sp2.x),Y(sp2.y)-20,'#ffe9a8')}
+    gx.globalAlpha=1}
   if(acv){
     // not to scale: at this zoom the two stars would sit on the same pixel
     const a=Math.min(1,Math.max(0,(gs-4)/(GSA-4))),ux=X(sp.x),uy=Y(sp.y),dx=Math.min(150,GW*.28),dy=-Math.min(90,GH*.12),sx=ux+dx,sy=uy+dy,tw=1+.15*Math.sin(now/250);
