@@ -122,6 +122,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .sb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,transparent 45%,rgba(12,0,40,.55) 100%)}
 .sb.sun::before{inset:-55%;background:radial-gradient(closest-side,rgba(255,176,46,.75),rgba(255,140,40,.25) 60%,transparent)}
 .sb.sun::after{display:none}
+.sb .sbg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;z-index:2}
 .sb .disk{position:absolute;inset:0;border-radius:50%;z-index:2;box-shadow:inherit}
 .sb .sl{z-index:4}
 .sb .ring{position:absolute;left:50%;top:50%;width:var(--rw,230%);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) var(--rt);background:var(--rg);pointer-events:none}
@@ -727,7 +728,7 @@ function globePrep(cv,f){
   const n=Math.max(16,Math.min(360,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1))));
   if(cv.width===n&&cv._f===f)return cv._g;
   cv.width=cv.height=n;cv._f=f;
-  const G=GLOBE[f]||[0,1],tl=G[0]*Math.PI/180,ct=Math.cos(tl),st=Math.sin(tl),sun=f==='tex-sun.jpg',ring=!!G[2];
+  const G=GLOBE[f]||[0,1],tl=G[0]*Math.PI/180,ct=Math.cos(tl),st=Math.sin(tl),sun=f==='tex-sun.jpg',ring=!!G[2]&&!cv.dataset.noring;
   const el=ring?.42:0,ce=Math.cos(el),se=Math.sin(el),R=ring?1/2.35:1;
   const L=[-.45,.4,.8],ll=Math.hypot(...L);L.forEach((v,k)=>L[k]=v/ll);
   const idx=[],u=[],v=[],sh=[],rc=[];
@@ -1210,12 +1211,15 @@ size();requestAnimationFrame(frame);
 
 /* ---------- zoomed-out solar system ---------- */
 // [distance from Sun (0..1 of screen), size]; not to scale, just in the right order
+const SYS_TEX={0:'sun',1:'mercury',2:'venus',3:'earth',4:'mars',7:'jupiter',8:'saturn',9:'uranus',10:'neptune'};
 const ORB=[[0,9],[.14,1.6],[.2,2.3],[.27,2.4],[.34,2],[.425,2.2],[.425,1.3],[.52,4.4],[.61,3.6],[.69,2.8],[.77,2.7],[.84,1.3],[.89,1.3],[.94,1.3],[1,1.3],[0,1]];
 const sys=$('sys'),world=$('world'),oc=$('orbits'),ox=oc.getContext('2d'),mark=$('mark'),app=document.querySelector('.app');
 mark.innerHTML=ROCKET;
 mark.insertAdjacentHTML('beforebegin',B.map((b,j)=>{
-  const R=b.ring&&RG[b.ring];
-  return `<button class="sb${j===0?' sun':''}${b.k==='comet'?' hide':''}" data-j="${j}" aria-label="${L(j).n}" style="background:${R?'none':b.mini||b.bg}">${R?`<i class="ring rb" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i><b class="disk" style="background:${b.mini||b.bg}"></b><i class="ring rf" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}<span class="sl">${L(j).n}</span></button>`;
+  const R=b.ring&&RG[b.ring],tx=SYS_TEX[j];
+  // planets with a real surface map spin as little 3D globes while they go round the Sun
+  const disk=tx?`<canvas class="globe3d sbg" data-tex="tex-${tx}.jpg" data-noring="1"></canvas>`:`<b class="disk" style="background:${b.mini||b.bg}"></b>`;
+  return `<button class="sb${j===0?' sun':''}${b.k==='comet'?' hide':''}" data-j="${j}" aria-label="${L(j).n}" style="background:${R||tx?'none':b.mini||b.bg}">${R?`<i class="ring rb" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}${R||tx?disk:''}${R?`<i class="ring rf" style="--rg:${R.g};--rt:${R.t};--rw:${R.w}"></i>`:''}<span class="sl">${L(j).n}</span></button>`;
 }).join(''));
 const sbs=[...world.querySelectorAll('.sb')];
 const dots=Array.from({length:190},(_,n)=>n<120
