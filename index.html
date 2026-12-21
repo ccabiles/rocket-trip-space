@@ -372,7 +372,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <button class="pill" id="ghear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
   </section>
 </div>
-<div class="ov" id="startOv">
+<div class="ov" id="startOv" style="background:rgba(20,11,51,.55)">
   <div class="in">
     <div class="ship" id="ship1"></div>
     <h2 data-t="startH">Ready, astronaut?</h2>
@@ -1062,7 +1062,7 @@ async function blastOff(){
   c.className='word';c.textContent=tr('blastW');talk([tr('blastW')]);tone(260,900,.8,'sawtooth',.06);
   await wait(800);
   ov.hidden=true;started=true;visited.add(i);drawButtons();drawMap();
-  openSys();
+  if(sysOn)talk([tr('sysTalk')]);else openSys();
 }
 function setMute(m){
   muted=m;$('mute').innerHTML=m?SPK_OFF:SPK_ON;
@@ -1256,6 +1256,13 @@ function openSys(){
   sysAnim={from:1,to:0,dur:reduce?10:1900,t0:performance.now(),
     done:()=>talk([tr('sysTalk')])};
   requestAnimationFrame(sysFrame);
+}
+// the solar system turning quietly behind the start screen
+function sysPreview(){
+  if(sysOn)return;
+  bubble.hidden=true;sys.style.opacity=1;sys.hidden=false;sysLayout();
+  sysOn=true;sysLast=0;focusJ=i;s0=zoomS(i);camK=0;sysAnim=null;
+  app.classList.add('away');requestAnimationFrame(sysFrame);
 }
 let sysTrip=null;
 function closeSys(j){
@@ -1925,6 +1932,7 @@ function start(d){
   if(d.k!=null)kanjiOnly=!!d.k;
   drawMusic();applyLang();
   drawStage();drawCard();drawMap();drawButtons();
+  if(!started)sysPreview();
 }
 H?.ready?H.ready(start):start(H?.data??{});
 }
