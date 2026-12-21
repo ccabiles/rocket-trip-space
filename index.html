@@ -61,7 +61,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 
 /* card */
 .card{background:var(--card);border-radius:28px;padding:16px 22px 18px;overflow:auto;max-height:100%;box-shadow:0 8px 0 rgba(0,0,0,.25)}
-@media(max-width:879px),(max-aspect-ratio:5/4){.card{max-height:38dvh}}
+@media(max-width:879px),(max-aspect-ratio:5/4){.card{max-height:47dvh}}
 .kind{display:inline-block;background:var(--k);color:#1d1033;font-weight:600;border-radius:999px;padding:3px 14px;font-size:16px}
 .stop{float:right;font-size:15px;opacity:.75;padding-top:4px}
 h2{font-size:clamp(38px,6vw,58px);line-height:1.05;margin:6px 0 8px;font-weight:700}
@@ -273,6 +273,24 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 @keyframes pulse{50%{scale:1.06}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important}}
+/* info cards shrink their text (via --cz) so everything fits without scrolling */
+.card h2{font-size:calc(clamp(38px,6vw,58px)*var(--cz,1))}
+.gcard h2{font-size:calc(clamp(32px,4.5vw,46px)*var(--cz,1))}
+.card .kj{font-size:calc(clamp(28px,4vw,40px)*var(--cz,1));margin-bottom:calc(8px*var(--cz,1))}
+.card .sym{font-size:calc(clamp(30px,4.4vw,44px)*var(--cz,1));margin-bottom:calc(8px*var(--cz,1))}
+.card .tile{width:calc(clamp(76px,8.5vw,108px)*var(--cz,1))}
+.gcard .tile{width:calc(clamp(70px,7vw,92px)*var(--cz,1))}
+#facts{gap:calc(8px*var(--cz,1));margin-bottom:calc(12px*var(--cz,1))}
+#facts li{font-size:calc(clamp(17px,2.1vw,22px)*var(--cz,1));padding:calc(8px*var(--cz,1)) 12px calc(8px*var(--cz,1)) 44px}
+#facts li::before{top:calc(8px*var(--cz,1) + .66em - 10px)}
+.gcard .facts{gap:calc(8px*var(--cz,1));margin-bottom:calc(12px*var(--cz,1))}
+.gcard .facts li{font-size:calc(clamp(16px,1.9vw,20px)*var(--cz,1));padding:calc(6px*var(--cz,1)) 12px calc(6px*var(--cz,1)) 40px}
+.gcard .facts li::before{top:calc(6px*var(--cz,1) + .66em - 9px)}
+.card .mcount{font-size:calc(clamp(16px,1.9vw,20px)*var(--cz,1));margin-bottom:calc(12px*var(--cz,1))}
+.card .pill{height:calc(52px*max(var(--cz,1),.68));font-size:calc(19px*max(var(--cz,1),.78))}
+.card .media{gap:calc(10px*var(--cz,1))}.card .tile{font-size:calc(14px*max(var(--cz,1),.8))}
+.card{padding-top:calc(16px*var(--cz,1));padding-bottom:calc(18px*var(--cz,1))}
+@media(max-width:520px){.card h2{font-size:calc(36px*var(--cz,1))}.card .kj{font-size:calc(28px*var(--cz,1))}.card .tile{width:calc(72px*var(--cz,1))}}
 </style>
 </head>
 <body>
@@ -696,7 +714,13 @@ function fitName(el){
   let fs=parseFloat(getComputedStyle(el).fontSize);
   while(tw()>avail&&fs>16){fs=Math.max(16,fs*.92);el.style.fontSize=fs+'px'}
 }
-const fitNames=()=>['name','gname','uname'].forEach(id=>fitName($(id)));
+const refit=()=>{requestAnimationFrame(fitNames);clearTimeout(refit.t);refit.t=setTimeout(fitNames,350)};
+function fitCard(el){
+  if(!el||!el.offsetParent)return;
+  let z=1;el.style.setProperty('--cz',z);
+  while(el.scrollHeight>el.clientHeight+1&&z>.42){z-=.04;el.style.setProperty('--cz',z.toFixed(2))}
+}
+const fitNames=()=>{const n=()=>['name','gname','uname'].forEach(id=>fitName($(id)));n();['card','gcard','ucard'].forEach(id=>fitCard($(id)));n()};
 addEventListener('resize',fitNames);
 function drawStage(){
   const b=B[i];
@@ -739,7 +763,7 @@ function drawCard(flyingTo){
     $('card').style.setProperty('--k','#c9c4ff');$('card').classList.remove('flying');
     $('kind').textContent=tr('moonOf')(l.n);
     $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
-    $('name').textContent=mName(moonSel);requestAnimationFrame(fitNames);$('kj').textContent=lang==='ja'?mo.ja.kj:'';$('sym').textContent=moonSel==='moon'?'\u263E':'';
+    $('name').textContent=mName(moonSel);refit();$('kj').textContent=lang==='ja'?mo.ja.kj:'';$('sym').textContent=moonSel==='moon'?'\u263E':'';
     $('facts').innerHTML=(lang==='ja'?mo.ja.f:mo.f).map(t=>`<li>${t}</li>`).join('');
     $('media').innerHTML=mo.media.map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
     $('toPlanetT').textContent=tr('toPlanet')(l.n);
@@ -750,7 +774,7 @@ function drawCard(flyingTo){
   $('card').classList.toggle('flying',flyingTo!=null);
   $('kind').textContent=flyingTo!=null?tr('flying'):l.kind;
   $('stop').textContent=tr('stop').replace('{a}',stopNo(j)).replace('{b}',STOPS);
-  $('name').textContent=l.n;requestAnimationFrame(fitNames);
+  $('name').textContent=l.n;refit();
   $('mcount').hidden=!MCOUNT[j];$('mcountT').textContent=mCount(j);moonBtn(j,flyingTo!=null);
   $('kj').textContent=lang==='ja'?JA[j].kj:'';$('sym').textContent=SYM[j]||'';$('sym').title=SYM[j]?tr('symTip'):'';
   $('facts').innerHTML=flyingTo!=null?'':l.f.map(t=>`<li>${t}</li>`).join('');
@@ -1034,7 +1058,7 @@ function showMoons(){
 }
 function hideMoons(){rocketHome();moonOn=false;allOn=false;$('allMoons').checked=false;moonSel=null;cancelAnimationFrame(moonRAF);stage.classList.remove('withmoons');const o=$('morb');if(o)o.remove();moonBtn(i)}
 function moonBtn(j,flying){const b=$('showMoons');b.hidden=!B[j].moons||!!flying;$('showMoonsT').textContent=tr(moonOn?'hideMoons':'showMoons');
-  $('allMoonsL').hidden=!moonOn||!MTOT[j]||!B[j].moons.length||!!flying;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j])}
+  $('allMoonsL').hidden=!moonOn||!MTOT[j]||!B[j].moons.length||!!flying;if(MTOT[j])$('allMoonsT').textContent=tr('allMoons')(MTOT[j]);refit()}
 $('allMoons').onchange=e=>{A();allOn=e.target.checked;if(!allOn){['allmB','allmF'].forEach(id=>{const c=$(id);if(c)c.remove()})}else{hush();talk([mCount(i),tr('allSay')])}};
 $('showMoons').onclick=()=>{A();if(busy)return;if(moonOn){hush();hideMoons();drawCard()}else secret()};
 function moonFrame(now){
@@ -1898,7 +1922,7 @@ function galFrame(now){
 }
 function fillCard(px,mode){
   const d=GT[mode][lang];
-  $(px+'kind').textContent=d.kind;$(px+'name').textContent=d.n;requestAnimationFrame(fitNames);$(px+'kj').textContent=lang==='ja'?d.kj:'';
+  $(px+'kind').textContent=d.kind;$(px+'name').textContent=d.n;refit();$(px+'kj').textContent=lang==='ja'?d.kj:'';
   $(px+'facts').innerHTML=d.f.map(t=>`<li>${t}</li>`).join('');
   $(px+'media').innerHTML=(GMEDIA[mode]||[]).map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
   $(px+'media').onclick=e=>{const t=e.target.closest('.tile');if(t){A();const m=GMEDIA[mode][+t.dataset.m];showLB(m,capOf(0,m))}};
