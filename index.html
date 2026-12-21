@@ -110,6 +110,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .zoom{background:var(--teal);color:#1d1033}
 .home{background:var(--go)}
 @media(max-width:560px){.zoom span{display:none}.zoom{padding:0 13px}h1{font-size:22px}}
+@media(max-width:560px){.gcard .zoom span{display:inline}.gcard .zoom{padding:0 16px}}
 .app{transition:opacity .5s}
 .app.away{opacity:0;pointer-events:none}
 #sys{position:fixed;inset:0;z-index:15;overflow:hidden}
@@ -348,6 +349,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <span class="kind" id="ukind"></span>
     <div class="head"><div><h2 id="uname"></h2><div class="kj" id="ukj"></div></div><div class="media" id="umedia"></div></div>
     <ul id="ufacts" class="facts"></ul>
+    <button class="pill zoom" id="uAnd" hidden><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" opacity=".55"/><circle cx="12" cy="12" r="2.6"/></svg><span data-t="toAnd">Visit Andromeda</span></button>
     <button class="pill" id="uhear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
   </section>
 </div>
@@ -598,7 +600,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -617,7 +619,7 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
+Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
 const KJL={sunHere:'太陽系',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
@@ -1075,7 +1077,7 @@ function applyLang(){
   document.querySelectorAll('.lg').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('lang').textContent=t.langBtn;$('lang').setAttribute('aria-label',t.langLabel);$('lang').title=t.langLabel;
   $('fastT').textContent=t[fast===1?'fast':'slow'];
-  refreshLabels();if(galOn)galCard();if(uniOn&&uIdx>=0){const id=USTOP[uIdx].id;fillCard('u',id);$('uniT').textContent=lang==='ja'&&kanjiOnly&&GT[id].ja.kj?GT[id].ja.kj:GT[id][lang].n}if(typeof sclOn!=='undefined'&&sclOn)sclButtons();if(typeof cmpOn!=='undefined'&&cmpOn){$('cmpCap').textContent=tr(cMode+'Say');cmpDraw()}
+  refreshLabels();if(galOn)galCard();if(uniOn&&uIdx>=0){const id=USTOP[uIdx].id;fillCard('u',id);uBtns();$('uniT').textContent=lang==='ja'&&kanjiOnly&&GT[id].ja.kj?GT[id].ja.kj:GT[id][lang].n}if(typeof sclOn!=='undefined'&&sclOn)sclButtons();if(typeof cmpOn!=='undefined'&&cmpOn){$('cmpCap').textContent=tr(cMode+'Say');cmpDraw()}
   document.querySelectorAll('.moonb').forEach(e=>{e.querySelector('.ml').textContent=mName(e.dataset.m);e.setAttribute('aria-label',mName(e.dataset.m))});
   const tap=$('tap');if(tap)tap.setAttribute('aria-label',L(i).n);
   drawCard(busy?undefined:null);drawMap();
@@ -1136,7 +1138,7 @@ $('home').onclick=()=>{$('endOv').hidden=true;fly(EARTH)};
 $('again').onclick=()=>{$('endOv').hidden=true;visited.clear();drawMap();fly(0)};
 addEventListener('keydown',e=>{
   if(!$('lb').hidden){if(e.key==='Escape')closeLB();return}
-  if(uniOn){if(e.key==='Escape')closeUni();else if(e.key==='ArrowRight')uGo(uIdx+1);else if(e.key==='ArrowLeft')uGo(uIdx-1);return}
+  if(uniOn){if(e.key==='Escape')closeUni();else if(e.key==='ArrowRight')uOut();else if(e.key==='ArrowLeft')uIn();return}
   if(galOn){if(e.key==='Escape'){if(galMode!=='gal')galZoom('out');else closeGal()}return}
   if(sysOn){if(e.key==='Escape')closeSys(i);return}
   if(e.key==='ArrowRight')go();
@@ -1752,7 +1754,9 @@ function galCard(){
 const uni=$('uni'),uc=$('unic'),ux=uc.getContext('2d');
 let uniOn=false,uAnim=null,uZ=1,uSnap=null,uW=0,uH=0,uPts=null,uIdx=-1,uF=[0,0];
 // each stop: where the camera looks (in Milky Way radii) and how much it shows (radius that fills the view)
-const USTOP=[{id:'lg',f:[25,-10],R:80},{id:'and',f:[50,-18],R:2.6},{id:'lan',f:[-900,600],R:5600},{id:'obs',f:[0,0],R:930000*1.08}];
+// lg -> lan -> obs is the way out; Andromeda (last) is a side trip from the Local Group
+const USTOP=[{id:'lg',f:[25,-10],R:80},{id:'lan',f:[-900,600],R:5600},{id:'obs',f:[0,0],R:930000*1.08},{id:'and',f:[50,-18],R:2.6}],UAND=3;
+const uOut=()=>uGo(uIdx===UAND?0:uIdx+1),uIn=()=>{if(uIdx!==UAND)uGo(uIdx-1)};
 const U_END=930000;
 function rng(seed){let x=seed>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
 function web(R,nodes,pts,seed,cx,cy){
@@ -1825,7 +1829,7 @@ function uniFrame(now){
   requestAnimationFrame(uniFrame);
 }
 function uSpeak(){const d=GT[USTOP[uIdx].id][lang];talk([d.hi,...d.f],k=>hl(k-1))}
-function uBtns(){$('uniOut').hidden=uIdx>=USTOP.length-1;$('uniIn').hidden=false}
+function uBtns(){$('uniOut').hidden=uIdx===UAND-1;$('uniIn').hidden=uIdx===UAND;$('uAnd').hidden=uIdx!==0;$('uniOut').querySelector('span').textContent=tr(uIdx===UAND?'toLG':'toUni')}
 function uGo(n){
   if(!uniOn||uAnim||n<-1||n>=USTOP.length)return;
   if(n<0){closeUni();return}
@@ -1847,12 +1851,12 @@ function closeUni(){
   $('uniT').textContent=gLabel('uMW');
   uAnim={a:uZ,b:1,fa:[...uF],fb:[0,0],t0:performance.now(),dur:reduce?10:2500+600*Math.log10(uZ),done:()=>{uni.style.opacity=0;setTimeout(()=>{uniOn=false;uni.hidden=true;uIdx=-1;galSpeak()},reduce?0:500)}};
 }
-$('galUni').onclick=openUni;$('uniBack').onclick=closeUni;$('uniOut').onclick=()=>uGo(uIdx+1);$('uniIn').onclick=()=>uGo(uIdx-1);
+$('galUni').onclick=openUni;$('uniBack').onclick=closeUni;$('uniOut').onclick=uOut;$('uniIn').onclick=uIn;$('uAnd').onclick=()=>uGo(UAND);
 $('uhear').onclick=()=>{A();if(!uAnim&&uIdx>=0)uSpeak()};
 uc.onclick=e=>{
   if(uAnim||uIdx!==0)return;
   const r=uc.getBoundingClientRect(),k=GR/uZ,ax=GCX+(50-uF[0])*k,ay=GCY+(-18-uF[1])*k;
-  if(Math.hypot(e.clientX-r.left-ax,e.clientY-r.top-ay)<44)uGo(1);
+  if(Math.hypot(e.clientX-r.left-ax,e.clientY-r.top-ay)<44)uGo(UAND);
 };
 addEventListener('resize',()=>{if(uniOn)uniLayout()});
 function galSpeak(){const d=GT[galMode][lang];talk([d.hi,...d.f],k=>hl(k-1))}
