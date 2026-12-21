@@ -149,4 +149,4 @@ using the HTS voice "NIT ATR503 M001" by the Nagoya Institute of Technology (CC 
 
 ## Zooming out
 
-From the solar system, the zoom-out (−) button shrinks the solar system into the Oort Cloud in one smooth zoom, the icy cloud around the whole solar system. The next − goes on to the Milky Way, then out to the universe. The + button zooms back in. Every deep-space stop is on the trip checklist.
+From the solar system, the zoom-out (−) button shrinks the solar system into the Oort Cloud in one smooth zoom, the icy cloud around the whole solar system. The next − goes on to the Milky Way, then out to the universe. The + button zooms back in. Every deep-space stop is on the trip checklist. In the Milky Way, tap the yellow "Our solar system is here!" marker to zoom back in to the Oort Cloud; in the universe views, tap "We are here" to zoom in one step.
