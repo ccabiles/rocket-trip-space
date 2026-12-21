@@ -23,8 +23,9 @@ flies over to it.
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
 - **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
   middle of the galaxy to see its giant black hole, Sagittarius A*
-- **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Andromeda galaxy, the Laniakea
-  supercluster and the whole observable universe, each with facts and real photos or maps ("Zoom in" goes back)
+- **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Laniakea supercluster and the
+  whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,
+  "Visit Andromeda" (or tapping it) flies to the Andromeda galaxy
 - **Closest star** in the Milky Way view zooms in by our Sun to Alpha Centauri, with real photos
 - **Compare** button in the solar system view: hottest and coldest, length of day and year, and gravity shown by an
   astronaut jumping on each planet
