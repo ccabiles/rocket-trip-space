@@ -47,7 +47,7 @@ and in Japanese (recorded clips).
   - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
 - **Trip log**: a small 🚀 badge in the corner counts the places visited (30 in all: planets, dwarf planets, moons, the asteroid belt and the comet) and the real distance flown. Tap it to open the trip log page:
   - a checklist of every place, grouped (rocky planets, giant planets, dwarf planets, moons…), with a tick on the ones visited; tap one you haven't visited to fly there
-  - 9 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Secret Keeper (hear all 90 secrets), Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
+  - 11 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Deep Space Explorer (every stop from the Oort Cloud out to the whole universe), Secret Keeper (hear all 90 secrets), Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
   - everything is saved on the device; "Start a new trip" clears it
 - **Real videos**: short silent NASA clips of a solar flare (tap the Sun's flare) and of the Great Red Spot (tap Jupiter's red spot)
 - **Look around**: on the Moon and Mars pages, a "Look around" picture opens a real panorama you can drag: the Apollo 17 landing site and a full 360° circle from the Perseverance rover
@@ -102,6 +102,7 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `photo-marscap`: NASA/JPL/MSSS (Mars Global Surveyor), cropped · NASA image released for public use · [PIA02800](https://images.nasa.gov/details/PIA02800)
 - `photo-spot1`: NASA/JAXA Hinode, cropped · public domain · [images.nasa.gov 0601385](https://images.nasa.gov/details/0601385)
 - `photo-spot2`: NASA/SDO · public domain · [images.nasa.gov GSFC_20171208_Archive_e000923](https://images.nasa.gov/details/GSFC_20171208_Archive_e000923)
+- `photo-oort`: NASA/JPL-Caltech, artist's concept · public domain · [images.nasa.gov PIA22921](https://images.nasa.gov/details/PIA22921)
 - `photo-grs`: NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, cropped · licence not stated on its Commons page · [File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg](https://commons.wikimedia.org/wiki/File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg)
 - `photo-satrings`: NASA/JPL/Space Science Institute, cropped · public domain · [images.nasa.gov PIA11657](https://images.nasa.gov/details/PIA11657)
 - `photo-saturn`: NASA / JPL / Space Science Institute · Public domain · [File:Saturn during Equinox.jpg](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg)
@@ -139,3 +140,7 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 
 Japanese voice clips were made with [Open JTalk](https://open-jtalk.sourceforge.net/) (via pyopenjtalk),
 using the HTS voice "NIT ATR503 M001" by the Nagoya Institute of Technology (CC BY 3.0).
+
+## Zooming out
+
+From the solar system, the zoom-out (−) button goes to the Oort Cloud, the icy cloud around the whole solar system. The next − goes on to the Milky Way, then out to the universe. The + button zooms back in. Every deep-space stop is on the trip checklist.
