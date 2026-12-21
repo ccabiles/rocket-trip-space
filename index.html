@@ -215,6 +215,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #galc{position:absolute;left:0;top:0;cursor:pointer}
 .gcard{position:absolute;left:16px;bottom:16px;width:min(440px,calc(100% - 32px));max-height:46%;z-index:3;transition:opacity .4s}
 .gcard.hid{opacity:0;pointer-events:none}
+.gcard{overflow:auto}.gcard .tile{width:clamp(70px,7vw,92px)}
+#unic{cursor:pointer}
 .gcard h2{font-size:clamp(32px,4.5vw,46px)}
 .facts{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .facts li{font-size:clamp(16px,1.9vw,20px);padding:6px 12px 6px 40px;border-radius:14px;position:relative;transition:background .3s,color .3s}
@@ -337,11 +339,17 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="unibar">
     <h2 id="uniT"></h2>
     <div class="hb">
-      <button class="pill" id="uniAgain"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span data-t="again2">Again</span></button>
+      <button class="pill zoom" id="uniIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
+      <button class="pill zoom" id="uniOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="uniBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toGal">Back to the Milky Way</span></button>
     </div>
   </div>
-  <div class="sclcap" id="uniCap"></div>
+  <section class="card gcard hid" id="ucard">
+    <span class="kind" id="ukind"></span>
+    <div class="head"><div><h2 id="uname"></h2><div class="kj" id="ukj"></div></div><div class="media" id="umedia"></div></div>
+    <ul id="ufacts" class="facts"></ul>
+    <button class="pill" id="uhear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
+  </section>
 </div>
 <div id="gal" hidden>
   <canvas id="galc"></canvas>
@@ -349,6 +357,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <h2 id="galT">The Milky Way</h2>
     <div class="hb">
       <button class="pill zoom" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="toCenter">Zoom to the middle</span></button>
+      <button class="pill zoom" id="galStar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z"/></svg><span data-t="toStar">Closest star</span></button>
       <button class="pill zoom" id="galOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12c1.5-1.8 4.5-1.2 5 1.2.6 3-3 5.6-6.6 4.8C6.5 17 5 12.5 7.3 9 9.6 5.6 15 5 18.6 7.7"/><path d="M12 12c-1.5 1.8-4.5 1.2-5-1.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span data-t="toGalaxy">Back out</span></button>
       <button class="pill zoom" id="galUni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="8" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1.3" fill="currentColor"/><circle cx="9.5" cy="16" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="galBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
@@ -356,7 +365,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   </div>
   <section class="card gcard hid" id="gcard">
     <span class="kind" id="gkind"></span>
-    <h2 id="gname"></h2><div class="kj" id="gkj"></div>
+    <div class="head"><div><h2 id="gname"></h2><div class="kj" id="gkj"></div></div><div class="media" id="gmedia"></div></div>
     <ul id="gfacts" class="facts"></ul>
     <button class="pill" id="ghear"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-t="hear">Hear it again</span></button>
   </section>
@@ -490,9 +499,18 @@ const MEDIA=[
  [ph('pluto','nh')],[{t:'anim',f:'haumea.mp4',c:'orig-haumea'}],[{t:'art',f:'makemake.webp',c:'photo-makemake'}],[ph('eris','hubble',{fuzzy:1})],
  [ph('comet67p','rosetta',{of:['Comet 67P','ほうきぼし 67P']}),ph('halebopp','scope',{of:['Comet Hale-Bopp','ヘール・ボップ すいせい']})]
 ];
-const CREDITS={"photo-ceres": {"a": "Justin Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"}, "photo-eris": {"a": "NASA, ESA, and M. Brown", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg"}, "photo-moon": {"a": "Gregory H. Revera", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"}, "photo-jupiter": {"a": "NASA, ESA, and A. Simon (Goddard Space Flight Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"}, "photo-makemake": {"a": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg"}, "photo-mercury": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"}, "photo-neptune": {"a": "NASA / JPL / Voyager-ISS / Aster Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"}, "photo-mars": {"a": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"}, "photo-pluto": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"}, "photo-saturn": {"a": "NASA / JPL / Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"}, "photo-earth": {"a": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"}, "photo-sun": {"a": "NASA/SDO (AIA)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"}, "photo-uranus": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg"}, "photo-venus": {"a": "NASA or Ricardo Nunes", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg"}, "photo-belt": {"a": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"}, "tex-earth": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg"}, "tex-jupiter": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg"}, "tex-mars": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg"}, "tex-mercury": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg"}, "tex-moon": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg"}, "tex-neptune": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg"}, "tex-saturn": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg"}, "tex-sun": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg"}, "tex-uranus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg"}, "tex-venus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg"}, "orig-haumea": {"a": "Stephanie Hoover", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif"}, "photo-callisto": {"a": "NASA/JPL/DLR(German Aerospace Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Callisto.jpg"}, "photo-comet67p": {"a": "ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"}, "photo-halebopp": {"a": "E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Austria (https://sternwarte.at)", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg"}, "photo-europa": {"a": "NASA/JPL/DLR", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg"}, "photo-ganymede": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png"}, "photo-io": {"a": "NASA / JPL / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"}, "photo-titan": {"a": "NASA/JPL-Caltech/Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg"}, "photo-triton": {"a": "NASA / Jet Propulsion Lab / U.S. Geological Survey", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Triton_moon_mosaic_Voyager_2_(large).jpg"}, "photo-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.jpg"}, "photo-deimos": {"a": "NASA/JPL-caltech/University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Deimos-MRO.jpg"}, "photo-miranda": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA18185_Miranda%27s_Icy_Face.jpg"}, "photo-enceladus": {"a": "National Aeronautics and Space Administration (NASA) / Jet Propulsion Laboratory (JPL)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg"}, "photo-phobos": {"a": "NASA / JPL-Caltech / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg"}, "photo-titania": {"a": "Titania_(moon)_color.jpg: NASA/JPL", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titania_(moon)_color,_cropped.jpg"}, "photo-oberon": {"a": "NASA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Voyager_2_picture_of_Oberon.jpg"}, "tex-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_map_iau1803c.jpg"}};
+const CREDITS={"photo-ceres": {"a": "Justin Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg"}, "photo-eris": {"a": "NASA, ESA, and M. Brown", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Eris_and_dysnomia2.jpg"}, "photo-moon": {"a": "Gregory H. Revera", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"}, "photo-jupiter": {"a": "NASA, ESA, and A. Simon (Goddard Space Flight Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg"}, "photo-makemake": {"a": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute)", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg"}, "photo-mercury": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"}, "photo-neptune": {"a": "NASA / JPL / Voyager-ISS / Aster Cowart", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"}, "photo-mars": {"a": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"}, "photo-pluto": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg"}, "photo-saturn": {"a": "NASA / JPL / Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg"}, "photo-earth": {"a": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"}, "photo-sun": {"a": "NASA/SDO (AIA)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg"}, "photo-uranus": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Uranus2.jpg"}, "photo-venus": {"a": "NASA or Ricardo Nunes", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg"}, "photo-belt": {"a": "NASA/JPL-Caltech/UCAL/MPS/DLR/IDA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg"}, "tex-earth": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_earth_daymap.jpg"}, "tex-jupiter": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_jupiter.jpg"}, "tex-mars": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mars.jpg"}, "tex-mercury": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_mercury.jpg"}, "tex-moon": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg"}, "tex-neptune": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_neptune.jpg"}, "tex-saturn": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_saturn.jpg"}, "tex-sun": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_sun.jpg"}, "tex-uranus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_uranus.jpg"}, "tex-venus": {"a": "Solar System Scope", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_venus_atmosphere.jpg"}, "orig-haumea": {"a": "Stephanie Hoover", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif"}, "photo-callisto": {"a": "NASA/JPL/DLR(German Aerospace Center)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Callisto.jpg"}, "photo-comet67p": {"a": "ESA/Rosetta/NAVCAM, CC BY-SA IGO 3.0", "l": "CC BY-SA 3.0 igo", "u": "https://commons.wikimedia.org/wiki/File:Comet_67P_on_19_September_2014_NavCam_mosaic.jpg"}, "photo-halebopp": {"a": "E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Austria (https://sternwarte.at)", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg"}, "photo-europa": {"a": "NASA/JPL/DLR", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg"}, "photo-ganymede": {"a": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png"}, "photo-io": {"a": "NASA / JPL / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg"}, "photo-titan": {"a": "NASA/JPL-Caltech/Space Science Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg"}, "photo-triton": {"a": "NASA / Jet Propulsion Lab / U.S. Geological Survey", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Triton_moon_mosaic_Voyager_2_(large).jpg"}, "photo-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.jpg"}, "photo-deimos": {"a": "NASA/JPL-caltech/University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Deimos-MRO.jpg"}, "photo-miranda": {"a": "NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA18185_Miranda%27s_Icy_Face.jpg"}, "photo-enceladus": {"a": "National Aeronautics and Space Administration (NASA) / Jet Propulsion Laboratory (JPL)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PIA17202_-_Approaching_Enceladus.jpg"}, "photo-phobos": {"a": "NASA / JPL-Caltech / University of Arizona", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg"}, "photo-titania": {"a": "Titania_(moon)_color.jpg: NASA/JPL", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Titania_(moon)_color,_cropped.jpg"}, "photo-oberon": {"a": "NASA", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Voyager_2_picture_of_Oberon.jpg"}, "tex-charon": {"a": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Charon_map_iau1803c.jpg"}, "photo-localgroup": {"a": "Andrew Z. Colvin", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:5_Local_Galactic_Group_(ELitU).png"}, "photo-alphacen": {"a": "Skatebiker", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Alpha,_Beta_and_Proxima_Centauri_(1).jpg"}, "photo-andromeda": {"a": "Adam Evans", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg"}, "photo-sgra": {"a": "EHT Collaboration", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif"}, "photo-milkyway": {"a": "ESO/S. Brunier", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg"}, "photo-hudf": {"a": "NASA and the European Space Agency. Edited by Noodle snacks", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field_high_rez_edit1.jpg"}, "photo-proxima": {"a": "ESA/Hubble & NASA", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg"}};
 Object.assign(SRC,{galileo:['the Galileo spaceship','うちゅうせん ガリレオ'],juno:['the Juno spaceship','うちゅうせん ジュノー']});
 const mph=(k,s,n)=>({t:'photo',f:k+'.webp',c:'photo-'+k,s,of:n});
+Object.assign(SRC,{eso:['a camera at a big observatory in Chile','チリの てんもんだいの カメラ'],eht:['the Event Horizon Telescope, a team of telescopes all over the Earth','せかいじゅうの ぼうえんきょうの チーム']});
+const GMEDIA={
+ gal:[mph('milkyway','eso',['the Milky Way, seen from Earth','ちきゅうから みた あまのがわ'])],
+ bh:[mph('sgra','eht',['the black hole in the middle of the Milky Way','あまのがわ ぎんがの まんなかの ブラックホール'])],
+ ac:[mph('alphacen','scope',['Alpha Centauri and its neighbors in the sky','ケンタウルスざ アルファせいと まわりの ほし']),mph('proxima','hubble',['Proxima Centauri','プロキシマ・ケンタウリ'])],
+ lg:[{t:'map',f:'localgroup.webp',c:'photo-localgroup',of:['the Local Group','きょくしょ ぎんがぐん']}],
+ and:[mph('andromeda','scope',['the Andromeda galaxy','アンドロメダ ぎんが'])],
+ obs:[mph('hudf','hubble',['thousands of faraway galaxies','とおくの たくさんの ぎんが'])]
+};
 const MOONS={
  moon:{p:3,n:'Moon',sz:.3,dot:'#dcd8cf',bg:[crater(32,30,10,'#b5b0a7'),crater(62,58,13,'#b5b0a7'),crater(40,74,7,'#bcb7ae'),crater(72,30,6,'#bcb7ae'),'#dedad2'].join(','),
   f:["The Moon is Earth's best buddy. It goes around and around our planet.","Astronauts have walked on the Moon and bounced around in their space suits!","There's no wind on the Moon, so their footprints are still there."],
@@ -580,7 +598,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',toSys:'Back to solar system',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -599,13 +617,23 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
-const KJL={sunHere:'太陽系',bhHere:'ブラックホール'};
+Object.assign(T.ja,{tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',toSys:'たいようけいに もどる',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',bhHere:'まんなかに ブラックホール'});
+const KJL={sunHere:'太陽系',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
  gal:{en:{kind:'Galaxy',n:'The Milky Way',kj:'',hi:'Wow! We flew out of our solar system. This is our galaxy, the Milky Way!',f:['The Milky Way is our galaxy. It is a giant, spinning swirl of stars.','It has more than 100 billion stars. Our Sun is just one of them!','Our solar system is way out in one of the swirly arms. That yellow dot is us!']},
       ja:{kind:'ぎんが',n:'あまのがわ ぎんが',kj:'天の川銀河',hi:'わあ! たいようけいから とびだしたよ。これが ぼくたちの ぎんが、あまのがわ ぎんが だよ!',f:['あまのがわ ぎんがは ぼくたちの ぎんが。ほしが うずを まいて まわって いるよ。','ほしが 1000おくこ いじょう あるよ。たいようは その なかの ひとつ なんだ!','たいようけいは うずの うでの なかに あるよ。きいろい てんが ぼくたち だよ!']}},
  bh:{en:{kind:'Black hole',n:'Sagittarius A*',kj:'',hi:"We zoomed into the middle of the Milky Way. That's a giant black hole!",f:['In the very middle of the Milky Way is a giant black hole called Sagittarius A star.',"It pulls so hard that not even light can get out. That's why it's black!","It's 4 million times heavier than our Sun. But don't worry, it's very, very far away!"]},
      ja:{kind:'ブラックホール',n:'いてざ エースター',kj:'いて座A*',hi:'あまのがわ ぎんがの まんなかに きたよ。おおきな ブラックホールだ!',f:['あまのがわ ぎんがの まんなかには、いてざ エースター という おおきな ブラックホールが あるよ。','ひっぱる ちからが とても つよくて、ひかりも でられないんだ。だから まっくろ なんだよ!','おもさは たいようの 400まんばい! でも とっても とおくに あるから だいじょうぶ!']}},
+ ac:{en:{kind:'Closest star',n:'Alpha Centauri',kj:'',hi:"Let's zoom in close to our Sun. Our closest star neighbor is Alpha Centauri!",f:['Alpha Centauri is the closest star to our solar system. It is really three stars that go around each other!','It is so far away that its light takes more than 4 years to reach us. A rocket would need thousands of years to get there!','The littlest one, Proxima Centauri, is a small red star. It is the very closest star to our Sun.']},
+     ja:{kind:'いちばん ちかい ほし',n:'ケンタウルスざ アルファせい',kj:'ケンタウルス座α星',hi:'たいようの ちかくを みてみよう。いちばん ちかい おとなりの ほしは ケンタウルスざ アルファせい だよ!',f:['ケンタウルスざ アルファせいは、たいようけいに いちばん ちかい ほし。じつは 3つの ほしが まわりあって いるんだ!','とても とおくて、ひかりでも 4ねん いじょう かかるよ。ロケットだと なんぜんねんも かかるんだ!','いちばん ちいさい プロキシマ・ケンタウリは、あかくて ちいさな ほし。たいように いちばん ちかい ほし だよ。']}},
+ lg:{en:{kind:'Galaxy group',n:'The Local Group',kj:'',hi:"We zoomed way out! This is our galaxy's neighborhood, the Local Group.",f:["The Local Group is our galaxy's neighborhood. It has more than 80 galaxies!",'The two biggest are our Milky Way and the Andromeda galaxy. The rest are little galaxies.','Two little ones, the Magellanic Clouds, go around our Milky Way. People in the south can see them at night!']},
+     ja:{kind:'ぎんがの グループ',n:'きょくしょ ぎんがぐん',kj:'局所銀河群',hi:'ずっと ズームアウト したよ! ここは あまのがわ ぎんがの ごきんじょ、きょくしょ ぎんがぐん だよ。',f:['きょくしょ ぎんがぐんは、ぼくたちの ぎんがの ごきんじょ。ぎんがが 80こ いじょう あるよ!','いちばん おおきいのは、あまのがわ ぎんがと アンドロメダ ぎんが。ほかは ちいさな ぎんが だよ。','ちいさな マゼランうんは、あまのがわ ぎんがの まわりを まわって いるよ。みなみの くにでは よるに みえるんだ!']}},
+ and:{en:{kind:'Galaxy',n:'Andromeda galaxy',kj:'',hi:"Let's fly over to our big neighbor, the Andromeda galaxy!",f:['Andromeda is the closest big galaxy to us. It is a giant swirl of about a trillion stars!','On a very dark night, you can see it without a telescope. It looks like a tiny, fuzzy smudge.','Andromeda and our Milky Way are slowly coming together. In billions of years, they will join into one giant galaxy!']},
+      ja:{kind:'ぎんが',n:'アンドロメダ ぎんが',kj:'アンドロメダ銀河',hi:'おおきな おとなり、アンドロメダ ぎんがへ とんで いこう!',f:['アンドロメダ ぎんがは、いちばん ちかい おおきな ぎんが。ほしが 1ちょうこくらい ある、おおきな うず だよ!','とても くらい よるには、ぼうえんきょう なしでも みえるよ。ちいさな ぼんやりした しみ みたいに みえるんだ。','アンドロメダ ぎんがと あまのがわ ぎんがは、すこしずつ ちかづいて いるよ。なんじゅうおくねんも たつと、ひとつの おおきな ぎんがに なるんだ!']}},
+ lan:{en:{kind:'Supercluster',n:'Laniakea supercluster',kj:'',hi:'Zooming out even more! This is our supercluster, Laniakea.',f:['A supercluster is a giant family of galaxy groups. Ours is called Laniakea.','Laniakea has about 100,000 galaxies! Our Local Group is one tiny part of it.',"Laniakea means 'immense heaven' in the Hawaiian language."]},
+      ja:{kind:'ちょうぎんがだん',n:'ラニアケア ちょうぎんがだん',kj:'ラニアケア超銀河団',hi:'もっと もっと ズームアウト! これが ぼくたちの ちょうぎんがだん、ラニアケア だよ。',f:['ちょうぎんがだんは、ぎんがの グループが たくさん あつまった、おおきな かぞく。ぼくたちのは ラニアケア という なまえ。','ラニアケアには ぎんがが 10まんこくらい あるよ! きょくしょ ぎんがぐんは、その ちいさな いちぶ なんだ。','ラニアケアは、ハワイの ことばで 「はかりしれない てん」 という いみ だよ。']}},
+ obs:{en:{kind:'Universe',n:'The observable universe',kj:'',hi:'This is the whole observable universe!',f:['Every tiny dot here is a galaxy, and each galaxy has billions of stars. There are about 2 trillion galaxies!','Galaxies line up in long threads, like a giant spider web. Our Milky Way is one tiny speck in the middle.','We can only see as far as light has had time to travel to us. That is the glowing edge!']},
+      ja:{kind:'うちゅう',n:'みえる うちゅう ぜんぶ',kj:'観測可能な宇宙',hi:'これが みえる うちゅう ぜんぶ だよ!',f:['ちいさな てんの ひとつ ひとつが ぎんが。ぎんがは 2ちょうこくらい あって、それぞれに ほしが なんおくこも あるよ!','ぎんがは、くもの すみたいに ながく つながって いるんだ。あまのがわ ぎんがは まんなかの ちいさな ひとつぶ。','ひかりが とどく ところまでしか みえないよ。それが ひかって いる はし だよ!']}},
  comet:{en:{n:'Comet',f:["That's a comet! A comet is a big, dirty snowball from far, far away.",'When it comes close to the Sun, it melts a little and grows a long, glowing tail.','Its tail always points away from the Sun!']},
         ja:{n:'ほうきぼし',kj:'彗星',f:['あれは ほうきぼし! とおくから やってくる、よごれた おおきな ゆきだま なんだ。','たいようの ちかくに くると すこし とけて、ながく ひかる しっぽが のびるよ。','しっぽは いつも たいようと はんたいの ほうを むいて いるよ!']}}
 };
@@ -735,11 +763,13 @@ function globeFrame(now){
 requestAnimationFrame(globeFrame);
 function capOf(j,m){
   const nm=m.of?m.of[lang==='ja'?1:0]:L(j).n;
+  if(m.t==='map')return tr('capMap')(nm);
   return m.t==='spin'?tr('capSpin')(nm):m.t==='photo'?tr('capPhoto')(nm,SRC[m.s][lang==='ja'?1:0])+(m.fuzzy?tr('fuzzy'):''):tr('capArt')(nm);
 }
 function openLB(j,n){
-  const m=(moonSel?MOONS[moonSel].media:MEDIA[j])[n];if(!m)return;
-  const cap=capOf(j,m);
+  const m=(moonSel?MOONS[moonSel].media:MEDIA[j])[n];if(!m)return;showLB(m,capOf(j,m));
+}
+function showLB(m,cap){
   $('lbm').innerHTML=mediaHTML(m);
   $('lbc').textContent=cap;
   const c=CREDITS[m.c];
@@ -889,7 +919,7 @@ function talk(parts,onStart){
     synth.speak(u);
   });
 }
-function hl(j){document.querySelectorAll(galOn?'#gfacts li':'#facts li').forEach((li,n)=>li.classList.toggle('on',n===j))}
+function hl(j){document.querySelectorAll(uniOn?'#ufacts li':galOn?'#gfacts li':'#facts li').forEach((li,n)=>li.classList.toggle('on',n===j))}
 const spk=(j,t)=>lang==='en'&&B[j].say?t.split(B[j].n).join(B[j].say):t;
 function stopParts(j){
   const b=B[j],l=L(j),belt=b.k==='belt',ja=lang==='ja';
@@ -1045,7 +1075,7 @@ function applyLang(){
   document.querySelectorAll('.lg').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('lang').textContent=t.langBtn;$('lang').setAttribute('aria-label',t.langLabel);$('lang').title=t.langLabel;
   $('fastT').textContent=t[fast===1?'fast':'slow'];
-  refreshLabels();if(galOn)galCard();if(typeof sclOn!=='undefined'&&sclOn)sclButtons();if(typeof cmpOn!=='undefined'&&cmpOn){$('cmpCap').textContent=tr(cMode+'Say');cmpDraw()}
+  refreshLabels();if(galOn)galCard();if(uniOn&&uIdx>=0){const id=USTOP[uIdx].id;fillCard('u',id);$('uniT').textContent=lang==='ja'&&kanjiOnly&&GT[id].ja.kj?GT[id].ja.kj:GT[id][lang].n}if(typeof sclOn!=='undefined'&&sclOn)sclButtons();if(typeof cmpOn!=='undefined'&&cmpOn){$('cmpCap').textContent=tr(cMode+'Say');cmpDraw()}
   document.querySelectorAll('.moonb').forEach(e=>{e.querySelector('.ml').textContent=mName(e.dataset.m);e.setAttribute('aria-label',mName(e.dataset.m))});
   const tap=$('tap');if(tap)tap.setAttribute('aria-label',L(i).n);
   drawCard(busy?undefined:null);drawMap();
@@ -1106,7 +1136,8 @@ $('home').onclick=()=>{$('endOv').hidden=true;fly(EARTH)};
 $('again').onclick=()=>{$('endOv').hidden=true;visited.clear();drawMap();fly(0)};
 addEventListener('keydown',e=>{
   if(!$('lb').hidden){if(e.key==='Escape')closeLB();return}
-  if(galOn){if(e.key==='Escape'){if(galMode==='bh')galZoom('out');else closeGal()}return}
+  if(uniOn){if(e.key==='Escape')closeUni();else if(e.key==='ArrowRight')uGo(uIdx+1);else if(e.key==='ArrowLeft')uGo(uIdx-1);return}
+  if(galOn){if(e.key==='Escape'){if(galMode!=='gal')galZoom('out');else closeGal()}return}
   if(sysOn){if(e.key==='Escape')closeSys(i);return}
   if(e.key==='ArrowRight')go();
   else if(e.key==='ArrowLeft'&&started)fly(i-1);
@@ -1608,7 +1639,7 @@ const GSTARS=[];
   for(let n=0;n<1600;n++){const x=G()*.34,y=G()*.13,X=x*bc-y*bs,Y=x*bs+y*bc;GSTARS.push({r:Math.hypot(X,Y),a:Math.atan2(Y,X),z:.6+R()*1.2,c:R()<.5?'#ffd9a0':'#ffefc8'})}
   for(let n=0;n<350;n++)GSTARS.push({r:.002+Math.abs(G())*.02,a:R()*6.283,z:.6+R()*1.2,c:'#fff2d0',core:1});
 }
-const SUN_R=.55,SUN_A=Math.log(5.5)*2.3+Math.PI/4,GS0=60,GSB=90,BHK=.0035;
+const SUN_R=.55,SUN_A=Math.log(5.5)*2.3+Math.PI/4,GS0=60,GSB=90,GSA=14,BHK=.0035;
 const gom=st=>st.core?1.1:.05/(st.r+.15);
 let sysSX=0,sysSY=0,galOn=false,galMode='gal',galT=0,galLast=0,galAnim=null,gs=1,GW=0,GH=0,GCX=0,GCY=0,GR=0,sysVis=1;
 function galLayout(){
@@ -1660,7 +1691,7 @@ function galFrame(now){
     if(an.kind==='exit'){fade=Math.min(1,(1-p)/.25);sysVis=Math.max(0,(p-.75)/.25)}
     if(p>=1){galAnim=null;an.done();if(!galOn)return}
   }
-  const fs=an&&(an.kind==='enter'||an.kind==='exit'),w=fs?Math.max(0,1-1/gs):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
+  const fs=an&&(an.kind==='enter'||an.kind==='exit'),acv=an?an.kind==='acin'||an.kind==='acout':galMode==='ac',w=fs?Math.max(0,1-1/gs):acv?Math.min(1,Math.max(0,(gs-1)/(GSA-1))):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
   gal.style.opacity=fade;
   const S=GR*gs,X=x=>GCX+(x-fx)*S,Y=y=>GCY+(y-fy)*S,cx=X(0),cy=Y(0);
   gx.clearRect(0,0,GW,GH);gx.fillStyle='rgba(8,4,24,.6)';gx.fillRect(0,0,GW,GH);
@@ -1687,19 +1718,41 @@ function galFrame(now){
     pillText(gLabel('sunHere'),ux,uy+18,'#ffd23f','#2a1650');gx.globalAlpha=1;
   }
   if(gs<2&&galMode==='gal'&&!an){gx.globalAlpha=.9;pillText(gLabel('bhHere'),cx,cy+GR*.2,'#fff8ec','#1d1033');gx.globalAlpha=1}
+  if(acv){
+    // not to scale: at this zoom the two stars would sit on the same pixel
+    const a=Math.min(1,Math.max(0,(gs-4)/(GSA-4))),ux=X(sp.x),uy=Y(sp.y),dx=Math.min(150,GW*.28),dy=-Math.min(90,GH*.12),sx=ux+dx,sy=uy+dy,tw=1+.15*Math.sin(now/250);
+    if(a>0){
+      gx.globalAlpha=a;gx.setLineDash([5,6]);gx.strokeStyle='rgba(255,230,160,.7)';gx.lineWidth=2;gx.beginPath();gx.moveTo(ux,uy);gx.lineTo(sx,sy);gx.stroke();gx.setLineDash([]);
+      for(const [ox,oy,r,c] of [[-5,0,7,'#fff1b8'],[7,2,5.5,'#ffc56b'],[-20,24,3.5,'#ff6a4a']]){
+        const g=gx.createRadialGradient(sx+ox,sy+oy,0,sx+ox,sy+oy,r*3.2*tw);g.addColorStop(0,c);g.addColorStop(.35,c);g.addColorStop(1,'rgba(255,200,120,0)');
+        gx.fillStyle=g;gx.beginPath();gx.arc(sx+ox,sy+oy,r*3.2*tw,0,6.283);gx.fill();
+      }
+      pillText(gLabel('acName'),sx,sy-52,'#ffd23f','#2a1650');
+      gx.font='600 14px Fredoka,"M PLUS Rounded 1c",sans-serif';gx.fillStyle='#ffe9b0';gx.textAlign='center';gx.fillText(tr('acDist'),(ux+sx)/2+(dx>0?18:-18),(uy+sy)/2+16);
+      gx.globalAlpha=1;
+    }
+  }
   requestAnimationFrame(galFrame);
+}
+function fillCard(px,mode){
+  const d=GT[mode][lang];
+  $(px+'kind').textContent=d.kind;$(px+'name').textContent=d.n;$(px+'kj').textContent=lang==='ja'?d.kj:'';
+  $(px+'facts').innerHTML=d.f.map(t=>`<li>${t}</li>`).join('');
+  $(px+'media').innerHTML=(GMEDIA[mode]||[]).map((m,n)=>`<button class="tile" data-m="${n}"><span class="pic">${mediaHTML(m)}</span>${tr(m.t)}</button>`).join('');
+  $(px+'media').onclick=e=>{const t=e.target.closest('.tile');if(t){A();const m=GMEDIA[mode][+t.dataset.m];showLB(m,capOf(0,m))}};
 }
 function galCard(){
   const d=GT[galMode][lang];
-  $('gkind').textContent=d.kind;$('gname').textContent=d.n;$('gkj').textContent=lang==='ja'?d.kj:'';
-  $('gfacts').innerHTML=d.f.map(t=>`<li>${t}</li>`).join('');
-  $('gcard').style.setProperty('--k',galMode==='bh'?'#ff9a4a':'#c9c4ff');
+  fillCard('g',galMode);
+  $('gcard').style.setProperty('--k',galMode==='bh'?'#ff9a4a':galMode==='ac'?'#ffd23f':'#c9c4ff');
   $('galT').textContent=lang==='ja'&&kanjiOnly&&d.kj?d.kj:d.n;
-  $('galIn').hidden=$('galUni').hidden=galMode!=='gal';$('galOut').hidden=galMode!=='bh';
+  $('galIn').hidden=$('galUni').hidden=$('galStar').hidden=galMode!=='gal';$('galOut').hidden=galMode==='gal';
 }
 /* ---------- out to the whole observable universe (distances in Milky Way radii) ---------- */
 const uni=$('uni'),uc=$('unic'),ux=uc.getContext('2d');
-let uniOn=false,uAnim=null,uZ=1,uSnap=null,uW=0,uH=0,uPts=null,uStage='';
+let uniOn=false,uAnim=null,uZ=1,uSnap=null,uW=0,uH=0,uPts=null,uIdx=-1,uF=[0,0];
+// each stop: where the camera looks (in Milky Way radii) and how much it shows (radius that fills the view)
+const USTOP=[{id:'lg',f:[25,-10],R:80},{id:'and',f:[50,-18],R:2.6},{id:'lan',f:[-900,600],R:5600},{id:'obs',f:[0,0],R:930000*1.08}];
 const U_END=930000;
 function rng(seed){let x=seed>>>0;return()=>{x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;return x/4294967296}}
 function web(R,nodes,pts,seed,cx,cy){
@@ -1715,23 +1768,28 @@ function web(R,nodes,pts,seed,cx,cy){
 }
 function uniLayout(){
   const d=Math.min(devicePixelRatio||1,2);uW=innerWidth;uH=innerHeight;uc.width=uW*d;uc.height=uH*d;ux.setTransform(d,0,0,d,0,0);
-  if(!uPts)uPts={lg:web(100,14,220,7,0,0),lan:web(5200,40,1400,11,-900,600),obs:web(U_END,170,5200,23,0,0)};
+  if(!uPts){const R=rng(5),G=()=>(R()+R()+R()-1.5)/1.5,andr=[];
+    for(let n=0;n<2600;n++){const arm=n%2,r=.08+.92*Math.pow(R(),.9);andr.push([Math.max(.01,r+G()*.06),arm*Math.PI+Math.log(r/.08)*2+G()*.35,R()<.5?'#dfe4ff':'#ffffff'])}
+    for(let n=0;n<900;n++)andr.push([Math.abs(G())*.18,R()*6.283,'#ffe2b0']);
+    uPts={andr};}
+  if(!uPts.lg)Object.assign(uPts,{lg:web(100,14,220,7,0,0),lan:web(5200,40,1400,11,-900,600),obs:web(U_END,170,5200,23,0,0)});
 }
 const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 function uLabel(t,x,y,c,sz){ux.font=`600 ${sz||15}px Fredoka,"M PLUS Rounded 1c",sans-serif`;ux.textAlign='center';ux.textBaseline='middle';ux.fillStyle=c||'#fff';ux.fillText(t,x,y)}
 function uniFrame(now){
   if(!uniOn)return;
-  if(uAnim){const p=Math.min(1,(now-uAnim.t0)/uAnim.dur),e=ease(p);uZ=Math.exp(Math.log(uAnim.a)+(Math.log(uAnim.b)-Math.log(uAnim.a))*e);if(p>=1){const cb=uAnim.done;uAnim=null;if(cb)cb()}}
-  const top=$('unibar').offsetHeight,cx0=GCX,cy0=GCY,cx1=uW/2,cy1=top+(uH-top-90)/2;
-  const w=Math.min(1,Math.log(uZ)/Math.log(40)),cx=cx0+(cx1-cx0)*w,cy=cy0+(cy1-cy0)*w;
+  if(uAnim){const an=uAnim,p=Math.min(1,(now-an.t0)/an.dur),e=ease(p);uZ=Math.exp(Math.log(an.a)+(Math.log(an.b)-Math.log(an.a))*e);
+    const wt=an.a===an.b?e:(uZ-an.a)/(an.b-an.a);uF=[an.fa[0]+(an.fb[0]-an.fa[0])*wt,an.fa[1]+(an.fb[1]-an.fa[1])*wt];
+    if(p>=1){uAnim=null;if(an.done)an.done()}}
+  const cx0=GCX,cy0=GCY,cx=GCX,cy=GCY;
   const k=GR/uZ; // pixels per Milky Way radius
   ux.clearRect(0,0,uW,uH);
-  const P=(x,y)=>[cx+x*k,cy+y*k];
+  const P=(x,y)=>[cx+(x-uF[0])*k,cy+(y-uF[1])*k],[mx,my]=P(0,0);
   // the Milky Way itself (a snapshot of the galaxy view), shrinking
-  if(uSnap&&GR*1/uZ>1.5){const s=1/uZ;ux.save();ux.globalAlpha=Math.min(1,GR*s/6);ux.translate(cx,cy);ux.scale(s,s);ux.drawImage(uSnap,-cx0,-cy0,uW,uH);ux.restore()}
-  else{ux.fillStyle='#ffe9b0';ux.beginPath();ux.arc(cx,cy,1.4,0,6.283);ux.fill()}
+  if(uSnap&&GR*1/uZ>1.5){const s=1/uZ;ux.save();ux.globalAlpha=Math.min(1,GR*s/6);ux.translate(mx,my);ux.scale(s,s);ux.drawImage(uSnap,-cx0,-cy0,uW,uH);ux.restore()}
+  else{ux.fillStyle='#ffe9b0';ux.beginPath();ux.arc(mx,my,1.4,0,6.283);ux.fill()}
   // the Local Group: Andromeda, Triangulum, the Magellanic Clouds and small galaxies
-  const lgA=sm(1.5,6,uZ)*(1-sm(3000,20000,uZ));
+  const lgA=1-sm(3000,20000,uZ);
   if(lgA>0){
     ux.globalAlpha=lgA;
     for(const [gxw,gyw,sz,ang,ar] of [[50,-18,1.5,.6,.32],[48,-30,.4,-.3,.6],[3.2,2,.18,0,.7],[3.8,2.7,.1,0,.7]]){
@@ -1739,15 +1797,16 @@ function uniFrame(now){
       const g=ux.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,240,210,.95)');g.addColorStop(.35,'rgba(200,190,255,.5)');g.addColorStop(1,'rgba(120,110,220,0)');
       ux.save();ux.translate(x,y);ux.rotate(ang);ux.scale(1,ar);ux.translate(-x,-y);ux.fillStyle=g;ux.beginPath();ux.arc(x,y,r,0,6.283);ux.fill();ux.restore();
     }
+    {const [x,y]=P(50,-18),r=1.5*k;if(r>30){ux.save();ux.translate(x,y);ux.rotate(.6);ux.scale(1,.32);for(const q of uPts.andr){const rr=q[0]*r,a=q[1];ux.fillStyle=q[2];ux.globalAlpha=lgA*.8;ux.fillRect(Math.cos(a)*rr,Math.sin(a)*rr,1.6,1.6/.32)}ux.restore();ux.globalAlpha=lgA}}
     ux.fillStyle='rgba(220,215,255,.8)';for(const q of uPts.lg){const [x,y]=P(q[0],q[1]);ux.fillRect(x,y,1.3,1.3)}
-    const [ax,ay]=P(50,-18);if(k*50>70)uLabel(tr('uAnd'),ax,ay-Math.max(14,1.5*k*.4)-10,'#c9c4ff');
-    const lr=100*k;if(lr>50&&lr<2.2*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(25,-10),lr*.7,0,6.283);ux.stroke();ux.setLineDash([]);if(lr<900)uLabel(tr('uLG'),P(25,-10)[0],P(25,-10)[1]-lr*.7-14,'#ffd23f')}
+    const [ax,ay]=P(50,-18);if(k*50>70)uLabel(gLabel('uAnd'),ax,ay-Math.max(14,1.5*k*.4)-10,'#c9c4ff');
+    const lr=100*k;if(lr>50&&lr<2.2*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(25,-10),lr*.7,0,6.283);ux.stroke();ux.setLineDash([]);if(lr<900)uLabel(gLabel('uLG'),P(25,-10)[0],P(25,-10)[1]-lr*.7-14,'#ffd23f')}
     ux.globalAlpha=1;
   }
   // our supercluster, Laniakea
   const lanA=sm(400,3000,uZ)*(1-sm(1.5e5,6e5,uZ));
   if(lanA>0){ux.globalAlpha=lanA;ux.fillStyle='rgba(200,210,255,.85)';for(const q of uPts.lan){const [x,y]=P(q[0],q[1]);if(x>-5&&x<uW+5&&y>-5&&y<uH+5)ux.fillRect(x,y,1.2+q[2],1.2+q[2])}
-    const lr=5200*k;if(lr<1.4*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(-900,600),lr,0,6.283);ux.stroke();ux.setLineDash([]);uLabel(tr('uLan'),P(-900,600)[0],P(-900,600)[1]-lr-14,'#ffd23f')}
+    const lr=5200*k;if(lr<1.4*Math.max(uW,uH)){ux.setLineDash([6,6]);ux.strokeStyle='rgba(255,210,63,.45)';ux.beginPath();ux.arc(...P(-900,600),lr,0,6.283);ux.stroke();ux.setLineDash([]);uLabel(gLabel('uLan'),P(-900,600)[0],P(-900,600)[1]-lr-14,'#ffd23f')}
     ux.globalAlpha=1}
   // the cosmic web of the whole observable universe, with the Big Bang's glow at the edge
   const obsA=sm(3e4,2.5e5,uZ);
@@ -1756,36 +1815,45 @@ function uniFrame(now){
     for(const q of uPts.obs){const [x,y]=P(q[0],q[1]);if(x<-5||x>uW+5||y<-5||y>uH+5)continue;ux.fillStyle=q[2]<.15?'rgba(255,200,160,.9)':q[2]<.5?'rgba(170,190,255,.8)':'rgba(230,225,255,.75)';const s2=.9+q[2]*1.2;ux.fillRect(x,y,s2,s2)}
     const R=U_END*k,[ex,ey]=P(0,0),g=ux.createRadialGradient(ex,ey,R*.9,ex,ey,R*1.06);
     g.addColorStop(0,'rgba(255,120,60,0)');g.addColorStop(.55,'rgba(255,140,70,.35)');g.addColorStop(1,'rgba(255,120,60,0)');ux.fillStyle=g;ux.beginPath();ux.arc(ex,ey,R*1.06,0,6.283);ux.fill();
-    if(R<Math.min(uW,uH))uLabel(tr('uEdge'),ex,ey-R-16,'#ffb07a',14);
+    if(R<Math.min(uW,uH))uLabel(gLabel('uEdge'),ex,ey-R-16,'#ffb07a',14);
     ux.globalAlpha=1;
   }
   // "we are here" marker once the Milky Way is a speck
   const hereA=sm(8,30,uZ);
-  if(hereA>0){ux.globalAlpha=hereA;ux.strokeStyle='#ffd23f';ux.lineWidth=2;ux.beginPath();ux.arc(cx,cy,9+Math.sin(now/300)*1.5,0,6.283);ux.stroke();uLabel(tr('uHere'),cx,cy+24,'#ffd23f',14);ux.globalAlpha=1}
-  else if(uZ<4)uLabel(tr('uMW'),cx,cy+GR/uZ+18,'#fff',16);
-  // caption follows the zoom
-  const st=uZ<6?'mw':uZ<1500?'lg':uZ<2e5?'lan':'obs';
-  if(st!==uStage){uStage=st;$('uniCap').textContent=tr('uCap')[st];$('uniT').textContent=tr({mw:'uMW',lg:'uLG',lan:'uLan',obs:'uObs'}[st])}
+  if(hereA>0){ux.globalAlpha=hereA;ux.strokeStyle='#ffd23f';ux.lineWidth=2;ux.beginPath();ux.arc(mx,my,9+Math.sin(now/300)*1.5,0,6.283);ux.stroke();uLabel(gLabel('uHere'),mx,my+24,'#ffd23f',14);ux.globalAlpha=1}
+  else if(uZ<4)uLabel(tr('uMW'),mx,my+GR/uZ+18,'#fff',16);
   requestAnimationFrame(uniFrame);
 }
-function uniZoom(){
-  hush();whoosh();uStage='';
-  const top=$('unibar').offsetHeight,fit=Math.min(uW,uH-top-90)*.45;
-  const zEnd=GR*U_END/fit;
-  uAnim={a:1,b:zEnd,t0:performance.now(),dur:reduce?10:11000,done:()=>{chime();talk([tr('uSay2')])}};
-  setTimeout(()=>{if(uniOn&&uAnim)talk([tr('uSay1')])},900);
+function uSpeak(){const d=GT[USTOP[uIdx].id][lang];talk([d.hi,...d.f],k=>hl(k-1))}
+function uBtns(){$('uniOut').hidden=uIdx>=USTOP.length-1;$('uniIn').hidden=false}
+function uGo(n){
+  if(!uniOn||uAnim||n<-1||n>=USTOP.length)return;
+  if(n<0){closeUni();return}
+  const st=USTOP[n],from=uIdx;hush();whoosh();$('ucard').classList.add('hid');
+  uIdx=n;fillCard('u',st.id);$('uniT').textContent=lang==='ja'&&kanjiOnly&&GT[st.id].ja.kj?GT[st.id].ja.kj:GT[st.id][lang].n;
+  $('ucard').style.setProperty('--k',st.id==='obs'?'#ffb07a':st.id==='and'?'#c9c4ff':'#ffd23f');uBtns();
+  const dec=Math.abs(Math.log10(st.R/uZ));
+  uAnim={a:uZ,b:st.R,fa:[...uF],fb:st.f,t0:performance.now(),dur:reduce?10:2200+1100*dec,done:()=>{chime();$('ucard').classList.remove('hid');uSpeak()}};
+  if(from<0)setTimeout(()=>{if(uniOn&&uAnim)talk([tr('uSay1')])},900);
 }
 function openUni(){
   if(!galOn||galAnim||uniOn||galMode!=='gal')return;
   A();uSnap=document.createElement('canvas');uSnap.width=gc.width;uSnap.height=gc.height;uSnap.getContext('2d').drawImage(gc,0,0);
-  uniOn=true;uni.style.opacity=0;uni.hidden=false;uniLayout();uZ=1;
-  requestAnimationFrame(()=>uni.style.opacity=1);requestAnimationFrame(uniFrame);uniZoom();
+  uniOn=true;uni.style.opacity=0;uni.hidden=false;uniLayout();uZ=1;uF=[0,0];uIdx=-1;$('ucard').classList.add('hid');
+  requestAnimationFrame(()=>uni.style.opacity=1);requestAnimationFrame(uniFrame);uGo(0);
 }
 function closeUni(){
-  if(!uniOn)return;hush();whoosh();
-  uAnim={a:uZ,b:1,t0:performance.now(),dur:reduce?10:3500,done:()=>{uni.style.opacity=0;setTimeout(()=>{uniOn=false;uni.hidden=true;galSpeak()},reduce?0:500)}};
+  if(!uniOn||uAnim)return;hush();whoosh();$('ucard').classList.add('hid');
+  $('uniT').textContent=gLabel('uMW');
+  uAnim={a:uZ,b:1,fa:[...uF],fb:[0,0],t0:performance.now(),dur:reduce?10:2500+600*Math.log10(uZ),done:()=>{uni.style.opacity=0;setTimeout(()=>{uniOn=false;uni.hidden=true;uIdx=-1;galSpeak()},reduce?0:500)}};
 }
-$('galUni').onclick=openUni;$('uniBack').onclick=closeUni;$('uniAgain').onclick=()=>{if(!uAnim){uZ=1;uniZoom()}};
+$('galUni').onclick=openUni;$('uniBack').onclick=closeUni;$('uniOut').onclick=()=>uGo(uIdx+1);$('uniIn').onclick=()=>uGo(uIdx-1);
+$('uhear').onclick=()=>{A();if(!uAnim&&uIdx>=0)uSpeak()};
+uc.onclick=e=>{
+  if(uAnim||uIdx!==0)return;
+  const r=uc.getBoundingClientRect(),k=GR/uZ,ax=GCX+(50-uF[0])*k,ay=GCY+(-18-uF[1])*k;
+  if(Math.hypot(e.clientX-r.left-ax,e.clientY-r.top-ay)<44)uGo(1);
+};
 addEventListener('resize',()=>{if(uniOn)uniLayout()});
 function galSpeak(){const d=GT[galMode][lang];talk([d.hi,...d.f],k=>hl(k-1))}
 function openGal(){
@@ -1795,11 +1863,12 @@ function openGal(){
   galAnim={kind:'enter',s1:GS0,s2:1,dur:reduce?10:3400,t0:performance.now(),done:()=>{sys.hidden=true;$('gcard').classList.remove('hid');galSpeak()}};
   requestAnimationFrame(galFrame);
 }
-function galZoom(dir,after){
+function galZoom(dir,after,to){
   if(!galOn||galAnim)return;
+  const tgt=dir==='in'?(to||'bh'):galMode,ac=tgt==='ac',S=ac?GSA:GSB;
   hush();whoosh();$('gcard').classList.add('hid');
-  galAnim={kind:dir,s1:dir==='in'?1:GSB,s2:dir==='in'?GSB:1,dur:reduce?10:3000,t0:performance.now(),done:()=>{
-    galMode=dir==='in'?'bh':'gal';galCard();
+  galAnim={kind:(ac?'ac':'')+dir,s1:dir==='in'?1:S,s2:dir==='in'?S:1,dur:reduce?10:ac?2600:3000,t0:performance.now(),done:()=>{
+    galMode=dir==='in'?tgt:'gal';galCard();
     if(after)after();else{$('gcard').classList.remove('hid');galSpeak()}
   }};
 }
@@ -1809,11 +1878,12 @@ function closeGal(){
     hush();whoosh();sys.hidden=false;sysLayout();$('gcard').classList.add('hid');
     galAnim={kind:'exit',s1:1,s2:GS0,dur:reduce?10:2800,t0:performance.now(),done:()=>{galOn=false;gal.hidden=true;sysVis=1;talk([tr('sysTalk')])}};
   };
-  if(galMode==='bh')galZoom('out',back);else back();
+  if(galMode!=='gal')galZoom('out',back);else back();
 }
 $('sysOut').onclick=openGal;
 $('galIn').onclick=()=>galZoom('in');
 $('galOut').onclick=()=>galZoom('out');
+$('galStar').onclick=()=>galZoom('in',null,'ac');
 $('galBack').onclick=closeGal;
 $('ghear').onclick=()=>{A();if(!galAnim)galSpeak()};
 gc.onclick=e=>{
@@ -1826,7 +1896,7 @@ window.__jaLines=()=>{
   const o=lang,out=new Set();lang='ja';
   B.forEach((b,j)=>{stopParts(j).forEach(t=>out.add(t));out.add(tr('secret')+' '+L(j).x);MEDIA[j].forEach(m=>out.add(capOf(j,m)))});
   tr('cd').forEach(t=>out.add(t));['blastW','endTalk','sysTalk','hello'].forEach(k=>out.add(tr(k)));
-  ['gal','bh'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t))});
+  ['gal','bh','ac','lg','and','lan','obs'].forEach(m=>{out.add(GT[m].ja.hi);GT[m].ja.f.forEach(t=>out.add(t));(GMEDIA[m]||[]).forEach(x=>out.add(capOf(0,x)))});
   GT.comet.ja.f.forEach(t=>out.add(t));
   out.add(tr('tapMoon'));
   ['sizeSay','bigSay','orderSay','distSay','bothSay','tempSay','daySay','yearSay','gravSay','uSay1','uSay2'].forEach(k=>out.add(tr(k)));HOPS.forEach(j=>out.add(tr('hereIs')(L(j).n)));

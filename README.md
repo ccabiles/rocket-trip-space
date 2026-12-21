@@ -23,8 +23,9 @@ flies over to it.
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
 - **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
   middle of the galaxy to see its giant black hole, Sagittarius A*
-- **Zoom out to the universe** from the Milky Way: the Local Group, the Laniakea supercluster, then the whole
-  observable universe, with "We are here" marked all the way
+- **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Andromeda galaxy, the Laniakea
+  supercluster and the whole observable universe, each with facts and real photos or maps ("Zoom in" goes back)
+- **Closest star** in the Milky Way view zooms in by our Sun to Alpha Centauri, with real photos
 - **Compare** button in the solar system view: hottest and coldest, length of day and year, and gravity shown by an
   astronaut jumping on each planet
 - In **Real sizes**, checkboxes hide planets, dwarf planets or moons
@@ -44,6 +45,8 @@ Read-aloud uses the browser's built-in speech voice, so it sounds different on e
 Photos and maps come from Wikimedia Commons. Most are NASA images in the public domain; the rest are used under the licence shown.
 
 - `orig-haumea`: Stephanie Hoover · CC0 · [File:Haumea Rotation.gif](https://commons.wikimedia.org/wiki/File:Haumea_Rotation.gif)
+- `photo-alphacen`: Skatebiker · CC BY-SA 3.0 · [File:Alpha, Beta and Proxima Centauri (1).jpg](https://commons.wikimedia.org/wiki/File:Alpha,_Beta_and_Proxima_Centauri_(1).jpg)
+- `photo-andromeda`: Adam Evans · CC BY 2.0 · [File:Andromeda Galaxy (with h-alpha).jpg](https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg)
 - `photo-belt`: NASA/JPL-Caltech/UCAL/MPS/DLR/IDA · Public domain · [File:Vesta full mosaic.jpg](https://commons.wikimedia.org/wiki/File:Vesta_full_mosaic.jpg)
 - `photo-callisto`: NASA/JPL/DLR(German Aerospace Center) · Public domain · [File:Callisto.jpg](https://commons.wikimedia.org/wiki/File:Callisto.jpg)
 - `photo-ceres`: Justin Cowart · Public domain · [File:Ceres - RC3 - Haulani Crater (22381131691) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Ceres_-_RC3_-_Haulani_Crater_(22381131691)_(cropped).jpg)
@@ -56,18 +59,23 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 - `photo-europa`: NASA/JPL/DLR · Public domain · [File:Europa-moon-with-margins.jpg](https://commons.wikimedia.org/wiki/File:Europa-moon-with-margins.jpg)
 - `photo-ganymede`: NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill · CC BY 2.0 · [File:Ganymede - Perijove 34 Composite.png](https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png)
 - `photo-halebopp`: E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Austria (https://sternwarte.at) · CC BY-SA 3.0 · [File:Comet Hale-Bopp 1995O1.jpg](https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_1995O1.jpg)
+- `photo-hudf`: NASA and the European Space Agency. Edited by Noodle snacks · Public domain · [File:Hubble ultra deep field high rez edit1.jpg](https://commons.wikimedia.org/wiki/File:Hubble_ultra_deep_field_high_rez_edit1.jpg)
 - `photo-io`: NASA / JPL / University of Arizona · Public domain · [File:Io highest resolution true color.jpg](https://commons.wikimedia.org/wiki/File:Io_highest_resolution_true_color.jpg)
 - `photo-jupiter`: NASA, ESA, and A. Simon (Goddard Space Flight Center) · Public domain · [File:Jupiter and its shrunken Great Red Spot.jpg](https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg)
+- `photo-localgroup`: Andrew Z. Colvin · CC BY-SA 3.0 · [File:5 Local Galactic Group (ELitU).png](https://commons.wikimedia.org/wiki/File:5_Local_Galactic_Group_(ELitU).png)
 - `photo-makemake`: NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute) · CC BY 4.0 · [File:Makemake and Its Moon (Artist's Concept).jpg](https://commons.wikimedia.org/wiki/File:Makemake_and_Its_Moon_(Artist%27s_Concept).jpg)
 - `photo-mars`: ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO · CC BY-SA 3.0 igo · [File:OSIRIS Mars true color.jpg](https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg)
 - `photo-mercury`: NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington · Public domain · [File:Mercury in true color.jpg](https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg)
+- `photo-milkyway`: ESO/S. Brunier · CC BY 4.0 · [File:ESO - Milky Way.jpg](https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg)
 - `photo-miranda`: NASA/JPL-Caltech · Public domain · [File:PIA18185 Miranda's Icy Face.jpg](https://commons.wikimedia.org/wiki/File:PIA18185_Miranda%27s_Icy_Face.jpg)
 - `photo-moon`: Gregory H. Revera · CC BY-SA 3.0 · [File:FullMoon2010.jpg](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg)
 - `photo-neptune`: NASA / JPL / Voyager-ISS / Aster Cowart · Public domain · [File:Neptune - Voyager 2 (29347980845) flatten crop.jpg](https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg)
 - `photo-oberon`: NASA · Public domain · [File:Voyager 2 picture of Oberon.jpg](https://commons.wikimedia.org/wiki/File:Voyager_2_picture_of_Oberon.jpg)
 - `photo-phobos`: NASA / JPL-Caltech / University of Arizona · Public domain · [File:Phobos colour 2008.jpg](https://commons.wikimedia.org/wiki/File:Phobos_colour_2008.jpg)
 - `photo-pluto`: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex Parker · Public domain · [File:Pluto in True Color - High-Res.jpg](https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg)
+- `photo-proxima`: ESA/Hubble & NASA · CC BY 4.0 · [File:New shot of Proxima Centauri, our nearest neighbour.jpg](https://commons.wikimedia.org/wiki/File:New_shot_of_Proxima_Centauri,_our_nearest_neighbour.jpg)
 - `photo-saturn`: NASA / JPL / Space Science Institute · Public domain · [File:Saturn during Equinox.jpg](https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg)
+- `photo-sgra`: EHT Collaboration · CC BY 4.0 · [File:EHT Sagittarius A black hole.tif](https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif)
 - `photo-sun`: NASA/SDO (AIA) · Public domain · [File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg](https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg)
 - `photo-titan`: NASA/JPL-Caltech/Space Science Institute · Public domain · [File:Titan in true color.jpg](https://commons.wikimedia.org/wiki/File:Titan_in_true_color.jpg)
 - `photo-titania`: Titania_(moon)_color.jpg: NASA/JPL · Public domain · [File:Titania (moon) color, cropped.jpg](https://commons.wikimedia.org/wiki/File:Titania_(moon)_color,_cropped.jpg)
