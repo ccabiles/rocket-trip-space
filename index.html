@@ -66,6 +66,7 @@ main{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:0 16px}
 .bubble b{color:#c2368a;display:block;font-size:15px}
 
 /* card */
+.card{transition:opacity .23s;}.card.fade{opacity:0}
 .card{background:var(--card);border-radius:28px;padding:16px 22px 18px;overflow:auto;max-height:100%;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 @media(max-width:879px),(max-aspect-ratio:5/4){.card{max-height:47dvh}}
 .kind{display:inline-block;background:var(--k);color:#1d1033;font-weight:600;border-radius:999px;padding:3px 14px;font-size:16px}
@@ -809,7 +810,16 @@ function zoomFly(to,inward){
     setTimeout(speakStop,450);
   },2050);
 }
+let cardKey=null,cardT=0;
 function drawCard(flyingTo){
+  const key=`${flyingTo??i}|${flyingTo!=null?'f':''}|${moonSel||''}`;
+  if(cardKey!==null&&key!==cardKey&&!reduce){
+    cardKey=key;const c=$('card');c.classList.add('fade');clearTimeout(cardT);
+    cardT=setTimeout(()=>{drawCardNow(flyingTo);c.classList.remove('fade')},230);return;
+  }
+  cardKey=key;clearTimeout(cardT);$('card').classList.remove('fade');drawCardNow(flyingTo);
+}
+function drawCardNow(flyingTo){
   const j=flyingTo??i,b=B[j],l=L(j);
   $('toPlanet').hidden=!(flyingTo==null&&moonSel);
   if(flyingTo==null&&moonSel){
@@ -1345,7 +1355,8 @@ $('map').onclick=e=>{const d=e.target.closest('.dot');if(d&&started){const j=+d.
   let mx=null;
   function upd(){
     const dots=[...map.querySelectorAll('.dot')];
-    if(mx==null||map.scrollWidth>map.clientWidth+1){map.classList.remove('dock');dots.forEach(d=>d.style.transform='');tip.hidden=true;return}
+    const last=dots[dots.length-1],over=!!last&&last.offsetLeft+last.offsetWidth>map.clientWidth+1;   // layout size, not the magnified size
+    if(mx==null||over){map.classList.remove('dock');dots.forEach(d=>d.style.transform='');tip.hidden=true;return}
     map.classList.add('dock');
     const mr=map.getBoundingClientRect(),R=120,MAX=.95;
     const base=dots.map(d=>({l:mr.left+d.offsetLeft-map.scrollLeft,w:d.offsetWidth}));
