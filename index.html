@@ -209,6 +209,8 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #unic{position:absolute;inset:0;width:100%;height:100%}
 #scl{position:fixed;inset:0;z-index:16;overflow:hidden;background:#0c0624;transition:opacity .6s}
 #scl[hidden]{display:none}
+#scl>:not(canvas){transition:opacity .4s}
+#scl.moving>:not(canvas){opacity:0;pointer-events:none}
 #sclc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .filt{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
 .filt label{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
@@ -775,8 +777,8 @@ function ringAt(r){
   if(r>2.21&&r<2.225)return[90,80,70,.12];
   return[200,186,150,.6+w];
 }
-function globePrep(cv,f){
-  const n=Math.max(16,Math.min(360,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1))));
+function globePrep(cv,f,nn){
+  const n=nn||Math.max(16,Math.min(360,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1))));
   if(cv.width===n&&cv._f===f)return cv._g;
   cv.width=cv.height=n;cv._f=f;
   const G=GLOBE[f]||[0,1],tl=G[0]*Math.PI/180,ct=Math.cos(tl),st=Math.sin(tl),sun=f==='tex-sun.jpg',ring=!!G[2]&&!cv.dataset.noring;
@@ -808,9 +810,13 @@ function globePrep(cv,f){
   return cv._g={n,idx:Int32Array.from(idx),u:Float32Array.from(u),v:Int32Array.from(v),sh:Float32Array.from(sh),rg:rgb,img:cv.getContext('2d').createImageData(n,n)};
 }
 function globeFrame(now){
-  document.querySelectorAll('canvas.globe3d').forEach(cv=>{
-    const f=cv.dataset.tex,t=texData(f);if(!t||!cv.clientWidth)return;
-    const g=globePrep(cv,f),d=g.img.data,td=t.d,spd=cv.dataset.spd!=null?+cv.dataset.spd:(GLOBE[f]||[0,1])[1],rg=g.rg;
+  document.querySelectorAll('canvas.globe3d').forEach(cv=>{if(cv.clientWidth)paintGlobe(cv,cv.dataset.tex,now)});
+  requestAnimationFrame(globeFrame);
+}
+function paintGlobe(cv,f,now,n){
+  {
+    const t=texData(f);if(!t)return false;
+    const g=globePrep(cv,f,n),d=g.img.data,td=t.d,spd=cv.dataset.spd!=null?+cv.dataset.spd:(GLOBE[f]||[0,1])[1],rg=g.rg;
     const off=reduce?0:(now/1000)*spd*1024/22;
     for(let k=0;k<g.idx.length;k++){
       const o=g.idx[k],s=g.sh[k],a=rg[k*4+3];
@@ -820,8 +826,8 @@ function globeFrame(now){
       d[o]=r;d[o+1]=gg;d[o+2]=b;d[o+3]=al;
     }
     cv.getContext('2d').putImageData(g.img,0,0);
-  });
-  requestAnimationFrame(globeFrame);
+  }
+  return true;
 }
 requestAnimationFrame(globeFrame);
 function capOf(j,m){
@@ -1528,6 +1534,13 @@ function sGo(fn){
   const from={};for(const o of OBJ)from[o.id]=sCur[o.id]?{...sCur[o.id]}:null;
   fn();sAnim={from,t0:performance.now(),dur:reduce?10:1500};
 }
+const SGL={};
+function globeOf(o,r){
+  const f=o.moon?'tex-moon.jpg':'tex-'+TEXJ[o.j]+'.jpg',n=Math.max(16,Math.min(240,Math.ceil(r*2*sDPR/16)*16));
+  const cv=SGL[o.id]||(SGL[o.id]=document.createElement('canvas'));cv.dataset.noring='1';
+  if(cv._t!==sLast||cv.width!==n){if(!paintGlobe(cv,f,performance.now(),n))return null;cv._t=sLast}
+  return cv;
+}
 function drawObj(o,x,y,r,al){
   if(al<=.01)return;sx.globalAlpha=al;
   if(o.ring&&r>2){sx.strokeStyle='rgba(227,207,152,.55)';sx.lineWidth=Math.max(1,r*.3);sx.beginPath();sx.ellipse(x,y,r*1.75,r*.36,-.06,Math.PI,2*Math.PI);sx.stroke()}
@@ -1536,9 +1549,11 @@ function drawObj(o,x,y,r,al){
   else{sx.beginPath();sx.arc(x,y,rr,0,6.283)}
   if(im&&im.ok&&r>=2.5){
     sx.save();sx.clip();
-    if(im.kind==='tex')sx.drawImage(im,im.naturalWidth*.25,0,im.naturalWidth*.5,im.naturalHeight,x-r,y-r,2*r,2*r);
+    const gl=im.kind==='tex'&&r*sDPR<=230&&globeOf(o,r);
+    if(gl){sx.drawImage(gl,x-r,y-r,2*r,2*r)}
+    else if(im.kind==='tex')sx.drawImage(im,im.naturalWidth*.25,0,im.naturalWidth*.5,im.naturalHeight,x-r,y-r,2*r,2*r);
     else{const b=im.box||[0,0,im.naturalWidth,im.naturalHeight];sx.drawImage(im,b[0],b[1],b[2],b[3],x-r*1.04,y-r*1.04,r*2.08,r*2.08)}
-    if(o.j!==0){const g=sx.createRadialGradient(x-r*.35,y-r*.35,r*.2,x,y,r*1.05);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,0,25,.55)');sx.fillStyle=g;sx.fillRect(x-r,y-r,2*r,2*r)}
+    if(o.j!==0&&!gl){const g=sx.createRadialGradient(x-r*.35,y-r*.35,r*.2,x,y,r*1.05);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,0,25,.55)');sx.fillStyle=g;sx.fillRect(x-r,y-r,2*r,2*r)}
     sx.restore();
   }else{sx.fillStyle=o.col;sx.fill()}
   if(o.j===0&&r>30){sx.save();sx.shadowColor='#ffb02e';sx.shadowBlur=40;sx.strokeStyle='rgba(255,190,80,.5)';sx.lineWidth=3;sx.beginPath();sx.arc(x,y,r,0,6.283);sx.stroke();sx.restore()}
@@ -1565,6 +1580,16 @@ function sclFrame(now){
   sx.fillStyle='rgba(255,255,255,.7)';
   for(const s of sStars){const x=((s.x*sW-(sMode==='both'?cam*40*s.z:0))%sW+sW)%sW,y=s.y*sH,l=Math.min(sW*.3,Math.abs(v)*s.z*60);sx.globalAlpha=.25+.5*s.z;sx.fillRect(x,y,Math.max(1,l),1)}
   sx.globalAlpha=1;
+  if(sBack){
+    const p=Math.min(1,(now-sBack.t0)/sBack.dur),e=ease(p),T=sysSpots();
+    for(const o of [...OBJ].sort((a,b)=>b.r-a.r)){
+      const f=sBack.from[o.id],t=T[o.id];if(!f)continue;
+      const tt=t||{x:f.x,y:f.y,r:0,al:0};
+      drawObj(o,f.x+(tt.x-f.x)*e,f.y+(tt.y-f.y)*e,f.r+(tt.r-f.r)*e,f.al+((tt.al??1)-f.al)*e);
+    }
+    if(p>=1){world.style.opacity='';sBack.done();return}
+    requestAnimationFrame(sclFrame);return;
+  }
   if(sMode==='both')bothFrame(now);
   else{
     const T=sTarget();let p=1;
@@ -1589,7 +1614,8 @@ function sclFrame(now){
     if(sMode==='size'&&sun){sx.save();sx.translate(Math.max(14,sun.x+sun.r-18),sun.y);sx.rotate(-Math.PI/2);sx.font='600 16px Fredoka,"M PLUS Rounded 1c",sans-serif';sx.fillStyle='#5a2a00';sx.textAlign='center';sx.textBaseline='middle';sx.fillText(oName(OBJ[0]),0,0);sx.restore()}
     else if(sun)labs.push({x:sun.x,top:sun.y+14,t:oName(OBJ[0]),al:1,c:'#ffd23f'});
     const fs=Math.max(11,Math.min(14,sW*.011));
-    labels(labs,sMode==='size'?T.lab:T.lab+6,fs);
+    const flyIn=sAnim&&sAnim.order==='fly';   // names wait until the worlds have landed
+    if(!flyIn)labels(labs,sMode==='size'?T.lab:T.lab+6,fs);
     if(sMode==='size'&&sPanMin<-24&&sPan>sPanMin+4){const a=.5+.4*Math.sin(sT*4),y=T.base;sx.globalAlpha=a;sx.fillStyle='#ffd23f';sx.beginPath();sx.moveTo(sW-6,y);sx.lineTo(sW-22,y-12);sx.lineTo(sW-22,y+12);sx.fill();sx.globalAlpha=1}
   }
   requestAnimationFrame(sclFrame);
@@ -1651,17 +1677,42 @@ function setSMode(m){
   if(sMode==='both'){sMode=m;sCur={};sAnim=null}else sGo(()=>sMode=m);
   sclButtons();sclLayout();sclSay(m==='size'?(sOrder==='big'?'bigSay':'sizeSay'):'distSay');
 }
+// where each object sits on screen in the solar system view, for the move between the two views
+function sysSpots(){
+  const out={},at=j=>{const e=sys.querySelector(`.sb[data-j="${j}"]`);if(!e||e.classList.contains('hide'))return null;const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,r:r.height/2}};
+  for(const o of OBJ){
+    if(o.moon){const p=at(o.pj);out[o.id]=p?{x:p.x,y:p.y,r:0,al:0}:null}
+    else if(o.j===15){const c=cmtPos();out[o.id]=c?{x:c.x,y:c.y,r:3,al:1}:null}
+    else{const p=at(o.j);out[o.id]=p?{...p,al:1}:null}
+  }
+  return out;
+}
+let sBack=null;
+function cmtPos(){const e=$('comet');if(!e)return null;const r=e.getBoundingClientRect();return r.width?{x:r.left+r.width/2,y:r.top+r.height/2}:null}
 function openScl(){
   if(!sysOn||sysAnim||sysTrip||sclOn)return;
   A();hush();whoosh();$('sysBubble').hidden=true;
-  sclOn=true;sMode='size';sOrder='order';sCur={};sPan=0;sAnim=null;camFly=null;
-  scl.style.opacity=0;scl.hidden=false;sclButtons();sclLayout();
-  requestAnimationFrame(()=>{scl.style.opacity=1});sLast=0;requestAnimationFrame(sclFrame);
+  sclOn=true;sMode='size';sOrder='order';sCur={};sPan=0;sAnim=null;camFly=null;sBack=null;
+  scl.hidden=false;sclButtons();sclLayout();
+  const from=sysSpots();
+  scl.style.transition='none';scl.style.opacity=1;scl.style.background='rgba(12,6,36,0)';
+  world.style.opacity=0;   // the canvas now draws every world as it moves into place
+  sAnim={from,t0:performance.now(),dur:reduce?10:1700,order:'fly'};
+  scl.classList.add('moving');setTimeout(()=>scl.classList.remove('moving'),reduce?0:1500);
+  requestAnimationFrame(()=>{scl.style.transition='background .9s';scl.style.background=''});
+  setTimeout(()=>{scl.style.transition=''},1000);
+  sLast=0;requestAnimationFrame(sclFrame);
   setTimeout(()=>sclSay('sizeSay'),500);
 }
 function closeScl(){
-  if(!sclOn)return;hush();whoosh();camFly=null;scl.style.opacity=0;
-  setTimeout(()=>{sclOn=false;scl.hidden=true;$('sclCap').textContent=''},reduce?0:600);
+  if(!sclOn||sBack)return;hush();whoosh();camFly=null;
+  const done=()=>{sclOn=false;sBack=null;scl.classList.remove('moving');scl.hidden=true;scl.style.background='';scl.style.transition='';world.style.opacity='';$('sclCap').textContent=''};
+  if(sMode==='both'||reduce){world.style.opacity='';scl.style.opacity=0;setTimeout(done,reduce?0:600);return}
+  // fly every world back to its spot on its orbit (spots keep moving, so they are read each frame)
+  world.style.opacity=0;sAnim=null;scl.classList.add('moving');
+  sBack={from:Object.fromEntries(OBJ.map(o=>[o.id,sCur[o.id]?{...sCur[o.id]}:null])),t0:performance.now(),dur:1700,done};
+  $('sclCap').textContent='';
+  scl.style.transition='background .9s .6s';scl.style.background='rgba(12,6,36,0)';
 }
 $('sysScale').onclick=openScl;$('sclBack').onclick=closeScl;
 document.querySelectorAll('#scl .tab').forEach(b=>b.onclick=()=>setSMode(b.dataset.m));
