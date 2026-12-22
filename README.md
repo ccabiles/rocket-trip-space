@@ -37,8 +37,7 @@ and in Japanese (recorded clips).
 - Gentle space music, made live in the browser (music button to turn it off)
 - A comet on a long, stretched orbit in the solar system view; it's also the last stop of the trip
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
-- **Zoom out more** from the solar system to see where it sits in the Milky Way, then zoom into the
-  middle of the galaxy to see its giant black hole, Sagittarius A*. The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
+- The − button zooms out: solar system, Oort Cloud, Milky Way, Local Group, Laniakea, the observable universe. The + button comes back in the same order, and both stay in the same spot in every view. In the Milky Way, the **Black hole** button dives into the giant black hole in the middle, Sagittarius A*. The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
 - **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Laniakea supercluster and the
   whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,
   "Visit Andromeda" (or tapping it) flies to the Andromeda galaxy, drawn tilted like the real one with its dust lanes, bright core and two small companion galaxies, slowly turning

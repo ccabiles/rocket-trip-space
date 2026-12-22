@@ -160,6 +160,11 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .mark .flame{transition:opacity .3s}.mark.landed .flame{opacity:0}
 .sysbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;z-index:3}
 .sysbar h2{font-size:clamp(24px,4vw,34px);margin:0;line-height:1.05}
+.sysbar>.hb{margin-left:auto}
+@media (orientation:landscape) and (max-height:500px) and (max-width:960px){#galBH span,#galStar span,#uAnd span,#sysCmp span,#fast span{display:none}#galBH,#galStar,#uAnd,#sysCmp,#fast{padding:0 14px}#kanjiBox{padding:0 10px;height:40px;min-height:0;font-size:13px;gap:5px}#kanjiBox input{width:18px;height:18px}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px){#sysbar .hb,#galbar .hb,#unibar .hb{gap:5px}#sysCmp,#fast{padding:0 9px}#kanjiBox{padding:0 7px;font-size:12px;gap:3px}#kanjiBox input{width:16px;height:16px}}
+@media (max-width:960px){#galBH span,#galStar span,#uAnd span,#sysCmp span,#fast span{display:none}#galBH,#galStar,#uAnd,#sysCmp,#fast{padding:0 16px}}
+@media (max-width:1200px) and (min-height:501px){#sysbar>.hb,#galbar>.hb,#unibar>.hb{flex-basis:100%}}
 #sys .hint{bottom:16px;position:absolute}
 /* photos, language, music */
 .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
@@ -483,10 +488,10 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
     <h2 data-t="sys">Our Solar System</h2>
     <div class="hb">
       <label class="kcheck" id="kanjiBox" hidden><input type="checkbox" id="kanjiOnly"><span>漢字だけ</span></label>
-      <button class="pill zoom ico" id="sysIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
-      <button class="pill zoom ico" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toMW">Zoom out more</span></button>
       <button class="pill" id="sysCmp"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></svg><span data-t="cmpBtn">Compare</span></button>
       <button class="pill" id="fast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/></svg><span id="fastT">Faster!</span></button>
+      <button class="pill zoom ico" id="sysIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
+      <button class="pill zoom ico" id="sysOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toMW">Zoom out more</span></button>
       <button class="pill home" id="sysBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="sysBack">Back to rocket</span></button>
     </div>
   </div>
@@ -561,8 +566,9 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
   <div class="sysbar" id="galbar">
     <h2 id="galT">The Milky Way</h2>
     <div class="hb">
+      <button class="pill zoom" id="galBH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.4" ry="3.6" transform="rotate(-20 12 12)"/></svg><span data-t="toBH">Black hole</span></button>
       <button class="pill zoom" id="galStar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z"/></svg><span data-t="toStar">Closest star</span></button>
-      <button class="pill zoom ico" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="toCenter">Zoom to the middle</span></button>
+      <button class="pill zoom ico" id="galIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span data-t="uIn">Zoom in</span></button>
       <button class="pill zoom ico" id="galOut" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toGalaxy">Back out</span></button>
       <button class="pill zoom ico" id="galUni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg><span data-t="toUni">Zoom out more</span></button>
       <button class="pill home" id="galBack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4 7 12l8.5 8 2-2-6.4-6 6.4-6z"/></svg><span data-t="toSys">Back to solar system</span></button>
@@ -831,7 +837,7 @@ Object.assign(T.en,{showMoons:'Show moons',hideMoons:'Hide moons',symTip:'Astron
  distSay:"Here is how far apart everything really is. The first four planets are squeezed close to the Sun, and the rest are very, very far away!",
  bothSay:"This is real size and real distance together. Space is mostly empty! Press Next to fly from the Sun to each world.",
  hereIs:n=>`${n}!`,fromSun:'From the Sun:',km:k=>k>=1e9?`${(k/1e9).toFixed(1)} billion km`:k>=1e6?`${Math.round(k/1e6).toLocaleString('en')} million km`:`${Math.round(k).toLocaleString('en')} km`});
-Object.assign(T.en,{satL:'Artificial satellites',satSay:'Now you can see the machines people sent into space! Tap one to fly there.',gCraft:'Space machines',craftKind:'Space Machine',tapCraft:'Tap the Moon, or one of the machines people sent into space!',voyHint:'Can you find the two Voyager spaceships? Tap one!',voyFind:'Tap the zoom-out button to reach the Oort Cloud, then tap a Voyager spaceship!',toOort:'Back to the Oort Cloud',apolloL:'Apollo landing sites',apolloSay:'The yellow flags show where Apollo astronauts landed on the Moon: six times, from 1969 to 1972! Apollo 11 was the very first.',tripT:'Your trip',tripPlaces:(a,b)=>`Places visited: ${a} of ${b}`,tripKm:k=>`Distance flown: ${k}`,tripNew:'Start a new trip',tripAll:"Wow! You've visited every single place on the trip. You're a super space explorer!",newBadge:'New badge!',badgeGot:n=>`You earned a new badge: ${n}!`,badgeHave:'You have this badge. Great job!',badgesH:'Badges',placesH:'Places',gStar:'Star',gRocky:'Rocky planets',gGiant:'Giant planets',gDwarf:'Dwarf planets',gMoons:'Moons',gOther:'Asteroid belt and comet',gDeep:'Deep space',deepHint:'Tap the zoom-out button to fly out past the solar system and find it!',tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
+Object.assign(T.en,{satL:'Artificial satellites',satSay:'Now you can see the machines people sent into space! Tap one to fly there.',gCraft:'Space machines',craftKind:'Space Machine',tapCraft:'Tap the Moon, or one of the machines people sent into space!',voyHint:'Can you find the two Voyager spaceships? Tap one!',voyFind:'Tap the zoom-out button to reach the Oort Cloud, then tap a Voyager spaceship!',toOort:'Back to the Oort Cloud',apolloL:'Apollo landing sites',apolloSay:'The yellow flags show where Apollo astronauts landed on the Moon: six times, from 1969 to 1972! Apollo 11 was the very first.',tripT:'Your trip',tripPlaces:(a,b)=>`Places visited: ${a} of ${b}`,tripKm:k=>`Distance flown: ${k}`,tripNew:'Start a new trip',tripAll:"Wow! You've visited every single place on the trip. You're a super space explorer!",newBadge:'New badge!',badgeGot:n=>`You earned a new badge: ${n}!`,badgeHave:'You have this badge. Great job!',badgesH:'Badges',placesH:'Places',gStar:'Star',gRocky:'Rocky planets',gGiant:'Giant planets',gDwarf:'Dwarf planets',gMoons:'Moons',gOther:'Asteroid belt and comet',gDeep:'Deep space',deepHint:'Tap the zoom-out button to fly out past the solar system and find it!',tapMoon:'Tap a moon to visit it!',toPlanet:n=>`Back to ${n}`,moonOf:n=>`Moon of ${n}`,toMW:'Zoom out more',toCenter:'Zoom to the middle',toGalaxy:'Back out',allMoons:n=>'Show all',allSay:'Most of them are tiny, and many go around the wrong way, backwards!',toSaturn:'Back to Saturn',ringTap:'Tap the rings to see them up close!',toSys:'Back to solar system',toAnd:'Visit Andromeda',toLG:'Zoom out',toBH:'Black hole',toStar:'Closest star',uIn:'Zoom in',acName:'Alpha Centauri',acDist:'4 light years',map:'Map',capMap:n=>`This is a map of ${n}.`,sunHere:'Our solar system is here!',armPer:'Perseus Arm',armSC:'Scutum-Centaurus Arm',armOri:'Orion Arm',bhHere:'Giant black hole in the middle'});
 Object.assign(T.ja,{toUni:'もっと ズームアウト',toMWo:'あまのがわ ぎんがへ ズームアウト',toSS:'たいようけいへ ズームイン',oortL:'オールトの くも',ssL:'たいようけい',toGal:'あまのがわに もどる',again2:'もういちど',
  uMW:'あまのがわ ぎんが',uAnd:'アンドロメダ ぎんが',uLG:'ぎんがの なかま(局所銀河群)',uLan:'ラニアケア ちょうぎんがだん',uObs:'みえる うちゅう ぜんぶ',uHere:'ぼくたちは ここ',uEdge:'みえる うちゅうの はし',
  uSay1:'あまのがわ ぎんがが どんどん ちいさく なって いくよ。となりの アンドロメダ ぎんがが みえるね!',
@@ -850,7 +856,7 @@ Object.assign(T.ja,{showMoons:'つきを みる',hideMoons:'つきを かくす'
  distSay:'これが ほんとうの きょり だよ。たいようの ちかくの 4つの わくせいは ぎゅっと あつまって いて、ほかは とっても とおいんだ!',
  bothSay:'これは ほんとうの おおきさと きょりを いっしょに みて いるよ。うちゅうは ほとんど からっぽ なんだ! 「つぎ」を おして、たいようから じゅんばんに とんで いこう。',
  hereIs:n=>`${n}!`,fromSun:'たいようから:',km:k=>{if(k<1e4)return `${Math.round(k).toLocaleString('ja')}キロ`;const o=Math.floor(k/1e8),m=Math.round((k%1e8)/1e4);return (o?o+'おく':'')+(m?m+'まん':'')+'キロ'}});
-Object.assign(T.ja,{satL:'じんこう えいせい',satSay:'ひとが うちゅうに おくった きかいが みえるよ! さわって いってみよう。',gCraft:'うちゅうの きかい',craftKind:'うちゅうの きかい',tapCraft:'つきや、ひとが うちゅうに おくった きかいを さわって みてね!',voyHint:'ふたつの ボイジャーを みつけられるかな? さわって みてね!',voyFind:'ズームアウトの ボタンで オールトの くもへ いって、ボイジャーを さわってね!',toOort:'オールトの くもに もどる',apolloL:'アポロの ちゃくりく ばしょ',apolloSay:'きいろい はたは、アポロの うちゅうひこうしが つきに おりた ばしょ だよ。1969ねんから 1972ねんまでに 6かい! さいしょは アポロ11ごう。',tripT:'たびの きろく',tripPlaces:(a,b)=>`いった ところ: ${b}かしょの うち ${a}かしょ`,tripKm:k=>`とんだ きょり: ${k}`,tripNew:'あたらしい たびを はじめる',tripAll:'すごい! ぜんぶの ところに いったよ。きみは うちゅうたんけんの ヒーロー だ!',newBadge:'あたらしい バッジ!',badgeGot:n=>`あたらしい バッジを もらったよ: ${n}!`,badgeHave:'この バッジは もう もっているよ。すごいね!',badgesH:'バッジ',placesH:'いった ところ',gStar:'こうせい',gRocky:'いわの わくせい',gGiant:'おおきな わくせい',gDwarf:'わいわくせい',gMoons:'つき',gOther:'しょうわくせいたいと ほうきぼし',gDeep:'うちゅうの ずっと とおく',deepHint:'ズームアウトの ボタンを おして、たいようけいの そとへ さがしに いこう!',tripSay:'これまでの たびの きろく だよ!',tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
+Object.assign(T.ja,{satL:'じんこう えいせい',satSay:'ひとが うちゅうに おくった きかいが みえるよ! さわって いってみよう。',gCraft:'うちゅうの きかい',craftKind:'うちゅうの きかい',tapCraft:'つきや、ひとが うちゅうに おくった きかいを さわって みてね!',voyHint:'ふたつの ボイジャーを みつけられるかな? さわって みてね!',voyFind:'ズームアウトの ボタンで オールトの くもへ いって、ボイジャーを さわってね!',toOort:'オールトの くもに もどる',apolloL:'アポロの ちゃくりく ばしょ',apolloSay:'きいろい はたは、アポロの うちゅうひこうしが つきに おりた ばしょ だよ。1969ねんから 1972ねんまでに 6かい! さいしょは アポロ11ごう。',tripT:'たびの きろく',tripPlaces:(a,b)=>`いった ところ: ${b}かしょの うち ${a}かしょ`,tripKm:k=>`とんだ きょり: ${k}`,tripNew:'あたらしい たびを はじめる',tripAll:'すごい! ぜんぶの ところに いったよ。きみは うちゅうたんけんの ヒーロー だ!',newBadge:'あたらしい バッジ!',badgeGot:n=>`あたらしい バッジを もらったよ: ${n}!`,badgeHave:'この バッジは もう もっているよ。すごいね!',badgesH:'バッジ',placesH:'いった ところ',gStar:'こうせい',gRocky:'いわの わくせい',gGiant:'おおきな わくせい',gDwarf:'わいわくせい',gMoons:'つき',gOther:'しょうわくせいたいと ほうきぼし',gDeep:'うちゅうの ずっと とおく',deepHint:'ズームアウトの ボタンを おして、たいようけいの そとへ さがしに いこう!',tripSay:'これまでの たびの きろく だよ!',tapMoon:'つきを さわって みてね!',toPlanet:n=>`${n}に もどる`,moonOf:n=>`${n}の つき`,toMW:'もっと ズームアウト',toCenter:'まんなかへ ズーム',toGalaxy:'もどる',allMoons:n=>'ぜんぶ',allSay:'ほとんどは とっても ちいさくて、ぎゃくむきに まわる つきも たくさん あるよ!',toSaturn:'どせいに もどる',ringTap:'わを さわると、ちかくで みられるよ!',toSys:'たいようけいに もどる',toAnd:'アンドロメダへ いく',toLG:'ズームアウト',toBH:'ブラックホール',toStar:'いちばん ちかい ほし',uIn:'ズームイン',acName:'ケンタウルスざ アルファせい',acDist:'ひかりで 4ねん',map:'ちず',capMap:n=>`${n}の ちず だよ。`,sunHere:'たいようけいは ここ!',armPer:'ペルセウスうで',armSC:'たて・ケンタウルスうで',armOri:'オリオンうで',bhHere:'まんなかに ブラックホール'});
 const KJL={oortL:'オールトの雲',ssL:'太陽系',sunHere:'太陽系',armPer:'ペルセウス腕',armSC:'たて・ケンタウルス腕',armOri:'オリオン腕',bhHere:'ブラックホール',acName:'ケンタウルス座α星',uAnd:'アンドロメダ銀河',uLG:'局所銀河群',uLan:'ラニアケア超銀河団',uHere:'ここ',uEdge:'観測可能な宇宙の果て'};
 const GT={
  v1:{en:{kind:'Spacecraft',n:'Voyager 1',kj:'',hi:'This is Voyager 1, the farthest spaceship people have ever sent!',f:['Voyager 1 blasted off in 1977, and it is still flying today!',"It's the farthest thing people have ever made: more than 25 billion kilometers away!",'On its way out, it flew past Jupiter and Saturn and took their pictures.']},
@@ -1774,7 +1780,7 @@ function setMute(m){
   if(m)hush();
   musicVol();
 }
-function applyLang(){setTimeout(drawTrip,0);
+function applyLang(){setTimeout(drawTrip,0);setTimeout(()=>{if(typeof eqBack==='function')eqBack()},0);
   setTimeout(icoNames,0);
   const t=T[lang];
   document.documentElement.lang=lang;
@@ -1808,6 +1814,14 @@ $('log').addEventListener('click',e=>{
   const bd=e.target.closest('.badge');if(bd){A();const id=bd.dataset.b,got=TRIP.bd.includes(id);boing();talk([bName(id)+'!',got?tr('badgeHave'):bDesc(id)]);return}
   const it=e.target.closest('.litem');if(it){A();logGo(it.dataset.k)}
 });
+const ZBACK=['sysBack','galBack','uniBack'];
+function eqBack(){
+  const bs=ZBACK.map($);bs.forEach(b=>b.style.minWidth='');
+  if(LAND.matches)return;
+  const m=document.createElement('div');m.className='sysbar';m.style.cssText='visibility:hidden;position:fixed;left:-9999px;top:0;right:auto';document.body.append(m);
+  let w=0;for(const b of bs){const c=b.cloneNode(true);c.hidden=false;c.style.minWidth='';m.append(c);w=Math.max(w,c.getBoundingClientRect().width)}
+  m.remove();bs.forEach(b=>b.style.minWidth=Math.ceil(w)+'px');
+}
 // small language / music / sound buttons that follow the orange "Back to..." button in every other view
 const LAND=matchMedia('(orientation:landscape) and (max-height:500px)');
 {document.querySelectorAll('.sysbar .pill.home,#rzbar .pill.home').forEach(h=>{const row=h.closest('.hb')||h;if(row.nextElementSibling&&row.nextElementSibling.classList.contains('minislot'))return;const sl=document.createElement('div');sl.className='minislot';row.after(sl)});
@@ -1829,6 +1843,7 @@ const mini=document.createElement('div');mini.id='mini';mini.hidden=true;
     mini.style.top=Math.round(sl&&sl.classList.contains('minislot')?sl.getBoundingClientRect().top:r.bottom+10)+'px';mini.style.right=Math.round(innerWidth-r.right)+'px';
   };
   setInterval(sync,250);addEventListener('resize',sync);
+  addEventListener('resize',eqBack);LAND.addEventListener('change',eqBack);document.fonts.ready.then(eqBack);eqBack();
 }
 $('blast').onclick=()=>{phoneFull();blastOff()};
 function phoneFull(){
@@ -2693,7 +2708,7 @@ function galCard(){
   fillCard('g',galMode);
   $('gcard').style.setProperty('--k',galMode==='v1'||galMode==='v2'?'#bfe6ff':galMode==='oort'?'#9fd8ff':galMode==='bh'?'#ff9a4a':galMode==='ac'?'#ffd23f':'#c9c4ff');
   $('galT').textContent=lang==='ja'&&kanjiOnly&&d.kj?d.kj:d.n;
-  $('gback').hidden=!(galMode==='v1'||galMode==='v2');VOY.forEach(([id,v])=>{const e=$(id);if(e){e.querySelector('.ml').textContent=GT[v][lang].n;e.setAttribute('aria-label',GT[v][lang].n)}});$('galIn').disabled=galMode!=='gal'&&!isOort();$('galStar').hidden=galMode!=='gal';$('galOut').hidden=true;$('galUni').hidden=false;{const k=isOort()?'toMWo':galMode==='gal'?'toUni':'toGalaxy',sp=$('galUni').querySelector('span');sp.dataset.t=k;sp.textContent=tr(k);const si=$('galIn').querySelector('span');if(si){si.dataset.t0=si.dataset.t0||si.dataset.t||'';const ki=isOort()?'toSS':si.dataset.t0;if(ki){si.dataset.t=ki;si.textContent=tr(ki)}}}icoNames();
+  $('gback').hidden=!(galMode==='v1'||galMode==='v2');VOY.forEach(([id,v])=>{const e=$(id);if(e){e.querySelector('.ml').textContent=GT[v][lang].n;e.setAttribute('aria-label',GT[v][lang].n)}});$('galIn').disabled=galMode!=='gal'&&!isOort();$('galStar').hidden=$('galBH').hidden=galMode!=='gal';$('galOut').hidden=true;$('galUni').hidden=false;{const k=isOort()?'toMWo':galMode==='gal'?'toUni':'toGalaxy',sp=$('galUni').querySelector('span');sp.dataset.t=k;sp.textContent=tr(k);const si=$('galIn').querySelector('span');if(si){si.dataset.t0=si.dataset.t0||si.dataset.t||'';const ki=isOort()?'toSS':'uIn';if(ki){si.dataset.t=ki;si.textContent=tr(ki)}}}icoNames();
 }
 
 /* ---------- Saturn's rings up close ---------- */
@@ -2949,7 +2964,7 @@ function uniFrame(now){
   requestAnimationFrame(uniFrame);
 }
 function uSpeak(){tripSee('g'+USTOP[uIdx].id);tripSave();const d=GT[USTOP[uIdx].id][lang];talk([d.hi,...d.f,...badgeLines()],k=>hl(k-1))}
-function icoNames(){document.querySelectorAll('.pill.ico').forEach(b=>{const t=b.querySelector('span');if(t&&t.textContent){b.title=t.textContent;b.setAttribute('aria-label',t.textContent)}})}
+function icoNames(){document.querySelectorAll('.pill.ico,#galBH,#galStar,#uAnd,#sysCmp,#fast').forEach(b=>{const t=b.querySelector('span');if(t&&t.textContent){b.title=t.textContent;b.setAttribute('aria-label',t.textContent)}})}
 function uBtns(){$('uniOut').hidden=$('uniIn').hidden=false;$('uniOut').disabled=uIdx===UAND-1;$('uniIn').disabled=uIdx===UAND;$('uAnd').hidden=uIdx!==0;$('uniOut').querySelector('span').textContent=tr(uIdx===UAND?'toLG':'toUni');icoNames()}
 function uGo(n){
   if(!uniOn||uAnim||n<-1||n>=USTOP.length)return;
@@ -3034,7 +3049,8 @@ function closeGal(){
   if(galMode!=='gal')galZoom('out',back);else back();
 }
 $('sysOut').onclick=openGal;
-$('galIn').onclick=()=>{if(isOort())closeOort();else galZoom('in')};
+$('galIn').onclick=()=>{if(isOort())closeOort();else galToOort()};
+$('galBH').onclick=()=>galZoom('in');
 $('galOut').onclick=()=>galZoom('out');
 $('galStar').onclick=()=>galZoom('in',null,'ac');
 $('galBack').onclick=closeGal;
