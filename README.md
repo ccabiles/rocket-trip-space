@@ -48,8 +48,8 @@ and in Japanese (recorded clips).
     both at once with a rocket flight from the Sun outwards; checkboxes hide planets, dwarf planets or moons
   - **Day** and **Year**: how long each planet takes to spin and to go around the Sun, with its axis tilt
   - **Gravity**: an astronaut jumping on each planet; **Temperature**: hottest and coldest
-- **Trip log**: a small 🚀 badge in the corner counts the places visited (46 in all: planets, dwarf planets, moons, the asteroid belt, the comet, the space machines and the deep-space stops) and the real distance flown. Tap it to open the trip log page:
-  - a checklist of every place, grouped (rocky planets, giant planets, dwarf planets, moons…), with a tick on the ones visited; tap one you haven't visited to fly there
+- **Trip log**: a small 🚀 badge counts the places visited (46 in all: planets, dwarf planets, moons, the asteroid belt, the comet, the space machines and the deep-space stops) and the real distance flown. Tap it to open the trip log page:
+  - a checklist of every place, grouped (rocky planets, giant planets, dwarf planets, moons…), with a tick on the ones visited; tap any place to go there (moons and space machines included: the rocket flies to the planet, then on to the moon; deep-space places zoom out step by step). The badge shows in every view: in the rocket view's header, and beside the small language/music/sound buttons in the other views (bottom-left on a sideways phone)
   - 12 achievement badges (Sun Visitor, Rocky Planets, Giant Planets, Dwarf Planets, Space Machines, Jupiter's Big Four, Moon Hopper, Comet Chaser, Billion-km Flyer, Deep Space Explorer (every stop from the Oort Cloud out to the whole universe), Secret Keeper (hear all 90 secrets), Grand Tour). A new badge pops up with a fanfare, and the voice announces it after the facts. Tap a locked badge to hear what to do to earn it
   - everything is saved on the device; "Start a new trip" clears it
 - **Real videos**: short silent NASA clips of a solar flare (tap the Sun's flare) and of the Great Red Spot (tap Jupiter's red spot)

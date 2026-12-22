@@ -434,6 +434,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .litem i svg{width:100%;height:100%;display:block}
 @media (orientation:landscape) and (max-height:500px){#gback{padding:5px 14px;font-size:14px;min-height:0}#gcard .facts li{margin-bottom:4px}}
 #sys .sysbar,#sys .hint{transition:opacity .35s}#sys.zm .sysbar,#sys.zm .hint,#sys.zm #sysBubble{opacity:0!important;pointer-events:none}
+#mini .tripmini{width:auto!important;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:21px;font-size:14px;white-space:nowrap;gap:4px}#mini .tripmini b{font-weight:800}#mini.tripcorner .tripmini{position:fixed;left:10px;bottom:10px;height:34px}#log{z-index:80}
 </style>
 </head>
 <body>
@@ -990,18 +991,68 @@ function showTrip(){
   talk(lang==='ja'?[tr('tripSay')]:[`You've visited ${TRIP.seen.length} of ${tripTotal()} places, and flown ${fmtKm(TRIP.km).replace(' km',' kilometers')}! You have ${TRIP.bd.length} ${TRIP.bd.length===1?'badge':'badges'}.`]);
 }
 function closeLog(){$('log').hidden=true;hush()}
+const until=(f,ms=20000)=>new Promise(r=>{const t0=performance.now(),t=()=>f()||performance.now()-t0>ms?r():setTimeout(t,80);t()});
+const idle=()=>until(()=>!busy);
+async function toRocket(){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  if(rzOn){closeRings();await until(()=>!rzOn);await wait(300)}
+  if(uniOn){closeUni();await until(()=>!uniOn);await wait(200)}
+  if(galOn){await until(()=>!galAnim);closeGal();await until(()=>!galOn);await wait(200)}
+  if(sclOn){closeScl();await until(()=>!sclOn)}
+  if(cmpOn){closeCmp();await until(()=>!cmpOn)}
+  if(sysOn){await until(()=>!sysAnim&&!sysTrip);closeSys(i);await until(()=>!sysOn);await wait(300)}
+  await idle();
+}
 async function logGo(k){
-  closeLog();if(busy||moonView||k==='s'+i)return;
-  if(k[0]==='g'){if(!sysOn)openSys();setTimeout(()=>talk([tr(k==='gv1'||k==='gv2'?'voyFind':'deepHint')]),1200);return}
-  if(k[0]==='s'){fly(+k.slice(1));return}
+  closeLog();
+  if(k[0]==='g'){goDeep(k.slice(1));return}
+  await toRocket();
+  await idle();
+  // leave a moon or spacecraft page first
+  if(moonView){moonZoom(moonView,false);await new Promise(r=>setTimeout(r,300));await idle()}
+  if(k[0]==='s'){const j=+k.slice(1);if(j===i){moonSel=null;rocketHome();drawCard();speakStop();return}
+    if(j===CERES&&i===BELT){ceresHop();return}
+    fly(j);return}
   const id=k.slice(1),p=MOONS[id].p;
-  if(i!==p){await fly(p);await new Promise(r=>setTimeout(r,400))}
+  if(i!==p){await fly(p);await idle();await new Promise(r=>setTimeout(r,400))}
   if(p===3&&MOONS[id].craft&&!satOn)satSet(true,1);
   if(p===3&&id==='moon'&&!earthMoon){earthMoon=true;earthRedraw()}
   if(!moonOn)showMoons();
-  setTimeout(()=>{if(!busy&&!moonView)pickMoon(id)},700);
+  await new Promise(r=>setTimeout(r,700));await idle();
+  if(moonView)return;
+  if(moonSel===id){moonSel=null}
+  pickMoon(id);
 }
-
+// deep space: open the solar system, then zoom out step by step to the place
+async function goDeep(d){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),U={lg:0,lan:1,obs:2,and:UAND},inU=d in U;
+  if(rzOn){closeRings();await until(()=>!rzOn);await wait(300)}
+  if(sclOn){closeScl();await until(()=>!sclOn)}
+  if(cmpOn){closeCmp();await until(()=>!cmpOn)}
+  await until(()=>!uAnim&&!galAnim&&!sysAnim&&!sysTrip);
+  if(uniOn){if(inU){if(uIdx!==U[d])uGo(U[d]);return}closeUni();await until(()=>!uniOn);await wait(200)}
+  if(!galOn){
+    if(!sysOn){await idle();if(moonView){moonZoom(moonView,false);await wait(300);await idle()}openSys();await until(()=>sysOn&&!sysAnim);await wait(500)}
+    openGal();await until(()=>galOn&&!galAnim);await wait(300);
+  }
+  if(isOort()){
+    if(d==='oort'||d==='v1'||d==='v2'){
+      if(d==='oort'){if(galMode!=='oort')$('gback').click()}else $(d==='v1'?'vg1':'vg2').click();
+      return}
+    oortToGal();await until(()=>!galAnim&&galMode==='gal');await wait(300);
+  }else if(d==='oort'||d==='v1'||d==='v2'){
+    if(galMode!=='gal'){galZoom('out');await until(()=>!galAnim)}
+    galToOort();await until(()=>!galAnim&&isOort());await wait(300);
+    if(d!=='oort')$(d==='v1'?'vg1':'vg2').click();
+    return}
+  if(galMode===d)return;
+  if(galMode!=='gal'){galZoom('out');await until(()=>!galAnim&&galMode==='gal');await wait(200)}
+  if(d==='gal')return;
+  if(d==='bh'){galZoom('in');return}
+  if(d==='ac'){galZoom('in',null,'ac');return}
+  openUni();await until(()=>uniOn&&!uAnim);await wait(300);
+  if(U[d])uGo(U[d]);
+}
 /* ---------- drawing ---------- */
 const SPOTS={0:[['sunspots',30,30,9,7,'sunspot'],['flare',97,62,13,11,'flare']],4:['marspole',50,4,32,10],7:['grs',64,64,14,9],10:['gds',40,58,14,8]};
 function spotHTML(b){const j=B.indexOf(b),S=SPOTS[j];if(!S)return'';
@@ -1761,16 +1812,20 @@ $('log').addEventListener('click',e=>{
 const LAND=matchMedia('(orientation:landscape) and (max-height:500px)');
 {document.querySelectorAll('.sysbar .pill.home,#rzbar .pill.home').forEach(h=>{const row=h.closest('.hb')||h;if(row.nextElementSibling&&row.nextElementSibling.classList.contains('minislot'))return;const sl=document.createElement('div');sl.className='minislot';row.after(sl)});
 const mini=document.createElement('div');mini.id='mini';mini.hidden=true;
-  mini.innerHTML=['lang','music','mute'].map(k=>`<button class="round" data-k="${k}"></button>`).join('');document.body.append(mini);
+  mini.innerHTML='<button class="round tripmini" data-k="trip"></button>'+['lang','music','mute'].map(k=>`<button class="round" data-k="${k}"></button>`).join('');document.body.append(mini);
   mini.onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.k).click()};
   const sync=()=>{
     const homes=[...document.querySelectorAll('.sysbar .pill.home,#rzbar .pill.home')].filter(b=>b.offsetParent&&b.getBoundingClientRect().width);
+    mini.style.pointerEvents='none';
     const home=homes.find(b=>{const r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h&&b.contains(h)})||homes[0];
+    mini.style.pointerEvents='';
     if(!home||document.querySelector('.ov:not([hidden]):not(#countOv)')){mini.hidden=true;return}
-    mini.querySelectorAll('button').forEach(b=>{const src=$(b.dataset.k);if(b.innerHTML!==src.innerHTML)b.innerHTML=src.innerHTML;b.setAttribute('aria-label',src.getAttribute('aria-label')||src.textContent);b.classList.toggle('lang-btn',b.dataset.k==='lang')});
+    mini.querySelectorAll('button').forEach(b=>{if(b.dataset.k==='trip'){const t=`🚀 <b>${TRIP.seen.length}/${tripTotal()}</b>`;if(b.innerHTML!==t)b.innerHTML=t;b.setAttribute('aria-label',tr('tripT'));return}const src=$(b.dataset.k);if(b.innerHTML!==src.innerHTML)b.innerHTML=src.innerHTML;b.setAttribute('aria-label',src.getAttribute('aria-label')||src.textContent);b.classList.toggle('lang-btn',b.dataset.k==='lang')});
     const r=home.getBoundingClientRect();mini.hidden=false;
     const sl=(home.closest('.hb')||home).nextElementSibling;
-    if(LAND.matches){mini.style.top=Math.round(r.top+(r.height-36)/2)+'px';mini.style.right=Math.round(innerWidth-r.left+8)+'px';return}
+    if(LAND.matches){mini.style.top=Math.round(r.top+(r.height-36)/2)+'px';mini.style.right=Math.round(innerWidth-r.left+8)+'px';
+      mini.classList.add('tripcorner');return}
+    mini.classList.remove('tripcorner');
     mini.style.top=Math.round(sl&&sl.classList.contains('minislot')?sl.getBoundingClientRect().top:r.bottom+10)+'px';mini.style.right=Math.round(innerWidth-r.right)+'px';
   };
   setInterval(sync,250);addEventListener('resize',sync);
