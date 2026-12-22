@@ -484,7 +484,7 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .qprac{background:linear-gradient(90deg,#ff8a3c,#ff5a3c)!important}.qorb{flex:1;align-self:stretch;min-height:0;width:100%;display:flex;gap:14px}.qsys{position:relative;flex:1;min-width:0;min-height:0;touch-action:none}
 .qsys svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.qsys ellipse{fill:none;stroke:rgba(190,175,255,.55);stroke-width:2;transition:stroke .15s}.qsys ellipse.hot{stroke:#ffd23f;stroke-width:5}.qsys ellipse.fill{stroke:rgba(63,224,197,.55)}.qsys ellipse.tip{stroke:#ffd23f;stroke-width:4;stroke-dasharray:10 8;animation:qtip 1s linear infinite}@keyframes qtip{to{stroke-dashoffset:-36}}
 .qsys .osun{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#fff3b0,#ffc42e 45%,#ff8a1e);box-shadow:0 0 26px 8px rgba(255,170,50,.5)}
-.qsys img{position:absolute;left:0;top:0;object-fit:cover;pointer-events:none;clip-path:circle(46%)}.qsys img.ct{object-fit:contain;clip-path:none;mix-blend-mode:screen}
+.qsys .oball{position:absolute;inset:auto;left:0;top:0;pointer-events:none}.qsys .osun canvas{inset:0;width:100%;height:100%}#qsky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#quiz>:not(#qsky){position:relative}
 .otray{display:grid;grid-template-columns:repeat(var(--c),var(--p));gap:var(--g,10px);align-content:center;justify-content:center;flex:none}.otray.end{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;width:min(300px,34%)}.otray.end b{font-size:clamp(18px,2.4vw,28px);color:#ffd23f}
 @media(orientation:portrait){.qorb{flex-direction:column}.otray.end{width:100%}}
 #btoast{z-index:90}
@@ -3231,18 +3231,19 @@ const qRad={s0:1,s7:.8,s10:.55,s3:.4,s4:.3,s1:.22,mmoon:.18};
 const OF=k=>(k+1.9)/9;
 function quizOrbit(r){
   r.done=r.done||[];r.miss=r.miss||{};QZ.sel=null;qSayOn=null;
-  const b=qShell('🪐',tr('qOrb'));$('quiz').querySelector('.qfoot').style.display='none';
-  b.innerHTML=`<div class="qorb"><div class="qsys"><svg>${QPL.map((k,n)=>`<ellipse class="oslot${r.done.includes(k)?' fill':''}" data-a="${k}" cx="50%" cy="50%" rx="${OF(n)*48}%" ry="${OF(n)*47}%"/>`).join('')}</svg><div class="osun"></div></div><div class="otray">${(r.mix=r.mix||qMix(QPL)).filter(k=>!r.done.includes(k)).map(k=>qP(k)).join('')}</div></div>`;
+  const b=qShell('🪐',tr('qOrb'));$('quiz').insertAdjacentHTML('afterbegin','<canvas id="qsky"></canvas>'); // the same drifting stars as the solar system view
+$('quiz').querySelector('.qfoot').style.display='none';
+  b.innerHTML=`<div class="qorb"><div class="qsys"><svg>${QPL.map((k,n)=>`<ellipse class="oslot${r.done.includes(k)?' fill':''}" data-a="${k}" cx="50%" cy="50%" rx="${OF(n)*48}%" ry="${OF(n)*47}%"/>`).join('')}</svg><div class="osun"><canvas class="globe3d" data-tex="tex-sun.jpg"></canvas></div></div><div class="otray">${(r.mix=r.mix||qMix(QPL)).filter(k=>!r.done.includes(k)).map(k=>qP(k)).join('')}</div></div>`;
   r.a=r.a||{};r.done.forEach(k=>orbAdd(k));qFit();
   if(r.done.length===8)orbEnd(r);else{qSay=[tr('qOrb')];qTalk()}
-  cancelAnimationFrame(r.raf);let last=0;const f=now=>{if(!quizOn||!QZ||QZ.r[0]!==r)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;orbDraw(r,reduce?0:dt);r.raf=requestAnimationFrame(f)};r.raf=requestAnimationFrame(f);
+  cancelAnimationFrame(r.raf);let last=0;const f=now=>{if(!quizOn||!QZ||QZ.r[0]!==r)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;orbDraw(r,reduce?0:dt);{const k=$('qsky');if(k&&now-(k._t||0)>30){k._t=now;if(k.width!==cv.width||k.height!==cv.height){k.width=cv.width;k.height=cv.height}const x=k.getContext('2d');x.clearRect(0,0,k.width,k.height);x.drawImage(cv,0,0)}}r.raf=requestAnimationFrame(f)};r.raf=requestAnimationFrame(f);
 }
-function orbAdd(k){const d=document.createElement('div');d.innerHTML=qPic(k);const im=d.firstElementChild;im.dataset.o=k;$('quiz').querySelector('.qsys').append(im)}
+function orbAdd(k){const cv=document.createElement('canvas');cv.className='globe3d oball';cv.dataset.tex=`tex-${SYS_TEX[+k.slice(1)]}.jpg`;cv.dataset.o=k;$('quiz').querySelector('.qsys').append(cv)}
 function orbDraw(r,dt){
   const S=$('quiz').querySelector('.qsys');if(!S)return;const W=S.clientWidth,H=S.clientHeight,g=Math.min(W*.48,H*.47)/9,sun=S.querySelector('.osun'),d=Math.max(18,g*2.1);
   sun.style.width=sun.style.height=d+'px';
-  S.querySelectorAll('img').forEach(im=>{const k=im.dataset.o,n=QPL.indexOf(k);r.a[k]+=dt*.55/Math.pow(n+1,.75);
-    const z=Math.max(20,g*(n<4?1.7:2.5))*(k==='s8'?1.7:1),a=r.a[k],x=W/2+Math.cos(a)*OF(n)*W*.48,y=H/2+Math.sin(a)*OF(n)*H*.47;
+  S.querySelectorAll('.oball').forEach(im=>{const k=im.dataset.o,n=QPL.indexOf(k);r.a[k]+=dt*.55/Math.pow(n+1,.75);
+    const z=Math.round(Math.max(20,g*(n<4?1.7:2.4))*(k==='s8'?1.9:1)),a=r.a[k],x=W/2+Math.cos(a)*OF(n)*W*.48,y=H/2+Math.sin(a)*OF(n)*H*.47;
     im.style.width=im.style.height=z+'px';im.style.transform=`translate(${x-z/2}px,${y-z/2}px)`})}
 function orbAt(x,y){
   const S=$('quiz').querySelector('.qsys').getBoundingClientRect(),dx=(x-S.left-S.width/2)/(S.width*.48),dy=(y-S.top-S.height/2)/(S.height*.47),q=Math.hypot(dx,dy);if(q>1.12)return null;
