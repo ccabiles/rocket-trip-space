@@ -1198,7 +1198,7 @@ function drawApollo(cv,now){
   g.globalAlpha=1;
 }
 function globeFrame(now){
-  document.querySelectorAll('canvas.globe3d').forEach(cv=>{if(cv.clientWidth&&paintGlobe(cv,cv.dataset.tex,now)!==false&&cv._apollo)drawApollo(cv,now)});
+  document.querySelectorAll('canvas.globe3d').forEach(cv=>{if(!cv.clientWidth)return;const gap=(cv.classList.contains('sbg')||cv.clientWidth<90?48:31)*(lite?1.6:1);if(now-(cv._pt||0)<gap&&!cv.classList.contains('grab'))return;cv._pt=now;if(paintGlobe(cv,cv.dataset.tex,now)!==false&&cv._apollo)drawApollo(cv,now)});
   requestAnimationFrame(globeFrame);
 }
 function paintGlobe(cv,f,now,n){
@@ -1282,7 +1282,7 @@ function drawButtons(){
 /* ---------- sound ---------- */
 let ac;
 function A(){
-  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(!ac){try{const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'playback'})}catch(e){ac=new AC()}}catch(e){}}
   if(ac&&ac.state==='suspended')ac.resume();
   return ac;
 }
@@ -1327,7 +1327,7 @@ function musicStart(){
     d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(wet);wet.connect(MUS.out);MUS.fx=d;
   }
   MUS.next=a.currentTime+.15;
-  MUS.timer=setInterval(musicTick,60);
+  MUS.timer=setInterval(musicTick,200);
   musicVol();
 }
 function musicStop(){if(MUS.timer){clearInterval(MUS.timer);MUS.timer=0}musicVol()}
@@ -1349,7 +1349,7 @@ function mpad(freqs,t,dur){
 const PAT=[0,2,1,3,4,3,2,1];
 function musicTick(){
   musicVol();
-  while(MUS.next<ac.currentTime+.3){
+  while(MUS.next<ac.currentTime+1.2){
     const s=MUS.step,t=MUS.next,bar=Math.floor(s/8),k=s%8,c=CH[Math.floor(bar/2)%4];
     if(k===0&&bar%2===0)mpad(c[1].slice(0,4).map(m=>mf(m-12)),t,BEAT*16);
     mnote(mf(c[1][PAT[k]]),t,BEAT*.9,'triangle',.07,true);
@@ -1488,7 +1488,7 @@ function moonFrame(now){
   const base=B[i].ring==='saturn'?bw*1.2:bw*.62,maxRx=Math.min(cx,sr.width-cx)-28;
   const step=Math.max(14,Math.min(Math.max(30,bw*.2),(maxRx-base)/ids.length));
   if(allOn&&MTOT[i]){
-    const d=Math.min(devicePixelRatio||1,2);let cb=$('allmB'),cf=$('allmF');
+    const d=DPR();let cb=$('allmB'),cf=$('allmF');
     if(!cb){o.insertAdjacentHTML('afterbegin','<canvas id="allmB" style="z-index:1"></canvas>');o.insertAdjacentHTML('beforeend','<canvas id="allmF" style="z-index:5"></canvas>');cb=$('allmB');cf=$('allmF')}
     for(const c of [cb,cf]){if(c.width!==Math.round(sr.width*d)){c.width=sr.width*d;c.height=sr.height*d;c.style.width=sr.width+'px';c.style.height=sr.height+'px'}c.getContext('2d').setTransform(d,0,0,d,0,0);c.getContext('2d').clearRect(0,0,sr.width,sr.height)}
     const xb=cb.getContext('2d'),xf=cf.getContext('2d'),r0=bw*.55,r1=Math.max(r0+40,Math.min(cx,sr.width-cx)-8),t=reduce?0:now/1000;
@@ -1835,16 +1835,30 @@ addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'&&started)goBack();
 });
 
+/* ---------- lighter drawing when the computer is struggling ---------- */
+let lite=false;
+const DPR=()=>lite?1:Math.min(devicePixelRatio||1,1.5);
+(()=>{let last=0,ema=16,slow=0;
+  const watch=now=>{
+    if(last&&!document.hidden){const dt=Math.min(200,now-last);ema+=(dt-ema)*.05;
+      if(ema>26)slow+=dt;else slow=Math.max(0,slow-dt);
+      if(slow>2500&&!lite){lite=true;document.documentElement.classList.add('lite');size();dispatchEvent(new Event('resize'))}}
+    last=now;if(!lite)requestAnimationFrame(watch)};
+  requestAnimationFrame(watch);
+  document.addEventListener('visibilitychange',()=>{last=0});
+})();
 /* ---------- stars ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=$('sky'),cx=cv.getContext('2d');
 let W=0,Hh=0,starSpeed=0,starTarget=reduce?0:.3,stars=[];
 function size(){
-  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;
+  const d=DPR();W=innerWidth;Hh=innerHeight;
   cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);
   if(!stars.length)stars=Array.from({length:240},()=>({x:Math.random()*W,y:Math.random()*Hh,z:Math.random()*.9+.1,c:Math.random()<.12?['#ffd9a0','#a8c8ff','#ffb3d1'][Math.floor(Math.random()*3)]:'#ffffff'}));
 }
-function frame(){
+let skyPT=0;
+function frame(now){
+  if(lite&&now-skyPT<30&&Math.abs(starSpeed)<2){requestAnimationFrame(frame);return}skyPT=now;
   starSpeed+=(starTarget-starSpeed)*.06;
   cx.clearRect(0,0,W,Hh);
   for(const s of stars){
@@ -1883,7 +1897,7 @@ let SW=0,SH=0,CX=0,CY=0,RX=0,RY=0,SZ=[],sysT=0,sysLast=0,sysOn=false,sysAnim=nul
 const om=r=>r?.9*Math.pow(.14/r,1.5):0;
 function sysLayout(){
   SW=innerWidth;SH=innerHeight;
-  const top=$('sysbar').offsetHeight,U=Math.min(SW,SH-top)/100,d=Math.min(devicePixelRatio||1,2);
+  const top=$('sysbar').offsetHeight,U=Math.min(SW,SH-top)/100,d=DPR();
   SU=U;CX=SW/2;CY=top+(SH-top)/2-8;RX=SW/2-30;RY=(SH-top)/2-46;
   oc.width=SW*d;oc.height=SH*d;oc.style.width=SW+'px';oc.style.height=SH+'px';ox.setTransform(d,0,0,d,0,0);
   sbs.forEach((el,j)=>{const s=Math.max(ORB[j][1]*U*1.5,17);SZ[j]=s;el.style.width=(j===12?s*1.5:s)+'px';el.style.height=s+'px'});
@@ -2107,7 +2121,7 @@ const oKind=o=>o.moon?'moon':o.j===0||o.j===15?'':B[o.j].k;
 const oVis=o=>{const k=oKind(o);return !k||FILT[k]!==false};
 const oName=o=>{const km=lang==='ja'&&kanjiOnly;if(o.moon){const M=MOONS[o.moon];return km&&M.ja.kj?M.ja.kj:mName(o.moon)}if(o.j===15)return km?GT.comet.ja.kj:GT.comet[lang].n;return km&&JA[o.j].kj?JA[o.j].kj:L(o.j).n};
 function sclLayout(){
-  sDPR=Math.min(2,devicePixelRatio||1);sW=innerWidth;sH=innerHeight;
+  sDPR=DPR();sW=innerWidth;sH=innerHeight;
   sc.width=sW*sDPR;sc.height=sH*sDPR;sx.setTransform(sDPR,0,0,sDPR,0,0);
   sTop=$('sclbar').getBoundingClientRect().bottom+8;sBot=Math.max(90,Math.min(sH*.25,$('sclCap').offsetHeight+34));
   if(!sStars.length)for(let k=0;k<160;k++)sStars.push({x:Math.random(),y:Math.random(),z:Math.random()});
@@ -2455,7 +2469,7 @@ const gom=st=>st.core?1.1:st.p?GPAT:.05/(st.r+.15);
 let sysZ=null,sysSX=0,sysSY=0,galOn=false,galMode='gal',galT=0,galLast=0,galAnim=null,gs=1,GW=0,GH=0,GCX=0,GCY=0,GR=0,sysVis=1;
 function galLayout(){
   GW=innerWidth;GH=innerHeight;
-  const land=LAND.matches,top=$('galbar').offsetHeight,narrow=GW<760&&!land,cardH=narrow?$('gcard').offsetHeight+24:0,d=Math.min(devicePixelRatio||1,2),avail=Math.max(60,GH-top-cardH);
+  const land=LAND.matches,top=$('galbar').offsetHeight,narrow=GW<760&&!land,cardH=narrow?$('gcard').offsetHeight+24:0,d=DPR(),avail=Math.max(60,GH-top-cardH);
   const cw=land?Math.min(400,GW*.5)+16:0;
   GCX=land?(GW-cw)/2:narrow?GW/2:GW/2+Math.min(220,GW*.12);GCY=top+avail/2;GR=Math.max(20,Math.min(land?GW-cw:narrow?GW:GW*.76,avail)/2*.92);
   gc.width=GW*d;gc.height=GH*d;gc.style.width=GW+'px';gc.style.height=GH+'px';gx.setTransform(d,0,0,d,0,0);
@@ -2539,8 +2553,10 @@ function drawOort(oz,keep,ocx,ocy){
     e.hidden=!vOn;if(vOn){e.style.transform=`translate(${x-22}px,${y-22}px)`;e.classList.toggle('sel',galMode===v)}});
   gx.globalAlpha=1;
 }
+let galPT=0,uniPT=0;
 function galFrame(now){
   if(!galOn)return;
+  if(!galAnim&&now-galPT<30){requestAnimationFrame(galFrame);return}galPT=now;
   const dt=Math.min(.05,(now-(galLast||now))/1000);galLast=now;
   if(!reduce)galT+=dt*(galAnim&&/^(o2g|g2o|oenter|oexit|ogrow|oshrink)$/.test(galAnim.kind)?0:1);
   let fade=1,oz=1;const an=galAnim;
@@ -2695,7 +2711,7 @@ function rzMake(j){
   }
   return P.sort((a,b)=>b.d-a.d);
 }
-function rzLayout(){const d=Math.min(devicePixelRatio||1,2);rzW=innerWidth;rzH=innerHeight;rzc.width=rzW*d;rzc.height=rzH*d;rx.setTransform(d,0,0,d,0,0)}
+function rzLayout(){const d=DPR();rzW=innerWidth;rzH=innerHeight;rzc.width=rzW*d;rzc.height=rzH*d;rx.setTransform(d,0,0,d,0,0)}
 function rzFrame(now){
   if(!rzOn)return;
   const dt=Math.min(.05,(now-(rzLast||now))/1000);rzLast=now;
@@ -2773,7 +2789,7 @@ function web(R,nodes,pts,seed,cx,cy){
   return out.filter(p=>Math.hypot(p[0],p[1])<R*1.02);
 }
 function uniLayout(){
-  const d=Math.min(devicePixelRatio||1,2);uW=innerWidth;uH=innerHeight;uc.width=uW*d;uc.height=uH*d;ux.setTransform(d,0,0,d,0,0);
+  const d=DPR();uW=innerWidth;uH=innerHeight;uc.width=uW*d;uc.height=uH*d;ux.setTransform(d,0,0,d,0,0);
   if(!uPts){const R=rng(5),G=()=>(R()+R()+R()-1.5)/1.5,andr=[];
     for(let n=0;n<2600;n++){const arm=n%2,r=.08+.92*Math.pow(R(),.9);andr.push([Math.max(.01,r+G()*.06),arm*Math.PI+Math.log(r/.08)*2+G()*.35,R()<.5?'#dfe4ff':'#ffffff'])}
     for(let n=0;n<900;n++)andr.push([Math.abs(G())*.18,R()*6.283,'#ffe2b0']);
@@ -2826,6 +2842,7 @@ function drawAndromeda(x,y,r,al,now){
 }
 function uniFrame(now){
   if(!uniOn)return;
+  if(!uAnim&&now-uniPT<30){requestAnimationFrame(uniFrame);return}uniPT=now;
   if(uAnim){const an=uAnim,p=Math.min(1,(now-an.t0)/an.dur),e=ease(p);uZ=Math.exp(Math.log(an.a)+(Math.log(an.b)-Math.log(an.a))*e);
     const wt=an.a===an.b?e:(uZ-an.a)/(an.b-an.a);uF=[an.fa[0]+(an.fb[0]-an.fa[0])*wt,an.fa[1]+(an.fb[1]-an.fa[1])*wt];
     if(p>=1){uAnim=null;if(an.done)an.done()}}
