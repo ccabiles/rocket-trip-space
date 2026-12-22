@@ -14,7 +14,7 @@ Neptune's Great Dark Spot.
 
 Info cards keep their words at a readable size and fit without scrolling on tablets and most phones
 (on very small phones, such as iPhone SE size, the row of planets at the bottom is hidden to make room,
-and a few long Japanese pages still need a little scrolling). Every page speaks in English (device voice)
+and a few long Japanese pages still need a little scrolling). Every page speaks in English (recorded clips)
 and in Japanese (recorded clips).
 
 - Big **Go!** and **Back** buttons, plus a row of planets to jump to any stop
@@ -58,14 +58,14 @@ and in Japanese (recorded clips).
 - **Spin it yourself**: the "Spinning" 3D globes can be dragged to turn them by hand
 - Each info page shows the object's astronomical symbol and how many moons it has, with a button to show them
 - On computers, the row of planets at the bottom magnifies under the mouse like a dock and shows each name
-- Japanese read-aloud plays pre-recorded clips from `audio/ja/` (named by a hash of each line, listed in
-  `audio/ja/index.json`), so it works in any browser, including Firefox. If you change a Japanese line, its
-  clip must be recorded again, or that line falls back to the device's own Japanese voice.
+- Read-aloud plays pre-recorded clips in both languages from `audio/en/` and `audio/ja/` (named by a hash of
+  each line, listed in each folder's `index.json`), so it sounds the same in any browser. If you change a
+  spoken line, its clip must be recorded again, or that line falls back to the device's own voice.
+  `window.__lines('en')` / `window.__lines('ja')` in the browser console list every spoken line.
 
 It's one `index.html` file plus the pictures in `img/`, with no build step. Open it in a browser, or turn on
 GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) to get a link.
 
-Read-aloud uses the browser's built-in speech voice, so it sounds different on each device.
 
 ## Picture credits
 
@@ -145,8 +145,8 @@ Photos and maps come from Wikimedia Commons. Most are NASA images in the public 
 
 ## Voice credits
 
-Japanese voice clips were made with [Open JTalk](https://open-jtalk.sourceforge.net/) (via pyopenjtalk),
-using the HTS voice "NIT ATR503 M001" by the Nagoya Institute of Technology (CC BY 3.0).
+Voice clips were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), an AI voice
+model, using its voices Heart (`af_heart`, English) and Alpha (`jf_alpha`, Japanese).
 
 ## Zooming out
 
