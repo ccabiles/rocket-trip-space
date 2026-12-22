@@ -37,6 +37,7 @@ and in Japanese (recorded clips).
 - Gentle space music, made live in the browser (music button to turn it off)
 - A comet on a long, stretched orbit in the solar system view; it's also the last stop of the trip
 - In Japanese, a 漢字だけ checkbox shows only kanji names in the solar system and galaxy views
+- **Quiz** with four levels, in every view: **Little Star** (kindergarten: find the picture, match, put planets in order, jigsaw) is always open; **Explorer** opens after 5 places, **Pilot** after 12, **Space Genius** after 20 places and 10 secrets. Explorer and Pilot only ask about places already visited, using the fact cards; Space Genius uses secrets already heard. Pieces can be dragged, or tapped and then placed
 - The − button zooms out: solar system, Oort Cloud, Milky Way, Local Group, Laniakea, the observable universe. The + button comes back in the same order, and both stay in the same spot in every view. In the Milky Way, the **Black hole** button dives into the giant black hole in the middle, Sagittarius A*. The Milky Way is drawn as a barred spiral with two big arms (Perseus, Scutum-Centaurus), two small ones, and our Sun in the little Orion Arm about halfway out.
 - **Zoom out to the universe** from the Milky Way, stopping at the Local Group, the Laniakea supercluster and the
   whole observable universe, each with facts and real photos or maps ("Zoom in" goes back). From the Local Group,
