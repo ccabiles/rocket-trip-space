@@ -2562,6 +2562,7 @@ function drawBH(cx,cy,rb,al){
 }
 let OORT=null;
 // where the Oort view puts the solar system at zoom oz (0 = the real solar system view, 1 = the whole Oort Cloud)
+let oLabA=1;
 function oortGeo(oz){
   const R0=GR*1.02,rn0=.77*RX;let out;
   if(oz<=1)out=R0*Math.pow(40*rn0/R0,1-oz);else out=R0*Math.exp(-Math.log(40)*(oz-1));
@@ -2595,7 +2596,8 @@ function drawOort(oz,keep,ocx,ocy){
     [.04,.07,.1,.15,.5,.65,.8,1].forEach((k,n)=>{const a=galT*(.9/Math.pow(k,1.5))*.05+n*1.7;gx.globalAlpha=al*pa*Math.min(1,rn/30);gx.fillStyle=PC[n];gx.beginPath();gx.arc(cx+Math.cos(a)*rn*k,cy+Math.sin(a)*rn*k*T,Math.max(1.5,Math.min(6,rn/60)),0,6.283);gx.fill()});
   }
   gx.globalAlpha=al;const sg=gx.createRadialGradient(cx,cy,0,cx,cy,9);sg.addColorStop(0,'#fff6c8');sg.addColorStop(.4,'#ffd23f');sg.addColorStop(1,'rgba(255,170,40,0)');gx.fillStyle=sg;gx.beginPath();gx.arc(cx,cy,9,0,6.283);gx.fill();
-  const lab=keep?0:oz<=1?Math.max(0,(oz-.7)/.3):Math.max(0,(al-.4)/.6);
+  oLabA=keep?0:Math.min(1,oLabA+.06);
+  const lab=(keep?0:oz<=1?Math.max(0,(oz-.7)/.3):Math.max(0,(al-.4)/.6))*oLabA;
   if(lab>0){gx.globalAlpha=lab;
     pillText(gLabel('oortL'),cx,Math.max($('galbar').offsetHeight+($('galbar').getBoundingClientRect().top||0)+8,cy-out*.98-34),'#9fd8ff','#14213d');
     gx.strokeStyle='#ffd23f';gx.lineWidth=2.5;gx.beginPath();gx.arc(cx,cy,14,0,6.283);gx.stroke();
@@ -2629,17 +2631,18 @@ function galFrame(now){
   }
   if(isOort()){gal.style.opacity=fade;drawOort(oz);requestAnimationFrame(galFrame);return}
   vgHide();
+  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},ap=an?Math.min(1,(now-an.t0)/an.dur):1,galA=an&&an.kind==='g2o'?1-ss(.5,.95,ap):an&&an.kind==='o2g'?ss(.05,.5,ap):1;
   const fs=an&&(an.kind==='enter'||an.kind==='exit'||an.kind==='o2g'||an.kind==='g2o'),acv=an?an.kind==='acin'||an.kind==='acout':galMode==='ac',w=an&&(an.kind==='o2g'||an.kind==='g2o')?1-(1-Math.max(0,Math.min(1,Math.log(gs)/Math.log(an.kind==='o2g'?an.s1:an.s2))))/gs:fs?Math.max(0,1-1/gs):acv?Math.min(1,Math.max(0,(gs-1)/(GSA-1))):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
   gal.style.opacity=fade;
   const S=GR*gs,X=x=>GCX+(x-fx)*S,Y=y=>GCY+(y-fy)*S,cx=X(0),cy=Y(0);
   gx.clearRect(0,0,GW,GH);gx.fillStyle='rgba(8,4,24,.6)';gx.fillRect(0,0,GW,GH);
-  const haze=Math.max(0,1-Math.log10(gs)/1.6);
+  const haze=Math.max(0,1-Math.log10(gs)/1.6)*galA;
   if(haze>0){
     const g=gx.createRadialGradient(cx,cy,0,cx,cy,1.05*S);
     g.addColorStop(0,`rgba(255,220,170,${.55*haze})`);g.addColorStop(.18,`rgba(255,190,130,${.25*haze})`);g.addColorStop(.5,`rgba(140,150,230,${.1*haze})`);g.addColorStop(1,'rgba(0,0,0,0)');
     gx.fillStyle=g;gx.fillRect(0,0,GW,GH);
   }
-  const sz=Math.min(2.6,.9+Math.log2(gs)*.12);gx.globalAlpha=.85;
+  const sz=Math.min(2.6,.9+Math.log2(gs)*.12);gx.globalAlpha=.85*galA;
   for(const st of GSTARS){
     const a=st.a+galT*gom(st),px=X(Math.cos(a)*st.r),py=Y(Math.sin(a)*st.r);
     if(px<-4||py<-4||px>GW+4||py>GH+4)continue;
@@ -2650,7 +2653,7 @@ function galFrame(now){
   if(bhA>0)drawBH(cx,cy,S*BHK,bhA);
   if(fs){sysSX=X(sp.x)-CX;sysSY=Y(sp.y)-CY}
   if(gs<40||fs){
-    const ux=X(sp.x),uy=Y(sp.y),ma=fs?1:Math.min(1,Math.max(0,(40-gs)/20)),pr=10+3*Math.sin(now/300);
+    const ux=X(sp.x),uy=Y(sp.y),ma=(fs?1:Math.min(1,Math.max(0,(40-gs)/20)))*galA,pr=10+3*Math.sin(now/300);
     gx.globalAlpha=ma;gx.strokeStyle='#ffd23f';gx.lineWidth=2.5;gx.beginPath();gx.arc(ux,uy,pr,0,6.283);gx.stroke();
     gx.fillStyle='#ffd23f';gx.beginPath();gx.arc(ux,uy,4,0,6.283);gx.fill();
     pillText(gLabel('sunHere'),ux,uy+18,'#ffd23f','#2a1650');gx.globalAlpha=1;
