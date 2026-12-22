@@ -244,7 +244,9 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 #rz{position:fixed;inset:0;z-index:18;overflow:hidden;background:#04030c;transition:opacity .6s}
 #rz[hidden]{display:none}
 #rzc{position:absolute;inset:0;width:100%;height:100%}
-#uni{position:fixed;inset:0;z-index:17;overflow:hidden;background:#05030f;transition:opacity .5s}
+#uni{position:fixed;inset:0;z-index:17;overflow:hidden;background:#05030f}
+#gal>:not(#galc){transition:opacity .45s}#gal.under{pointer-events:none;z-index:18}#gal.under>:not(#galc){opacity:0;pointer-events:none}#gal.under>#galc{visibility:hidden}#gal.under.galret>:not(#galc):not(.gcard.hid){opacity:1}
+#uni>:not(#unic){transition:opacity .45s}#uni.leave>:not(#unic){opacity:0;pointer-events:none}
 #uni[hidden]{display:none}
 #unic{position:absolute;inset:0;width:100%;height:100%}
 #scl{position:fixed;inset:0;z-index:16;overflow:hidden;background:#0c0624;transition:opacity .6s}
@@ -478,12 +480,19 @@ footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align
 .qlv .e{font-size:clamp(34px,6vw,70px);line-height:1.1}.qlv b{font-size:clamp(18px,2.2vw,27px);line-height:1.1}.qlv span{font-size:clamp(14px,1.4vw,18px);line-height:1.25}.qlv small{font-size:clamp(14px,1.3vw,17px);font-weight:700;margin-top:auto;padding-top:4px}
 .qlv .lock{background:#3a3558;color:#c9c3e6}.qlv .lock .e{filter:grayscale(1);opacity:.6}
 .qres{font-size:clamp(56px,14vh,120px);line-height:1.1}.qres i{font-style:normal;display:inline-block;animation:qpop .6s both}.qres i.off{filter:grayscale(1);opacity:.25}
+/* practice: put the planets on their orbits */
+.qprac{background:linear-gradient(90deg,#ff8a3c,#ff5a3c)!important}.qorb{flex:1;align-self:stretch;min-height:0;width:100%;display:flex;gap:14px}.qsys{position:relative;flex:1;min-width:0;min-height:0;touch-action:none}
+.qsys svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.qsys ellipse{fill:none;stroke:rgba(190,175,255,.55);stroke-width:2;transition:stroke .15s}.qsys ellipse.hot{stroke:#ffd23f;stroke-width:5}.qsys ellipse.fill{stroke:rgba(63,224,197,.55)}.qsys ellipse.tip{stroke:#ffd23f;stroke-width:4;stroke-dasharray:10 8;animation:qtip 1s linear infinite}@keyframes qtip{to{stroke-dashoffset:-36}}
+.qsys .osun{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#fff3b0,#ffc42e 45%,#ff8a1e);box-shadow:0 0 26px 8px rgba(255,170,50,.5)}
+.qsys img{position:absolute;left:0;top:0;object-fit:cover;pointer-events:none;clip-path:circle(46%)}.qsys img.ct{object-fit:contain;clip-path:none;mix-blend-mode:screen}
+.otray{display:grid;grid-template-columns:repeat(var(--c),var(--p));gap:var(--g,10px);align-content:center;justify-content:center;flex:none}.otray.end{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;width:min(300px,34%)}.otray.end b{font-size:clamp(18px,2.4vw,28px);color:#ffd23f}
+@media(orientation:portrait){.qorb{flex-direction:column}.otray.end{width:100%}}
 #btoast{z-index:90}
 #quiz:lang(ja),#quiz :lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 #mini .quizmini{width:auto;padding:0 14px;border-radius:21px;background:var(--teal);color:#1a0f3c;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:5px}.qp b:empty{display:none}
 @media(max-width:700px) and (orientation:portrait){.qlv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(orientation:portrait){.qcard,.qjig{flex-direction:column}.qcard .qtxt{flex:none;max-width:none}}
-@media(orientation:landscape) and (max-height:500px){#quiz{padding:6px 12px;gap:4px}.qtop .round{width:36px;height:36px;font-size:15px}.qtop .round svg{width:19px;height:19px}.qq h2{font-size:20px}.qq .round{width:38px;height:38px}.qfoot{height:44px}.qfoot .big{height:40px;font-size:17px;border-radius:20px}.qfoot b{font-size:18px}.qtxt{gap:7px}.qtxt .qopt{padding:7px 14px;font-size:16px;border-radius:16px}.qopt{padding:7px;border-width:3px}.qlv{gap:9px}.qlv button{padding:9px 8px;border-radius:20px;gap:3px}.qbins{gap:8px}.qbin{padding:4px;min-height:calc(var(--p)*1.35 + 26px);gap:2px}.qbin>b{font-size:15px}
+@media(orientation:landscape) and (max-height:500px){#quiz{padding:6px 12px;gap:4px}.qtop .round{width:36px;height:36px;font-size:15px}.qtop .round svg{width:19px;height:19px}.qq h2{font-size:20px}.qq .round{width:38px;height:38px}.qfoot{height:44px}.qfoot .big{height:40px;font-size:17px;border-radius:20px}.qfoot b{font-size:18px}.qtxt{gap:7px}.qtxt .qopt{padding:7px 14px;font-size:16px;border-radius:16px}.qopt{padding:7px;border-width:3px}.qlv{gap:9px}.qlv button{padding:6px 8px;border-radius:20px;gap:1px}.qlv .e{font-size:26px}.qlv b{font-size:16px}.qlv span,.qlv small{font-size:13px;line-height:1.15}.qlv small{padding-top:1px}.qfoot .qprac{height:36px;font-size:15px}.qbins{gap:8px}.qbin{padding:4px;min-height:calc(var(--p)*1.35 + 26px);gap:2px}.qbin>b{font-size:15px}
  #tripw{top:auto;bottom:2px;gap:6px;flex-direction:column-reverse;align-items:flex-start}.quizb{font-size:14px;padding:4px 10px}#mini.tripcorner .quizmini{position:fixed;left:10px;bottom:50px;width:auto;height:34px;padding:0 12px;font-size:14px}
  .qp b,.qs b{font-size:clamp(11px,calc(var(--p)*.15),16px)}.qm .qs{flex-direction:row;align-items:flex-start;width:auto;gap:5px}.qopt .qp b,.qcard .qp b{font-size:13px}}
 </style>
@@ -2642,13 +2651,15 @@ function drawOort(oz,keep,ocx,ocy){
     OORT=P}
   const og=oortGeo(oz),W=GW,H=GH,cx=ocx??og.cx,cy=ocy??og.cy,R0=GR*1.02,sv=sysZ?sysZ.vis:0;
   if(!keep){gx.clearRect(0,0,W,H);gx.fillStyle=`rgba(8,4,24,${.6*(1-sv)})`;gx.fillRect(0,0,W,H)}
-  let out=og.out,al=1;if(oz>1)al=Math.max(0,2-oz*1.1);
+  let out=og.out,al=1;if(oz>1)al=Math.max(0,1-(oz-1)/.82);
+  // the cloud fades in while leaving the solar system, and its specks grow and shrink gradually with it
+  const ci=Math.max(0,Math.min(1,oz/.45)),ca=ci*ci*(3-2*ci),gi=Math.max(0,Math.min(1,(oz-.35)/.6)),cg=gi*gi*(3-2*gi),big=Math.max(0,Math.min(1,(out-60)/140));
   const T=.38,ct=Math.sqrt(1-T*T),rot=galT*.04,cr=Math.cos(rot),sr=Math.sin(rot);
-  const glow=gx.createRadialGradient(cx,cy,0,cx,cy,Math.max(4,out));glow.addColorStop(0,`rgba(120,170,255,${.08*al})`);glow.addColorStop(.6,`rgba(120,170,255,${.05*al})`);glow.addColorStop(1,'rgba(120,170,255,0)');
+  const glow=gx.createRadialGradient(cx,cy,0,cx,cy,Math.max(4,out));glow.addColorStop(0,`rgba(120,170,255,${.08*al*cg})`);glow.addColorStop(.6,`rgba(120,170,255,${.05*al*cg})`);glow.addColorStop(1,'rgba(120,170,255,0)');
   gx.fillStyle=glow;gx.beginPath();gx.arc(cx,cy,Math.max(4,out),0,6.283);gx.fill();
   gx.fillStyle='#d8ebff';
   for(const [x,y,z,b] of OORT){const X=x*cr-z*sr,Z=x*sr+z*cr,px=cx+X*out,py=cy+(y*ct+Z*T)*out;
-    if(px<-3||py<-3||px>W+3||py>H+3)continue;gx.globalAlpha=al*(.35+.5*b);const d=out>200?1.6+b:1.1;gx.fillRect(px-d/2,py-d/2,d,d)}
+    if(px<-3||py<-3||px>W+3||py>H+3)continue;gx.globalAlpha=al*ca*(.35+.5*b);const d=1.1+(.5+b)*big;gx.fillRect(px-d/2,py-d/2,d,d)}
   // the planets' orbits, Kuiper belt and the Sun
   const rn=out/40;
   if(rn>1.5){
@@ -2680,11 +2691,12 @@ function galFrame(now){
   if(uniOn&&!uAnim&&!uLeave){requestAnimationFrame(galFrame);return} // hidden behind the universe view
   if(!galAnim&&!uniOn&&gLab===1&&now-galPT<30){requestAnimationFrame(galFrame);return}galPT=now;
   const dt=Math.min(.05,(now-(galLast||now))/1000);galLast=now;
-  if(!reduce)galT+=dt*(galAnim&&/^(o2g|g2o|oenter|oexit|ogrow|oshrink)$/.test(galAnim.kind)?0:1);
+  // zooming to and from the Oort Cloud the galaxy keeps turning, slower the closer we are, so stars drift by at an even pace
+  if(!reduce)galT+=dt*(!galAnim?1:/^(o2g|g2o)$/.test(galAnim.kind)?Math.min(1,1.6/Math.max(1,gs)):/^(oenter|oexit|ogrow|oshrink)$/.test(galAnim.kind)?0:1);
   gLab=uniOn&&!uLeave?Math.max(0,gLab-dt/.4):Math.min(1,gLab+dt/.6);
   let fade=1,oz=1;const an=galAnim;
   if(an){
-    const p=Math.min(1,(now-an.t0)/an.dur),e=p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
+    const p=Math.max(0,Math.min(1,(now-an.t0)/an.dur)),e=p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
     if(an.s1)gs=Math.exp(Math.log(an.s1)+(Math.log(an.s2)-Math.log(an.s1))*e);
     if(an.kind==='enter'){fade=an.nofade?1:Math.min(1,p/.25);if(!an.nofade)sysVis=1-Math.min(1,p/.2)}
     if(an.kind==='oenter'||an.kind==='oexit'){oz=an.kind==='oenter'?e:1-e;const g=oortGeo(oz);sysZ={s:g.s,tx:g.cx-CX,ty:g.cy-CY,vis:Math.max(0,Math.min(1,(g.s-.1)/.22))};fade=1}
@@ -2697,7 +2709,7 @@ function galFrame(now){
   }
   if(isOort()){gal.style.opacity=fade;gc.style.background='';drawOort(oz);requestAnimationFrame(galFrame);return}
   vgHide();
-  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},ap=an?Math.min(1,(now-an.t0)/an.dur):1,galA=an&&an.kind==='g2o'?1-ss(.5,.95,ap):an&&an.kind==='o2g'?ss(.05,.5,ap):1;
+  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},ap=an?Math.max(0,Math.min(1,(now-an.t0)/an.dur)):1,galA=an&&an.kind==='g2o'?1-ss(.5,.95,ap):an&&an.kind==='o2g'?ss(.05,.5,ap):1;
   const fs=an&&(an.kind==='enter'||an.kind==='exit'||an.kind==='o2g'||an.kind==='g2o'),acv=an?an.kind==='acin'||an.kind==='acout':galMode==='ac',w=an&&(an.kind==='o2g'||an.kind==='g2o')?1-(1-Math.max(0,Math.min(1,Math.log(gs)/Math.log(an.kind==='o2g'?an.s1:an.s2))))/gs:fs?Math.max(0,1-1/gs):acv?Math.min(1,Math.max(0,(gs-1)/(GSA-1))):0,sp=sunG(),fx=sp.x*w,fy=sp.y*w;
   gal.style.opacity=fade;
   const S=GR*gs,X=x=>GCX+(x-fx)*S,Y=y=>GCY+(y-fy)*S,cx=X(0),cy=Y(0);
@@ -2970,18 +2982,19 @@ function mwLive(s){
   const f=Math.min(1,Math.max(.12,s*1.3)),w=uSnap._w=Math.round(gc.width*f),h=uSnap._h=Math.round(gc.height*f),q=w/GW,c=uSnap.getContext('2d');
   c.globalCompositeOperation='source-over';c.clearRect(0,0,w+2,h+2);c.drawImage(gc,0,0,w,h);
   const R=Math.max(GR*1.02,Math.min(GR*1.3,GCX,GCY,GW-GCX,GH-GCY)),g=c.createRadialGradient(GCX*q,GCY*q,0,GCX*q,GCY*q,R*q);
-  g.addColorStop(0,'#000');g.addColorStop(Math.min(.97,GR*.98/R),'#000');g.addColorStop(1,'transparent');
+  g.addColorStop(0,'#000');g.addColorStop(Math.min(.97,GR*.98/R),'#000');g.addColorStop(1,`rgba(0,0,0,${sm(.75,1,s)})`);
   c.globalCompositeOperation='destination-in';c.fillStyle=g;c.fillRect(0,0,w+2,h+2);
 }
 function uniFrame(now){
   if(!uniOn)return;
   if(!uAnim&&now-uniPT<30){requestAnimationFrame(uniFrame);return}uniPT=now;
-  if(uAnim){const an=uAnim,p=Math.min(1,(now-an.t0)/an.dur),e=ease(p);uZ=Math.exp(Math.log(an.a)+(Math.log(an.b)-Math.log(an.a))*e);
+  if(uAnim){const an=uAnim,p=Math.max(0,Math.min(1,(now-an.t0)/an.dur)),e=ease(p);uZ=Math.exp(Math.log(an.a)+(Math.log(an.b)-Math.log(an.a))*e);
     const wt=an.a===an.b?e:(uZ-an.a)/(an.b-an.a);uF=[an.fa[0]+(an.fb[0]-an.fa[0])*wt,an.fa[1]+(an.fb[1]-an.fa[1])*wt];
     if(p>=1){uAnim=null;if(an.done)an.done()}}
   const cx0=GCX,cy0=GCY,cx=GCX,cy=GCY;
   const k=GR/uZ; // pixels per Milky Way radius
   ux.clearRect(0,0,uW,uH);
+  {const d=sm(0,1.7,Math.log10(uZ));uni.style.background=`rgba(${8-3*d},${4-d},${24-9*d},${.6+.4*d})`} // the Milky Way's sky slowly turns to deep space
   const P=(x,y)=>[cx+(x-uF[0])*k,cy+(y-uF[1])*k],[mx,my]=P(0,0);
   // the Milky Way itself: the live, turning galaxy view, shrinking or growing
   if(GR*1/uZ>1.5){const s=1/uZ;if(uAnim||uLeave||!uSnap)mwLive(s);ux.save();ux.globalAlpha=Math.min(1,GR*s/6);ux.translate(mx,my);ux.scale(s,s);ux.drawImage(uSnap,0,0,uSnap._w,uSnap._h,-cx0,-cy0,GW,GH);ux.restore()}
@@ -3020,7 +3033,7 @@ function uniFrame(now){
   const hereA=sm(8,30,uZ);
   uHereP={x:mx,y:my,a:hereA};
   if(hereA>0){ux.globalAlpha=hereA;ux.strokeStyle='#ffd23f';ux.lineWidth=2;ux.beginPath();ux.arc(mx,my,9+Math.sin(now/300)*1.5,0,6.283);ux.stroke();uLabel(gLabel('uHere'),mx,my+24,'#ffd23f',14);ux.globalAlpha=1}
-  else if(uZ<4)uLabel(tr('uMW'),mx,my+GR/uZ+18,'#fff',16);
+  else if(uZ<4){ux.globalAlpha=sm(1.02,1.6,uZ);uLabel(tr('uMW'),mx,my+GR/uZ+18,'#fff',16);ux.globalAlpha=1}
   requestAnimationFrame(uniFrame);
 }
 function uSpeak(){tripSee('g'+USTOP[uIdx].id);tripSave();const d=GT[USTOP[uIdx].id][lang];talk([d.hi,...d.f,...badgeLines()],k=>hl(k-1))}
@@ -3039,13 +3052,13 @@ function uGo(n){
 function openUni(){
   if(!galOn||galAnim||uniOn||galMode!=='gal')return;
   A();uLeave=false;
-  uniOn=true;uni.style.opacity=0;uni.hidden=false;uniLayout();uZ=1;uF=[0,0];uIdx=-1;$('ucard').classList.add('hid');
-  requestAnimationFrame(()=>uni.style.opacity=1);requestAnimationFrame(uniFrame);uGo(0);
+  uniOn=true;uni.classList.add('leave');uni.hidden=false;gal.classList.add('under');uniLayout();uZ=1;uF=[0,0];uIdx=-1;$('ucard').classList.add('hid');
+  uGo(0);uniFrame(performance.now());requestAnimationFrame(()=>requestAnimationFrame(()=>uni.classList.remove('leave')));
 }
 function closeUni(){
   if(!uniOn||uAnim)return;hush();whoosh();$('ucard').classList.add('hid');
   $('uniT').textContent=gLabel('uMW');
-  uAnim={a:uZ,b:1,fa:[...uF],fb:[0,0],t0:performance.now(),dur:reduce?10:2500+600*Math.log10(uZ),done:()=>{uLeave=true;uni.style.opacity=0;setTimeout(()=>{uniOn=uLeave=false;uni.hidden=true;uIdx=-1;galSpeak()},reduce?0:500)}};
+  uAnim={a:uZ,b:1,fa:[...uF],fb:[0,0],t0:performance.now(),dur:reduce?10:2500+600*Math.log10(uZ),done:()=>{uLeave=true;uni.classList.add('leave');gal.classList.add('galret');setTimeout(()=>{uniOn=uLeave=false;uni.hidden=true;gal.classList.remove('under','galret');uIdx=-1;galSpeak()},reduce?0:500)}};
 }
 $('galUni').onclick=()=>{if(isOort())oortToGal();else if(galMode!=='gal')galZoom('out');else openUni()};$('uniBack').onclick=closeUni;$('uniOut').onclick=uOut;$('uniIn').onclick=uIn;$('uAnd').onclick=()=>uGo(UAND);
 $('uhear').onclick=()=>{A();if(!uAnim&&uIdx>=0)uSpeak()};
@@ -3125,7 +3138,7 @@ gc.onclick=e=>{
 };
 gc.onmousemove=e=>{let on=false;if(galMode==='gal'&&!galAnim){const r=gc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,sp=sunG(),ux=GCX+sp.x*GR,uy=GCY+sp.y*GR;on=Math.hypot(x-ux,y-uy)<40||(Math.abs(x-ux)<110&&y>uy&&y<uy+36)||Math.hypot(x-GCX,y-GCY)<GR*.2}gc.style.cursor=on?'pointer':''};
 uc.onmousemove=e=>{const r=uc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;uc.style.cursor=!uAnim&&uHereP.a>.5&&(Math.hypot(x-uHereP.x,y-uHereP.y)<40||(Math.abs(x-uHereP.x)<70&&y>uHereP.y&&y<uHereP.y+36))?'pointer':''};
-window.__dbg={quizShow,quizFit(){const o=[];for(const [h,m] of [['q',QB.q],['x',QB.x],['c',QB.c]])for(const k in m){QZ={l:3,n:0,got:[],r:[h==='c'?{t:'clue',k}:{t:'card',q:m[k],k:k.split(':')[0]}]};quizRound();const f=$('quiz').querySelector('.qfoot').getBoundingClientRect().top,q=$('quiz').querySelector('.qq').getBoundingClientRect().bottom,r=[...$('quiz').querySelectorAll('.qb *')].filter(e=>!e.closest('svg')).map(e=>e.getBoundingClientRect()),d=Math.max(...r.map(x=>x.bottom))-f,u=q-Math.min(...r.map(x=>x.top));if(d>2||u>2)o.push(h+k+':'+Math.round(d)+','+Math.round(u))}quizLevels();return o},quizStart,quizRounds,get QZ(){return QZ},get gal(){return {galT,gLab,uZ,uLeave,uniOn}},get TRIP(){return TRIP},here:()=>{const r=gc.getBoundingClientRect(),sp=sunG();return{x:r.left+GCX+sp.x*GR,y:r.top+GCY+sp.y*GR}},uhere:()=>{const r=uc.getBoundingClientRect();return{x:r.left+uHereP.x,y:r.top+uHereP.y,a:uHereP.a}},fly:j=>fly(j),goBack:()=>goBack(),hsh:t=>hsh(t),ceresHop:()=>ceresHop(),secret:()=>secret(),spotInfo:e=>spotInfo(e),pickMoon:m=>pickMoon(m),moonZoom:(m,a)=>moonZoom(m,a),openRings:e=>openRings(e),openSys:()=>openSys(),openCmp:()=>openCmp(),closeSys:j=>closeSys(j)};
+window.__dbg={quizShow,quizFit(){const o=[];for(const [h,m] of [['q',QB.q],['x',QB.x],['c',QB.c]])for(const k in m){QZ={l:3,n:0,got:[],r:[h==='c'?{t:'clue',k}:{t:'card',q:m[k],k:k.split(':')[0]}]};quizRound();const f=$('quiz').querySelector('.qfoot').getBoundingClientRect().top,q=$('quiz').querySelector('.qq').getBoundingClientRect().bottom,r=[...$('quiz').querySelectorAll('.qb *')].filter(e=>!e.closest('svg')).map(e=>e.getBoundingClientRect()),d=Math.max(...r.map(x=>x.bottom))-f,u=q-Math.min(...r.map(x=>x.top));if(d>2||u>2)o.push(h+k+':'+Math.round(d)+','+Math.round(u))}quizLevels();return o},quizStart,quizRounds,get QZ(){return QZ},get gal(){return {galT,gs,sun:[sysSX,sysSY],gLab,uZ,uLeave,uniOn}},get TRIP(){return TRIP},here:()=>{const r=gc.getBoundingClientRect(),sp=sunG();return{x:r.left+GCX+sp.x*GR,y:r.top+GCY+sp.y*GR}},uhere:()=>{const r=uc.getBoundingClientRect();return{x:r.left+uHereP.x,y:r.top+uHereP.y,a:uHereP.a}},fly:j=>fly(j),goBack:()=>goBack(),hsh:t=>hsh(t),ceresHop:()=>ceresHop(),secret:()=>secret(),spotInfo:e=>spotInfo(e),pickMoon:m=>pickMoon(m),moonZoom:(m,a)=>moonZoom(m,a),openRings:e=>openRings(e),openSys:()=>openSys(),openCmp:()=>openCmp(),closeSys:j=>closeSys(j)};
 window.__jaLines=()=>{
   const o=lang,out=new Set();lang='ja';
   B.forEach((b,j)=>{stopParts(j).forEach(t=>out.add(t));allX(j).forEach(x=>out.add(tr('secret')+' '+spk(j,x)));MEDIA[j].forEach(m=>out.add(capOf(j,m)))});
@@ -3145,11 +3158,11 @@ const QB={"c":{"s0":["Which one is a giant ball of hot, glowing gas?","あつく
 Object.assign(T.en,{quizB:'Quiz',qPick:'Pick a Quiz!',qL:['Little Star','Explorer','Pilot','Space Genius'],qD:['Picture puzzles for the littlest astronauts','Clues about places you visited','Questions from the fact cards','Uses the secrets you found'],
  qNeed:(p,s)=>[p?`${p} more ${p===1?'place':'places'}`:'',s?`${s} more ${s===1?'secret':'secrets'}`:''].filter(Boolean).join(' and '),qLock:'This level is locked. Visit more places and hear more secrets to open it!',
  qFind:n=>`Can you find ${n}?`,qShadow:'Drag each picture to its match!',qOrder:'Drag the planets in order. Start with the one closest to the Sun!',qOrder2:'Drag these worlds in order. Start with the one closest to the Sun!',qSize:'Drag them in order, from smallest to biggest!',qJig:'Put the puzzle together!',qSort:'Is it a rocky planet or a giant planet? Drag each one to its group!',qMoons:'Drag each moon to its planet!',qRocky:'Rocky',qGiant:'Giant',
- qYes:['Yes! Great job!','You got it!','Wow, that\'s right!'],qNo:'Good try! Try another one.',qNoD:'Not there. Try another spot!',qNext:'Next',qAgain:'Play again',qLevels:'Levels',qDone:'You finished the quiz! Great job, astronaut!',qScore:(a,b)=>`${a} of ${b} stars`,qHear:'Hear it again'});
+ qYes:['Yes! Great job!','You got it!','Wow, that\'s right!'],qNo:'Good try! Try another one.',qNoD:'Not there. Try another spot!',qNext:'Next',qAgain:'Play again',qLevels:'Levels',qDone:'You finished the quiz! Great job, astronaut!',qScore:(a,b)=>`${a} of ${b} stars`,qHear:'Hear it again',qPrac:'Practice: Build the Solar System',qOrb:'Drag each planet to its orbit around the Sun!',qFar:'Good try! It goes farther from the Sun.',qNear:'Good try! It goes closer to the Sun.',qOrbN:(n,k)=>`${n}! It's number ${k} from the Sun.`,qOrbEnd:'Hooray! You built the solar system!'});
 Object.assign(T.ja,{quizB:'クイズ',qPick:'クイズを えらぼう!',qL:['ちいさな ほし','たんけんか','パイロット','うちゅう はかせ'],qD:['ちいさい こ むけの えの パズル','いった ところの ヒントクイズ','カードで ならった ことの もんだい','みつけた ひみつの もんだい'],
  qNeed:(p,s)=>[p?`あと ${p}かしょ`:'',s?`ひみつ あと ${s}こ`:''].filter(Boolean).join('、'),qLock:'まだ かぎが かかって いるよ。もっと いろんな ところに いって、ひみつを きいて みてね!',
  qFind:n=>`${n}は どれかな?`,qShadow:'おなじ えの ところに うごかそう!',qOrder:'たいように ちかい じゅんばんに ならべよう!',qOrder2:'たいように ちかい じゅんに、この ほしたちを ならべよう!',qSize:'ちいさい じゅんばんに ならべよう!',qJig:'パズルを つくろう!',qSort:'いわの わくせいかな? おおきな わくせいかな? わけて みよう!',qMoons:'つきを じぶんの わくせいに もどして あげよう!',qRocky:'いわの わくせい',qGiant:'おおきな わくせい',
- qYes:['せいかい! すごいね!','あたり!','わあ、そのとおり!'],qNo:'おしい! ほかのを えらんで みよう。',qNoD:'そこじゃ ないみたい。ほかの ばしょに おいて みよう!',qNext:'つぎへ',qAgain:'もういちど',qLevels:'レベル',qDone:'クイズ クリア! すごいね、うちゅうひこうし さん!',qScore:(a,b)=>`ほし ${b}こ のうち ${a}こ`,qHear:'もういちど きく'});
+ qYes:['せいかい! すごいね!','あたり!','わあ、そのとおり!'],qNo:'おしい! ほかのを えらんで みよう。',qNoD:'そこじゃ ないみたい。ほかの ばしょに おいて みよう!',qNext:'つぎへ',qAgain:'もういちど',qLevels:'レベル',qDone:'クイズ クリア! すごいね、うちゅうひこうし さん!',qScore:(a,b)=>`ほし ${b}こ のうち ${a}こ`,qHear:'もういちど きく',qPrac:'れんしゅう: たいようけいを つくろう',qOrb:'わくせいを じぶんの みちに のせて あげよう!',qFar:'おしい! もっと たいようから とおい みちだよ。',qNear:'おしい! もっと たいように ちかい みちだよ。',qOrbN:(n,k)=>`${n}! たいようから ${k}ばんめ だよ。`,qOrbEnd:'やったね! たいようけいが できたよ!'});
 BT.en.quiz=['Quiz Whiz','Finish all four quiz levels'];BT.ja.quiz=['クイズ めいじん','4つの クイズの レベルを ぜんぶ クリアしよう'];
 const QNEED=[[0,0],[5,0],[12,0],[20,10]],QIC=['⭐','🔭','🧑‍🚀','🧠'],QCOL=['#c8571b','#17786e','#2f5fc4','#8a3ab0'];
 const QBALL=(g,rx,ry)=>`<svg viewBox="0 0 100 100"><defs><radialGradient id="qg${rx}${ry}" cx=".35" cy=".3">${g}</radialGradient></defs><ellipse cx="50" cy="50" rx="${rx}" ry="${ry}" fill="url(#qg${rx}${ry})"/></svg>`;
@@ -3179,7 +3192,7 @@ function qShell(dots,q,foot){
 let qSay=[],qSayOn=null;const qTalk=()=>{hush();talk(qSay,qSayOn)};
 function quizLevels(){
   QZ=null;const best=TRIP.qz||[];
-  const b=qShell('🧩 '+tr('quizB'),tr('qPick'));
+  const b=qShell('🧩 '+tr('quizB'),tr('qPick'),`<button class="big go qprac" data-q="prac">🪐 ${tr('qPrac')}</button>`);
   b.innerHTML=`<div class="qlv">${[0,1,2,3].map(l=>{const ok=qOpen(l);return `<button data-lv="${l}" class="${ok?'':'lock'}" style="--c:${QCOL[l]}"><div class="e">${ok?QIC[l]:'🔒'}</div><b>${tr('qL')[l]}</b><span>${tr('qD')[l]}</span><small>${ok?(best[l]?'⭐'.repeat(best[l]):'&nbsp;'):tr('qNeed')(...qLeft(l))}</small></button>`}).join('')}</div>`;
   qSay=[tr('qPick')];qSayOn=null;qTalk();
 }
@@ -3214,7 +3227,41 @@ function qOthers(k){
 }
 const qP=(k,x)=>`<button class="qp dr" data-a="${x||k}" data-k="${k}"><span class="qi">${qPic(k)}</span><b>${qName(k)}</b></button>`;
 const qRad={s0:1,s7:.8,s10:.55,s3:.4,s4:.3,s1:.22,mmoon:.18};
+/* practice: eight empty orbits; a planet dropped on its own orbit starts going around the Sun */
+const OF=k=>(k+1.9)/9;
+function quizOrbit(r){
+  r.done=r.done||[];r.miss=r.miss||{};QZ.sel=null;qSayOn=null;
+  const b=qShell('🪐',tr('qOrb'));$('quiz').querySelector('.qfoot').style.display='none';
+  b.innerHTML=`<div class="qorb"><div class="qsys"><svg>${QPL.map((k,n)=>`<ellipse class="oslot${r.done.includes(k)?' fill':''}" data-a="${k}" cx="50%" cy="50%" rx="${OF(n)*48}%" ry="${OF(n)*47}%"/>`).join('')}</svg><div class="osun"></div></div><div class="otray">${(r.mix=r.mix||qMix(QPL)).filter(k=>!r.done.includes(k)).map(k=>qP(k)).join('')}</div></div>`;
+  r.a=r.a||{};r.done.forEach(k=>orbAdd(k));qFit();
+  if(r.done.length===8)orbEnd(r);else{qSay=[tr('qOrb')];qTalk()}
+  cancelAnimationFrame(r.raf);let last=0;const f=now=>{if(!quizOn||!QZ||QZ.r[0]!==r)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;orbDraw(r,reduce?0:dt);r.raf=requestAnimationFrame(f)};r.raf=requestAnimationFrame(f);
+}
+function orbAdd(k){const d=document.createElement('div');d.innerHTML=qPic(k);const im=d.firstElementChild;im.dataset.o=k;$('quiz').querySelector('.qsys').append(im)}
+function orbDraw(r,dt){
+  const S=$('quiz').querySelector('.qsys');if(!S)return;const W=S.clientWidth,H=S.clientHeight,g=Math.min(W*.48,H*.47)/9,sun=S.querySelector('.osun'),d=Math.max(18,g*2.1);
+  sun.style.width=sun.style.height=d+'px';
+  S.querySelectorAll('img').forEach(im=>{const k=im.dataset.o,n=QPL.indexOf(k);r.a[k]+=dt*.55/Math.pow(n+1,.75);
+    const z=Math.max(20,g*(n<4?1.7:2.5))*(k==='s8'?1.7:1),a=r.a[k],x=W/2+Math.cos(a)*OF(n)*W*.48,y=H/2+Math.sin(a)*OF(n)*H*.47;
+    im.style.width=im.style.height=z+'px';im.style.transform=`translate(${x-z/2}px,${y-z/2}px)`})}
+function orbAt(x,y){
+  const S=$('quiz').querySelector('.qsys').getBoundingClientRect(),dx=(x-S.left-S.width/2)/(S.width*.48),dy=(y-S.top-S.height/2)/(S.height*.47),q=Math.hypot(dx,dy);if(q>1.12)return null;
+  let best=null,d=.16;$('quiz').querySelectorAll('.oslot:not(.fill)').forEach(e=>{const m=Math.abs(q-OF(QPL.indexOf(e.dataset.a)));if(m<d){d=m;best=e}});return best;
+}
+function orbPlace(p,s,x,y){
+  const r=QZ.r[0],k=p.dataset.a,n=QPL.indexOf(k),m=QPL.indexOf(s.dataset.a);p.classList.remove('sel');QZ.sel=null;hush();
+  if(n!==m){r.miss[k]=(r.miss[k]||0)+1;boing();p.classList.add('back');p.style.transform='';setTimeout(()=>p.classList.remove('back'),380);talk([tr(m<n?'qFar':'qNear')]);
+    if(r.miss[k]>1)$('quiz').querySelector(`.oslot[data-a="${k}"]`).classList.add('tip');return}
+  const S=$('quiz').querySelector('.qsys').getBoundingClientRect();r.a[k]=Math.atan2((y-S.top-S.height/2)/(S.height*.47),(x-S.left-S.width/2)/(S.width*.48));
+  s.classList.remove('tip');s.classList.add('fill');r.done.push(k);p.remove();orbAdd(k);orbDraw(r,0);tone(660,880,.15,'triangle',.12);
+  if(r.done.length===8)orbEnd(r,k);else talk([tr('qOrbN')(qName(k),n+1)]);
+}
+function orbEnd(r,k){
+  const t=$('quiz').querySelector('.otray');t.className='otray end';t.innerHTML=`<b>${tr('qOrbEnd')}</b><button class="big go" data-q="prac">${tr('qAgain')}</button><button class="big back" data-q="levels">${tr('qLevels')}</button>`;
+  chime();qSay=[...(k?[tr('qOrbN')(qName(k),QPL.indexOf(k)+1)]:[]),tr('qOrbEnd')];qSayOn=null;qTalk();
+}
 function quizRound(){
+  if(QZ.r[QZ.n].t==='orbit'){quizOrbit(QZ.r[0]);return}
   const r=QZ.r[QZ.n];r.miss=0;r.end=false;QZ.sel=null;qSayOn=null;
   const dots=QZ.r.map((x,j)=>`<i class="${j===QZ.n?'now':''} ${QZ.got[j]===1?'got':QZ.got[j]===0?'ok':''}">${QZ.got[j]===1?'⭐':''}</i>`).join('');
   let q,b;const [cq,co]=r.t==='card'?qLoc(r.q):r.t==='clue'?[QB.c[r.k][lang==='ja'?1:0]]:[];
@@ -3245,6 +3292,7 @@ function quizRound(){
 function qFit(){
   const r=QZ&&QZ.r[QZ.n],b=$('quiz').querySelector('.qb');if(!r||!b)return;
   const W=b.clientWidth,H=b.clientHeight,set=v=>b.style.setProperty('--p',Math.floor(v)+'px');
+  if(r.t==='orbit'){const T=b.querySelector('.otray'),ls=LAND.matches,po=innerHeight>innerWidth,c=po?4:ls?3:2,n=po?2:ls?3:4,g=ls?6:10;T.style.setProperty('--c',c);T.style.setProperty('--g',g+'px');set(Math.min(130,(H*(po?.34:1)-n*(ls?36:32))/n,(W*(po?1:ls?.36:.26))/c-g));return}
   if(r.t==='find'||r.t==='clue')set(Math.min(250,(W-48)/3-28,H-(LAND.matches?77:90)));
   else if(r.t==='card')set(innerWidth>innerHeight?Math.min(300,W*(LAND.matches?.24:.3),H-(LAND.matches?60:40)):Math.min(260,H*.36));
   else if(r.t==='jig'){const land=W>H;b.style.setProperty('--s',Math.floor(Math.min(460,land?Math.min(H-24,(W-90)/2.15):Math.min(W-30,(H-90)/2.15)))+'px')}
@@ -3252,8 +3300,8 @@ function qFit(){
   else{const n=r.t==='moons'?r.e.length:r.ks.length,sun=r.t==='order'?.75:0,g=n>6?8:14;b.style.setProperty('--g',g+'px');const mr=r.t==='moons',ls=LAND.matches;set(Math.min(170,(W-g*(n+1))/(mr&&ls?n*2:n+sun),mr&&!ls?(H-78)/3:(H-(ls?46:62))/2))}
 }
 /* placing a piece: by dragging, or by tapping the piece and then the spot */
-function qPlace(p,s){
-  const r=QZ.r[QZ.n];if(r.end)return;
+function qPlace(p,s,x,y){
+  const r=QZ.r[QZ.n];if(r.t==='orbit'){orbPlace(p,s,x,y);return}if(r.end)return;
   p.classList.remove('sel');QZ.sel=null;
   if(p.dataset.a!==s.dataset.a){r.miss++;boing();p.classList.add('back');p.style.transform='';setTimeout(()=>p.classList.remove('back'),380);if(r.miss%3===1){hush();talk([tr('qNoD')])}return}
   p.style.transform='';p.classList.remove('dr','up');p.classList.add('in');
@@ -3262,7 +3310,7 @@ function qPlace(p,s){
   if(!$('quiz').querySelector('.qp.dr'))qWin(r.miss<=(r.t==='shadow'||r.t==='size'?1:2),[]);
   else if(p.dataset.k){hush();talk([qName(p.dataset.k)])}
 }
-const qSlotAt=(x,y)=>{let best=null,d=1e9;$('quiz').querySelectorAll('.qs:not(.fill),.qbin').forEach(s=>{const r=s.getBoundingClientRect(),m=s.classList.contains('qj')?8:26;if(x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m){const q=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2);if(q<d){d=q;best=s}}});return best};
+const qSlotAt=(x,y)=>{if(QZ.r[QZ.n].t==='orbit')return orbAt(x,y);let best=null,d=1e9;$('quiz').querySelectorAll('.qs:not(.fill),.qbin').forEach(s=>{const r=s.getBoundingClientRect(),m=s.classList.contains('qj')?8:26;if(x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m){const q=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2);if(q<d){d=q;best=s}}});return best};
 function qSelect(p){const on=!p.classList.contains('sel');$('quiz').querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));p.classList.toggle('sel',on);QZ.sel=on?p:null;if(on&&p.dataset.k){hush();talk([qName(p.dataset.k)])}}
 function qWin(star,say){
   const r=QZ.r[QZ.n];r.end=true;QZ.got[QZ.n]=star?1:0;
@@ -3291,7 +3339,7 @@ Z.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e
   g.p.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;const s=qSlotAt(e.clientX,e.clientY);Z.querySelectorAll('.hot').forEach(h=>h!==s&&h.classList.remove('hot'));if(s)s.classList.add('hot')});
 const end=e=>{if(!g||e.pointerId!==g.id)return;const {p,mv}=g;g=null;Z.querySelectorAll('.hot').forEach(h=>h.classList.remove('hot'));if(!p.isConnected)return;p.classList.remove('up');
   if(!mv){if(e.type==='pointerup')qSelect(p);return}
-  const s=e.type==='pointerup'&&qSlotAt(e.clientX,e.clientY);if(s)qPlace(p,s);else{p.classList.add('back');p.style.transform='';setTimeout(()=>p.classList.remove('back'),380)}};
+  const s=e.type==='pointerup'&&qSlotAt(e.clientX,e.clientY);if(s)qPlace(p,s,e.clientX,e.clientY);else{p.classList.add('back');p.style.transform='';setTimeout(()=>p.classList.remove('back'),380)}};
 Z.addEventListener('pointerup',end);Z.addEventListener('pointercancel',end);
 Z.addEventListener('click',e=>{
   const c=e.target.closest('[data-q]');A();
@@ -3299,19 +3347,20 @@ Z.addEventListener('click',e=>{
     if(k==='x'){if(QZ)quizLevels();else quizClose()}
     else if(k==='hear'){if(muted)setMute(false);qTalk()}
     else if(k==='next'){QZ.n++;if(QZ.n<QZ.r.length)quizRound();else quizEnd()}
-    else if(k==='again')quizStart(QZ.l);else if(k==='levels')quizLevels();
+    else if(k==='again')quizStart(QZ.l);else if(k==='levels')quizLevels();else if(k==='prac'){QZ={l:-1,n:0,r:[{t:'orbit'}],got:[]};quizRound()}
     else{$(k).click();if(k==='lang'){hush();if(!QZ)quizLevels();else if(QZ.fin)quizEnd();else if(QZ.r[QZ.n].end){QZ.n++;if(QZ.n<QZ.r.length)quizRound();else quizEnd()}else quizRound()}else Z.querySelectorAll('[data-q]').forEach(b=>{if(b.dataset.q==='music'||b.dataset.q==='mute')b.innerHTML=$(b.dataset.q).innerHTML})}
     return}
   const v=e.target.closest('[data-lv]');if(v){const l=+v.dataset.lv;if(qOpen(l))quizStart(l);else{boing();hush();talk([tr('qLock')])}return}
   if(!QZ||QZ.fin)return;
   const o=e.target.closest('.qopt');if(o){qPickOpt(o);return}
   const p=e.target.closest('.qp.dr');if(p){if(e.detail===0)qSelect(p);return}
+  if(QZ.r[QZ.n].t==='orbit'){const o=QZ.sel&&e.target.closest('.qsys')&&orbAt(e.clientX,e.clientY);if(o)qPlace(QZ.sel,o,e.clientX,e.clientY);return}
   const s=e.target.closest('.qs:not(.fill),.qbin');if(s&&QZ.sel)qPlace(QZ.sel,s);
 });
 addEventListener('keydown',e=>{if(!quizOn)return;e.stopImmediatePropagation();if(e.key==='Escape'){if(QZ)quizLevels();else quizClose()}},true);
 addEventListener('resize',()=>{if(quizOn&&QZ&&!QZ.fin)qFit()});}
 $('quizB').onclick=e=>{e.stopPropagation();quizShow()};
-function quizLines(){return [tr('qPick'),tr('qLock'),tr('qNo'),tr('qNoD'),tr('qDone'),...tr('qYes'),...['qShadow','qOrder','qOrder2','qSize','qJig','qSort','qMoons'].map(k=>tr(k)),...['s0','s1','s3','s4','s7','s8','s10','mmoon'].map(k=>tr('qFind')(qName(k))),...Object.values(QB.c).map(r=>r[1]),...Object.keys(QB.c).map(qName),...[...Object.values(QB.q),...Object.values(QB.x)].flatMap(r=>[r[2],...r[3].split(';')]),bName('quiz')+'!',bDesc('quiz'),tr('badgeGot')(bName('quiz'))]}
+function quizLines(){return [tr('qOrb'),tr('qFar'),tr('qNear'),tr('qOrbEnd'),...QPL.map((k,n)=>tr('qOrbN')(qName(k),n+1)),tr('qPick'),tr('qLock'),tr('qNo'),tr('qNoD'),tr('qDone'),...tr('qYes'),...['qShadow','qOrder','qOrder2','qSize','qJig','qSort','qMoons'].map(k=>tr(k)),...['s0','s1','s3','s4','s7','s8','s10','mmoon'].map(k=>tr('qFind')(qName(k))),...Object.values(QB.c).map(r=>r[1]),...Object.keys(QB.c).map(qName),...[...Object.values(QB.q),...Object.values(QB.x)].flatMap(r=>[r[2],...r[3].split(';')]),bName('quiz')+'!',bDesc('quiz'),tr('badgeGot')(bName('quiz'))]}
 
 /* ---------- state ---------- */
 const H=window.claude?.hot;
